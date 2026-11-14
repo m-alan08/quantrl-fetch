@@ -570,7 +570,9 @@ def run_experiment(
         episode_frames.append(pd.read_csv(loaded_part.parent / "episodes.csv"))
         curve_frames.append(pd.read_csv(loaded_part.parent / "distance_curve.csv"))
     episodes = pd.concat(episode_frames, ignore_index=True)
-    order = {c.name: i for i, c in enumerate(config.conditions)}
+    order: dict[str, int] = {}
+    for index, item in enumerate(config.conditions):
+        order.setdefault(item.name, index)
     episodes = episodes.sort_values(
         ["env_id", "training_seed", "condition", "episode_seed"],
         key=lambda c: c.map(order) if c.name == "condition" else c,
