@@ -21,6 +21,12 @@ def parse_arguments() -> argparse.Namespace:
     parser.add_argument("--name", default=None, help="Override the experiment name")
     parser.add_argument("--no-trajectories", action="store_true")
     parser.add_argument("--quiet", action="store_true")
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="Continue an interrupted run in the same output directory, skipping finished "
+        "conditions (the configuration must be identical)",
+    )
     return parser.parse_args()
 
 
@@ -37,9 +43,12 @@ def main() -> None:
         overrides["save_trajectories"] = False
     config = load_experiment(arguments.config, overrides)
     output_dir = Path(config.output_dir).expanduser() / config.name
-    if output_dir.exists() and any(output_dir.iterdir()):
-        raise SystemExit(f"{output_dir} already exists and is not empty; choose another --name")
-    paths = run_experiment(config, output_dir, verbose=not arguments.quiet)
+    if output_dir.exists() and any(output_dir.iterdir()) and not arguments.resume:
+        raise SystemExit(
+            f"{output_dir} already exists and is not empty; pass --resume to continue it "
+            "or choose another --name"
+        )
+    paths = run_experiment(config, output_dir, verbose=not arguments.quiet, resume=arguments.resume)
     for key, path in paths.items():
         print(f"{key}: {path}")
 

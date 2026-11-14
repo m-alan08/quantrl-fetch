@@ -338,8 +338,9 @@ def test_summary_metrics_on_rollouts(reach_env, identity_normalizer):
     assert summary.loc["undisturbed", "success_rate"] == base["final_success"].mean()
     assert summary.loc["undisturbed", "median_final_distance"] == base["final_distance"].median()
     part = episodes[episodes["condition"] == "shift"]
-    assert summary.loc["shift", "recovery_rate"] == part["recovered"].mean()
-    assert summary.loc["shift", "censored_count"] == int((~part["recovered"].astype(bool)).sum())
+    eligible = part[part["recovery_eligible"].astype(bool)]
+    assert summary.loc["shift", "recovery_eligible"] == len(eligible)
+    assert summary.loc["shift", "recovery_rate"] == eligible["recovered"].astype(bool).mean()
     lost = int((base["final_success"].to_numpy() & ~part["final_success"].to_numpy()).sum())
     assert summary.loc["shift", "paired_lost_vs_baseline"] == lost
 
@@ -514,3 +515,104 @@ def test_validation_seed_range_is_separate():
     assert config.episode_seeds[0] == 3_500_000
     with pytest.raises(DisturbanceConfigError, match="validation episode seeds"):
         load_experiment(path, {"stage": "validation", "episode_seed_offset": 3_999_990})
+
+
+# ---------------------------------------------------------------- recovery regimes, runner
+
+from quantrl.disturbances.experiment import ResumeConfigMismatch, run_experiment  # noqa: E402
+from quantrl.disturbances.statistics import hierarchical_bootstrap_interval  # noqa: E402
+
+
+def test_transient_recovery_is_measured_after_the_window(reach_env, identity_normalizer):
+    # the scripted controller is at the goal by step 15; a full-strength scale (zero action)
+    # can't move it away, so use heavy noise to push it out during steps 15..24
+    spec = DisturbanceSpec("action_noise", 1.0, onset=15, duration=10)
+    cond = ConditionSpec("mid", (spec,))
+    assert cond.regime == "transient" and cond.window_end == 25
+    rows = []
+    for seed in range(SEED, SEED + 8):
+        trajectory = run_disturbed_episode(
+            reach_env, proportional_policy, identity_normalizer, cond, seed, PSEED
+        )
+        row = episode_row(trajectory, cond, "FetchReach-v4", "x")
+        rows.append(row)
+        assert row["recovery_reference_state"] == 25
+        assert row["success_at_reference"] == bool(trajectory.distances[25] < 0.05)
+        assert row["recovery_eligible"] == (not row["success_at_reference"])
+        if row["recovery_eligible"]:
+            hits = np.flatnonzero(trajectory.successes[25:])
+            if hits.size:
+                assert row["recovered"] and row["recovery_time"] == hits[0] + 1
+            else:
+                assert row["recovery_censored"] and row["censor_time"] == 25
+        else:
+            assert row["recovered"] is None  # not counted as a recovery
+        window = trajectory.successes[15:25]
+        assert row["lost_success_in_window"] == bool(row["success_at_onset"] and not window.all())
+    assert any(r["recovery_eligible"] for r in rows)
+
+
+def test_permanent_disturbance_excludes_episodes_successful_at_onset(
+    reach_env, identity_normalizer
+):
+    # onset 20 is after the scripted controller reached the goal, so no episode is eligible
+    cond = ConditionSpec("late", (DisturbanceSpec("action_scale", 0.5, onset=20),))
+    assert cond.regime == "permanent"
+    trajectory = run_disturbed_episode(
+        reach_env, proportional_policy, identity_normalizer, cond, SEED, PSEED
+    )
+    row = episode_row(trajectory, cond, "FetchReach-v4", "x")
+    assert row["success_at_onset"] and row["recovery_eligible"] is False
+    assert row["recovered"] is None
+
+
+def test_hierarchical_bootstrap_brackets_the_pooled_mean():
+    rng = np.random.default_rng(0)
+    groups = [np.ones(50), np.zeros(50), np.r_[np.ones(25), np.zeros(25)]]
+    low, high = hierarchical_bootstrap_interval(groups, 4000, 0.95, rng)
+    assert low < 0.5 < high and low >= 0 and high <= 1
+    assert hierarchical_bootstrap_interval([np.ones(10)] * 3, 500, 0.95, rng) == (1.0, 1.0)
+    assert np.isnan(hierarchical_bootstrap_interval([np.array([])], 10, 0.95, rng)[0])
+
+
+@pytest.mark.skipif(
+    not (REPO / "runs/fetch_reach_fp32_seed0/checkpoint.pt").exists(),
+    reason="trained FetchReach checkpoint not present",
+)
+def test_runner_resumes_at_condition_level(tmp_path):
+    values = json.loads((REPO / "configs/disturbances/phase1_extended.json").read_text())
+    values.update(
+        episodes=2,
+        checkpoints=[str(REPO / "runs/fetch_reach_fp32_seed0/checkpoint.pt")],
+        output_dir=str(tmp_path),
+        bootstrap_resamples=50,
+        conditions=[
+            {"type": "none", "name": "undisturbed"},
+            {"type": "action_noise", "severity": 0.3},
+            {"type": "observation_noise", "mask": "positions", "severity": 0.01},
+        ],
+    )
+    from quantrl.disturbances.config import experiment_from_dict
+
+    config = experiment_from_dict(values)
+    out = tmp_path / "run"
+    first = run_experiment(config, out, verbose=False)
+    episodes = pd_read(first["episodes"])
+    part = next((out / "parts").glob("*/action_noise*/done.json"))
+    part.unlink()  # simulate an interruption before this condition finished
+    second = run_experiment(config, out, verbose=False, resume=True)
+    assert pd_read(second["episodes"]).equals(episodes)
+    metadata = json.loads((out / "metadata.json").read_text())
+    assert metadata["parts_run"] == 1 and metadata["parts_reused"] == 2
+    assert metadata["checkpoints"][0]["original_evaluator_check"]["identical"]
+    with pytest.raises(ResumeConfigMismatch):
+        run_experiment(config, out, verbose=False)  # resume not requested
+    changed = experiment_from_dict({**values, "perturbation_seed": 1})
+    with pytest.raises(ResumeConfigMismatch):
+        run_experiment(changed, out, verbose=False, resume=True)
+
+
+def pd_read(path):
+    import pandas as pd
+
+    return pd.read_csv(path)
