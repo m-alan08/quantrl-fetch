@@ -365,3 +365,152 @@ def test_undisturbed_matches_existing_evaluation():
         assert reference.episode_return == trajectory.rewards.sum()
         assert np.isclose(reference.final_distance, trajectory.distances[-1])
     env.close()
+
+
+# ---------------------------------------------------------------- observation masks
+
+from quantrl.disturbances.observation_layout import (  # noqa: E402
+    OBJECT,
+    REACH,
+    control_period,
+    layout_for,
+    validate_layout,
+)
+from quantrl.disturbances.perturbations import (  # noqa: E402
+    ObservationNoise,
+    goal_in_distribution,
+)
+
+
+@pytest.fixture(scope="module")
+def push_env():
+    env = make_env(EnvConfig(env_id="FetchPush-v4"))
+    yield env
+    env.close()
+
+
+def _noise_on(env, mask, severity=0.01, seed=SEED, step=0):
+    observation, _ = env.reset(seed=seed)
+    unwrapped = env.unwrapped
+    layout = layout_for(unwrapped, observation["observation"].shape[0])
+    spec = DisturbanceSpec("observation_noise", severity, mask=mask)
+    perturbation = ObservationNoise(spec, perturbation_rng(PSEED, seed, spec.type, 0), 50)
+    perturbation.configure(layout, control_period(unwrapped))
+    view = {
+        "observation": observation["observation"].astype(np.float64),
+        "desired_goal": observation["desired_goal"].astype(np.float64),
+    }
+    noisy = perturbation.apply(step, view)
+    return view, noisy, layout, control_period(unwrapped)
+
+
+@pytest.mark.parametrize("env_name", ["reach_env", "push_env"])
+def test_layout_matches_simulator_during_motion(env_name, request):
+    env = request.getfixturevalue(env_name)
+    observation, _ = env.reset(seed=SEED)
+    layout = layout_for(env.unwrapped, observation["observation"].shape[0])
+    assert layout is (OBJECT if env_name == "push_env" else REACH)
+    assert sum(s.stop - s.start for s in layout.slices.values()) == layout.size
+    rng = np.random.default_rng(0)
+    for _ in range(10):
+        observation, *_ = env.step(rng.uniform(-1, 1, 4).astype(np.float32))
+        validate_layout(env.unwrapped, observation["observation"], layout)
+    assert np.isclose(control_period(env.unwrapped), 0.04)
+
+
+def test_position_mask_on_reach_touches_only_gripper_position(reach_env):
+    view, noisy, layout, _ = _noise_on(reach_env, "positions")
+    changed = np.flatnonzero(noisy["observation"] != view["observation"])
+    assert changed.tolist() == [0, 1, 2]
+    assert np.array_equal(noisy["desired_goal"], view["desired_goal"])
+
+
+def test_position_mask_on_push_keeps_relative_position_consistent(push_env):
+    view, noisy, layout, _ = _noise_on(push_env, "positions")
+    changed = set(np.flatnonzero(noisy["observation"] != view["observation"]).tolist())
+    assert changed == set(range(0, 9))  # gripper, object, and the derived relative position
+    obs = noisy["observation"]
+    assert np.allclose(obs[6:9], obs[3:6] - obs[0:3])
+    assert np.array_equal(noisy["desired_goal"], view["desired_goal"])
+
+
+def test_velocity_mask_uses_metres_per_second(push_env):
+    view, noisy, layout, dt = _noise_on(push_env, "velocities", severity=0.5)
+    delta = noisy["observation"] - view["observation"]
+    changed = set(np.flatnonzero(delta).tolist())
+    assert changed == set(range(14, 17)) | set(range(20, 25))
+    draw = perturbation_rng(PSEED, SEED, "observation_noise", 0).standard_normal(25)
+    assert np.allclose(delta[20:23], 0.5 * dt * draw[20:23])
+    assert np.allclose(delta[14:17], 0.5 * dt * draw[14:17] - delta[20:23])
+
+
+def test_masks_share_draws_and_are_reproducible(push_env):
+    _, full, _, _ = _noise_on(push_env, "full", severity=0.01)
+    view, positions, _, _ = _noise_on(push_env, "positions", severity=0.01)
+    _, again, _, _ = _noise_on(push_env, "positions", severity=0.01)
+    assert np.array_equal(positions["observation"], again["observation"])
+    # the gripper and object position noise is the same draw the full mask uses there
+    assert np.allclose(positions["observation"][0:6], full["observation"][0:6])
+    _, other_seed, _, _ = _noise_on(push_env, "positions", severity=0.01, seed=SEED + 1)
+    assert not np.allclose(other_seed["observation"][0:3] - view["observation"][0:3], 0)
+
+
+def test_masked_noise_never_reaches_ground_truth(push_env):
+    normalizer = FrozenNormalizer(GoalObservationNormalizer(25, 3, eps=1.0, normalized_clip=200.0))
+    seen = []
+
+    def policy(inputs):
+        seen.append(inputs[0].copy())
+        return np.tile(np.array([0.3, -0.2, 0.0, 0.0]), (inputs.shape[0], 1))
+
+    spec = DisturbanceSpec("observation_noise", 0.02, onset=5, duration=10, mask="positions")
+    trajectory = run_disturbed_episode(push_env, policy, normalizer, condition(spec), SEED, PSEED)
+    clean = run_disturbed_episode(push_env, policy, normalizer, ConditionSpec("u", ()), SEED, PSEED)
+    # the policy ignores its input here, so the true trajectory must be identical
+    assert np.array_equal(trajectory.achieved_goals, clean.achieved_goals)
+    assert np.array_equal(trajectory.desired_goals, clean.desired_goals)
+    assert np.flatnonzero(trajectory.observation_error > 0).tolist() == list(range(5, 15))
+    unwrapped = push_env.unwrapped
+    site = unwrapped._utils.get_site_xpos(unwrapped.model, unwrapped.data, "object0")
+    assert np.allclose(trajectory.achieved_goals[-1], site)
+    assert all(np.allclose(s[-3:], trajectory.original_goal) for s in seen)
+    normalizer.verify()
+
+
+def test_mask_validation():
+    with pytest.raises(DisturbanceConfigError, match="mask"):
+        validate_disturbance(DisturbanceSpec("observation_noise", 0.01, mask="angles"))
+    with pytest.raises(DisturbanceConfigError, match="only applies"):
+        validate_disturbance(
+            DisturbanceSpec(
+                "observation_noise", 0.01, mask="positions", fields=("observation", "desired_goal")
+            )
+        )
+    (entry,) = expand_condition_entry(
+        {"type": "observation_noise", "severity": 0.01, "mask": "positions"}, "x"
+    )
+    assert entry.name == "observation_noise_positions_sev0.01_on0_durinf"
+
+
+def test_goal_shift_goals_lie_in_the_training_goal_range(push_env):
+    push_env.reset(seed=SEED)
+    unwrapped = push_env.unwrapped
+    rng = np.random.default_rng(1)
+    goals = [sample_goal_with_rng(unwrapped, rng) for _ in range(200)]
+    assert all(goal_in_distribution(unwrapped, g) for g in goals)
+    outside = goals[0].copy()
+    outside[0] += 1.0
+    assert not goal_in_distribution(unwrapped, outside)
+    raised = goals[0].copy()
+    raised[2] += 0.1
+    assert not goal_in_distribution(unwrapped, raised)
+
+
+def test_validation_seed_range_is_separate():
+    path = REPO / "configs/disturbances/pilot.json"
+    with pytest.raises(DisturbanceConfigError, match="pilot episode seeds"):
+        load_experiment(path, {"episode_seed_offset": 3_500_000})
+    config = load_experiment(path, {"stage": "validation", "episode_seed_offset": 3_500_000})
+    assert config.episode_seeds[0] == 3_500_000
+    with pytest.raises(DisturbanceConfigError, match="validation episode seeds"):
+        load_experiment(path, {"stage": "validation", "episode_seed_offset": 3_999_990})

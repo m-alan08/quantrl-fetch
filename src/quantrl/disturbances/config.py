@@ -27,13 +27,19 @@ DISTURBANCE_TYPES = (
 STREAM_IDS = {name: index + 1 for index, name in enumerate(DISTURBANCE_TYPES)}
 ACTION_TYPES = ("action_delay", "action_scale", "action_noise")  # application order
 NOISY_OBSERVATION_FIELDS = ("observation", "desired_goal")
+# "full": one raw-unit sigma on every entry of the selected fields (the original behaviour).
+# "positions" and "velocities": physically grouped entries of the `observation` vector with
+# field-appropriate units; see quantrl.disturbances.observation_layout.
+OBSERVATION_MASKS = ("full", "positions", "velocities")
 BASELINE_TYPE = "none"
 
 # Episode seed ranges. Training-time evaluation uses 1_000_000+ and PTQ/QAT calibration uses
-# 2_000_000+ (see quantrl.config.EvalConfig). Disturbance pilots use 3_000_000+; the range
-# 4_000_000+ is reserved for held-out disturbance evaluation and is never used by pilots.
+# 2_000_000+ (see quantrl.config.EvalConfig). Disturbance pilots use [3_000_000, 3_500_000),
+# validation runs (baseline characterization, design decisions) use [3_500_000, 4_000_000),
+# and [4_000_000, 5_000_000) is reserved for the final held-out test.
 SEED_RANGES = {
-    "pilot": (3_000_000, 4_000_000),
+    "pilot": (3_000_000, 3_500_000),
+    "validation": (3_500_000, 4_000_000),
     "heldout": (4_000_000, 5_000_000),
 }
 
@@ -53,7 +59,10 @@ class DisturbanceSpec:
     - action_scale: fraction of the commanded action removed, executed = (1 - s) * action
     - action_noise: standard deviation of Gaussian noise added to the action (action units)
     - observation_noise: standard deviation of Gaussian noise added to the controller's copy
-      of the selected observation fields (raw units: metres for positions)
+      of the observation. mask "full": raw units on every entry of ``fields``; mask
+      "positions": metres on the gripper and object Cartesian positions; mask "velocities":
+      metres per second on the linear velocities (converted to the observation's per-step
+      units by multiplying by the control period)
     - goal_shift: minimum Euclidean distance (metres) between the old and the new goal
     - action_delay: number of decision steps of delay (integer)
     """
@@ -64,6 +73,7 @@ class DisturbanceSpec:
     duration: int | None = None
     fields: tuple[str, ...] = ("observation",)
     max_attempts: int = 1000
+    mask: str = "full"
 
     def active(self, step: int) -> bool:
         if step < self.onset:
@@ -79,6 +89,7 @@ class DisturbanceSpec:
         }
         if self.type == "observation_noise":
             values["fields"] = list(self.fields)
+            values["mask"] = self.mask
         if self.type == "goal_shift":
             values["max_attempts"] = self.max_attempts
         return values
@@ -88,6 +99,24 @@ class DisturbanceSpec:
 class ConditionSpec:
     name: str
     disturbances: tuple[DisturbanceSpec, ...]
+    env_ids: tuple[str, ...] | None = None  # None: every environment
+
+    def applies_to(self, env_id: str) -> bool:
+        return self.env_ids is None or env_id in self.env_ids
+
+    @property
+    def window_end(self) -> int | None:
+        """Decision index after the last disturbed decision, or None if any disturbance lasts
+        to the end of the episode (a permanent change, including every goal shift)."""
+        if not self.disturbances or any(d.duration is None for d in self.disturbances):
+            return None
+        return max(d.onset + int(d.duration) for d in self.disturbances if d.duration)
+
+    @property
+    def regime(self) -> str:
+        if self.is_baseline:
+            return "none"
+        return "transient" if self.window_end is not None else "permanent"
 
     @property
     def is_baseline(self) -> bool:
@@ -98,7 +127,13 @@ class ConditionSpec:
         return min((d.onset for d in self.disturbances), default=None)
 
     def to_dict(self) -> dict[str, Any]:
-        return {"name": self.name, "disturbances": [d.to_dict() for d in self.disturbances]}
+        values: dict[str, Any] = {
+            "name": self.name,
+            "disturbances": [d.to_dict() for d in self.disturbances],
+        }
+        if self.env_ids is not None:
+            values["env_ids"] = list(self.env_ids)
+        return values
 
 
 @dataclass(frozen=True)
@@ -182,6 +217,11 @@ def validate_disturbance(spec: DisturbanceSpec, horizon: int | None = None) -> D
             f"observation_noise fields must be a non-empty subset of "
             f"{NOISY_OBSERVATION_FIELDS}, got {spec.fields!r}"
         )
+    if spec.type == "observation_noise":
+        if spec.mask not in OBSERVATION_MASKS:
+            problems.append(f"mask must be one of {OBSERVATION_MASKS}, got {spec.mask!r}")
+        elif spec.mask != "full" and tuple(spec.fields) != ("observation",):
+            problems.append(f"mask {spec.mask!r} only applies to fields ['observation']")
     if spec.type == "goal_shift":
         if spec.duration is not None:
             problems.append("goal_shift is a persistent change, so duration must be null")
@@ -196,7 +236,10 @@ def validate_disturbance(spec: DisturbanceSpec, horizon: int | None = None) -> D
 
 def condition_name(spec: DisturbanceSpec) -> str:
     duration = "inf" if spec.duration is None else str(spec.duration)
-    return f"{spec.type}_sev{spec.severity:g}_on{spec.onset}_dur{duration}"
+    kind = spec.type
+    if spec.type == "observation_noise" and spec.mask != "full":
+        kind = f"{spec.type}_{spec.mask}"
+    return f"{kind}_sev{spec.severity:g}_on{spec.onset}_dur{duration}"
 
 
 ENTRY_KEYS = {
@@ -209,14 +252,25 @@ ENTRY_KEYS = {
     "fields",
     "max_attempts",
     "name",
+    "mask",
+    "env_ids",
 }
 
 
 def expand_condition_entry(entry: dict[str, Any], where: str) -> list[ConditionSpec]:
     _require_keys(where, entry, ENTRY_KEYS, {"type"})
+    env_ids = entry.get("env_ids")
+    if env_ids is not None:
+        if (
+            not isinstance(env_ids, list)
+            or not env_ids
+            or not all(isinstance(e, str) for e in env_ids)
+        ):
+            raise DisturbanceConfigError(f"{where}: env_ids must be a non-empty list of ids")
+        env_ids = tuple(env_ids)
     if entry["type"] == BASELINE_TYPE:
-        _require_keys(where, entry, {"type", "name"}, {"type"})
-        return [ConditionSpec(entry.get("name", "undisturbed"), ())]
+        _require_keys(where, entry, {"type", "name", "env_ids"}, {"type"})
+        return [ConditionSpec(entry.get("name", "undisturbed"), (), env_ids)]
     if ("severities" in entry) == ("severity" in entry):
         raise DisturbanceConfigError(f"{where}: give exactly one of severity or severities")
     if "onsets" in entry and "onset" in entry:
@@ -238,9 +292,11 @@ def expand_condition_entry(entry: dict[str, Any], where: str) -> list[ConditionS
             duration=entry.get("duration"),
             fields=tuple(entry.get("fields", ("observation",))),
             max_attempts=entry.get("max_attempts", 1000),
+            mask=entry.get("mask", "full"),
         )
         validate_disturbance(spec)
-        conditions.append(ConditionSpec(entry.get("name", condition_name(spec)), (spec,)))
+        name = entry.get("name", condition_name(spec))
+        conditions.append(ConditionSpec(name, (spec,), env_ids))
     return conditions
 
 
@@ -290,8 +346,19 @@ def validate_experiment(config: ExperimentConfig) -> ExperimentConfig:
         problems.append("checkpoints must list at least one checkpoint")
     if not config.conditions:
         problems.append("at least one condition is needed")
-    names = [condition.name for condition in config.conditions]
-    duplicates = sorted({name for name in names if names.count(name) > 1})
+    duplicates = sorted(
+        {
+            first.name
+            for index, first in enumerate(config.conditions)
+            for second in config.conditions[index + 1 :]
+            if first.name == second.name
+            and (
+                first.env_ids is None
+                or second.env_ids is None
+                or set(first.env_ids) & set(second.env_ids)
+            )
+        }
+    )
     if duplicates:
         problems.append(f"duplicate condition names {duplicates}")
     if not isinstance(config.save_trajectories, bool):

@@ -17,6 +17,7 @@ from typing import Any
 import numpy as np
 
 from quantrl.disturbances.config import STREAM_IDS, DisturbanceSpec
+from quantrl.disturbances.observation_layout import FetchObservationLayout, masked_noise
 
 
 class PerturbationEffectError(RuntimeError):
@@ -100,12 +101,27 @@ class ObservationNoise(Perturbation):
     are never touched.
     """
 
+    layout: FetchObservationLayout | None = None
+    dt: float = 0.0
+
+    def configure(self, layout: FetchObservationLayout, dt: float) -> None:
+        self.layout = layout
+        self.dt = dt
+
     def apply(self, step: int, view: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
         noisy = {key: value.copy() for key, value in view.items()}
         draws = {key: self.rng.standard_normal(view[key].shape) for key in self.spec.fields}
         if self.spec.active(step):
             for key, draw in draws.items():
-                noisy[key] = noisy[key] + self.spec.severity * draw
+                if key == "observation" and self.spec.mask != "full":
+                    if self.layout is None:
+                        raise RuntimeError("observation mask needs configure(layout, dt)")
+                    noise = masked_noise(
+                        self.layout, self.spec.mask, self.spec.severity, draw, self.dt
+                    )
+                else:
+                    noise = self.spec.severity * draw
+                noisy[key] = noisy[key] + noise
         changed = any(not np.array_equal(view[key], noisy[key]) for key in view)
         self.active_steps[step] = self.spec.active(step)
         self.changed_steps[step] = changed
@@ -125,6 +141,22 @@ def sample_goal_with_rng(unwrapped: Any, rng: np.random.Generator) -> np.ndarray
     finally:
         unwrapped._np_random = original
     return goal
+
+
+def goal_in_distribution(unwrapped: Any, goal: np.ndarray, tolerance: float = 1e-9) -> bool:
+    """Whether ``goal`` lies in the support of the environment's own goal distribution (the
+    distribution the policy was trained on): a box of half-width ``target_range`` around the
+    initial gripper position (plus ``target_offset`` with an object, at table height when the
+    target is not in the air)."""
+    center = np.asarray(unwrapped.initial_gripper_xpos[:3], dtype=np.float64).copy()
+    if unwrapped.has_object:
+        center = center + unwrapped.target_offset
+        if not unwrapped.target_in_the_air and abs(goal[2] - unwrapped.height_offset) > tolerance:
+            return False
+        offset = np.abs(goal[:2] - center[:2])
+    else:
+        offset = np.abs(goal - center)
+    return bool(np.all(offset <= unwrapped.target_range + tolerance))
 
 
 class GoalShift(Perturbation):
@@ -152,6 +184,8 @@ class GoalShift(Perturbation):
                 f"goal_shift found no goal at least {self.spec.severity} m from the current goal "
                 f"in {self.spec.max_attempts} draws"
             )
+        if not goal_in_distribution(unwrapped, candidate):
+            raise PerturbationEffectError(f"sampled goal {candidate} is outside the goal range")
         unwrapped.goal = candidate.copy()
         self.changed_steps[step] = True
         self.event = {
@@ -160,6 +194,7 @@ class GoalShift(Perturbation):
             "new_goal": candidate.copy(),
             "shift_distance": distance,
             "attempts": attempts,
+            "in_goal_distribution": True,
         }
         return candidate
 

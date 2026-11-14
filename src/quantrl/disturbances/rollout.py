@@ -22,6 +22,7 @@ import gymnasium as gym
 import numpy as np
 
 from quantrl.disturbances.config import ACTION_TYPES, ConditionSpec
+from quantrl.disturbances.observation_layout import control_period, layout_for, validate_layout
 from quantrl.disturbances.perturbations import (
     ActionPerturbation,
     GoalShift,
@@ -123,6 +124,10 @@ def run_disturbed_episode(
     goal_perturbations = [p for p in perturbations if isinstance(p, GoalShift)]
 
     observation, _ = env.reset(seed=episode_seed)
+    layout = layout_for(unwrapped, np.asarray(observation["observation"]).shape[0])
+    validate_layout(unwrapped, observation["observation"], layout)
+    for noise_perturbation in observation_perturbations:
+        noise_perturbation.configure(layout, control_period(unwrapped))
     goal_dim = np.asarray(observation["desired_goal"]).shape[0]
     achieved = np.zeros((horizon + 1, goal_dim))
     desired = np.zeros((horizon + 1, goal_dim))
@@ -179,6 +184,7 @@ def run_disturbed_episode(
         rewards[step] = float(reward)
         successes[step] = bool(info["is_success"])
 
+    validate_layout(unwrapped, observation["observation"], layout)
     distances = np.linalg.norm(achieved - desired, axis=-1)
     recomputed = distances[1:] < threshold
     if not np.array_equal(recomputed, successes):
