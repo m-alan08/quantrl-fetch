@@ -151,7 +151,8 @@ def test_goal_shift_clears_success_history_and_window():
     # outside the new goal's radius, but never inside it: no departure warning
     assert trace.departure_count[25:].max() == 0
     assert np.isnan(trace.deficit[25:30]).all()
-    assert trace.warning_kind == "deficit" and trace.first_warning >= 25 + 5
+    assert trace.warning_kind == "deficit"
+    assert trace.first_warning is not None and trace.first_warning >= 25 + 5
 
 
 def test_config_validation():
