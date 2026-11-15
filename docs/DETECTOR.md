@@ -65,7 +65,7 @@ All nine settings are in `results/detector_progress_deficit_overall.csv`. The pe
 1. **On FetchPush, high detection rates mostly come from warnings in the approach phase, not from discrimination.**
    - Successful and failed episodes warn at the same early states. With k = 3, p = 2 the median first warning is state 4 for both, and the lead-time quartiles of detected failures are all 46.
    - While the gripper travels to the block, the block does not move, so observed progress is zero and any required progress produces a deficit.
-   - Among first warnings on successful Push episodes, 4,103 of 4,382 (k3 p2) and 310 of 1,000 (k10 p5) fire while the object has not yet moved more than 1 mm from its start. This is legitimate gripper repositioning flagged as a failure.
+   - Among first warnings on successful Push episodes, 4,103 of 4,380 (k3 p2) and 310 of 997 (k10 p5) fire while the object has not yet moved more than 1 mm from its start. This is legitimate gripper repositioning flagged as a failure.
    - Disturbances that slow the approach (action scaling, delays, noise) lengthen this phase. That is why disturbed successes have far higher FPR than undisturbed ones (20.6% vs 1.0% at k10 p5).
 2. **The detector can only fire at state k + p − 1 or later, and k states after a goal shift.**
    - A goal shift at step 40 leaves 10 steps. At k = 10 it is essentially undetectable (1 of 120 failures).
