@@ -472,19 +472,31 @@ def run_phase_evaluation(
 
 
 def compare_detectors(
-    results: pd.DataFrame, first: str, second: str, resamples: int, seed: int
+    results: pd.DataFrame,
+    first: str,
+    second: str,
+    resamples: int,
+    seed: int,
+    min_lead: int | None = None,
 ) -> dict[str, Any]:
     """Episode-paired difference (first minus second) in detection rate and false-positive rate
     over the disturbed episodes, with seed-then-episode bootstrap intervals. Choosing which
-    pairs to compare after seeing aggregate results makes these comparisons post hoc."""
+    pairs to compare after seeing aggregate results makes these comparisons post hoc.
+
+    With ``min_lead``, a warning counts only if more than ``min_lead`` steps remain when it
+    fires (warnings with less time left are treated as no warning)."""
     rng = np.random.default_rng(seed)
-    disturbed = results[results["disturbance_type"] != "none"]
+    disturbed = results[results["disturbance_type"] != "none"].copy()
+    if min_lead is not None:
+        disturbed["warned"] = disturbed["warned"].astype(bool) & (
+            disturbed["lead_time"].fillna(0) > min_lead
+        )
     a = disturbed[disturbed["detector"] == first][[*EPISODE_KEYS, "failure", "warned"]]
     b = disturbed[disturbed["detector"] == second][[*EPISODE_KEYS, "warned"]]
     if a.empty or b.empty:
         raise KeyError(f"unknown detector {first if a.empty else second!r}")
     merged = a.merge(b, on=EPISODE_KEYS, suffixes=("", "_other"), validate="one_to_one")
-    row: dict[str, Any] = {"first": first, "second": second}
+    row: dict[str, Any] = {"first": first, "second": second, "min_lead": min_lead}
     for name, failed in (("detection", True), ("fpr", False)):
         part = merged[merged["failure"] == failed]
         ours, theirs = part["warned"].astype(bool), part["warned_other"].astype(bool)

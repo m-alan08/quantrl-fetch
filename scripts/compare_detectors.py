@@ -17,11 +17,21 @@ def main() -> None:
     parser.add_argument("--out", required=True)
     parser.add_argument("--resamples", type=int, default=10_000)
     parser.add_argument("--seed", type=int, default=20261118)
+    parser.add_argument(
+        "--min-lead",
+        type=int,
+        action="append",
+        default=None,
+        help="Also compare counting only warnings with more than this many steps left (repeatable)",
+    )
     arguments = parser.parse_args()
     results = pd.read_csv(arguments.episodes, low_memory=False)
+    leads = [None, *(arguments.min_lead or [])]
     rows = [
-        compare_detectors(results, a, b, arguments.resamples, arguments.seed + index)
-        for index, (a, b) in enumerate(arguments.pair)
+        compare_detectors(results, a, b, arguments.resamples, arguments.seed + index, lead)
+        for index, ((a, b), lead) in enumerate(
+            (pair, lead) for lead in leads for pair in arguments.pair
+        )
     ]
     frame = pd.DataFrame(rows)
     Path(arguments.out).parent.mkdir(parents=True, exist_ok=True)

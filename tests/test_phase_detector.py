@@ -224,3 +224,7 @@ def test_compare_detectors_pairs_episodes():
     assert row["fpr_difference"] == -0.5 and row["fpr_only_second"] == 2
     with pytest.raises(KeyError):
         compare_detectors(pd.DataFrame(rows), "A", "missing", 10, 0)
+    frame = pd.DataFrame(rows)
+    frame["lead_time"] = [3.0 if d == "A" else 20.0 for d in frame["detector"]]
+    late = compare_detectors(frame, "A", "B", 200, 0, min_lead=5)
+    assert late["detection_first"] == 0.0 and late["detection_second"] == 0.5
