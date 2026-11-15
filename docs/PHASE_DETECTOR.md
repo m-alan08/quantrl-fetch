@@ -1,5 +1,7 @@
 # Phase-aware failure detector for FetchPush (exploratory, offline)
 
+> **Superseded conclusion.** The "not shown" verdict below compares the two detectors at threshold 0, where they sit at different false-positive rates. The matched-FPR threshold sweep in [THRESHOLD_SWEEP.md](THRESHOLD_SWEEP.md) finds that phase awareness improves actionable detection at 2–10% FPR on these validation episodes, but not at 20–30%. That comparison is also exploratory.
+
 This compares an interpretable phase-aware detector with the distance-only progress-deficit detector ([DETECTOR.md](DETECTOR.md)) on exactly the same FetchPush episodes. Nothing is trained, and no policy or checkpoint is changed.
 - Code: `src/quantrl/disturbances/phase_detector.py`, `phase_eval.py`, `phase_plots.py`.
 - Scripts: `scripts/evaluate_phase_detector.py`, `scripts/compare_detectors.py`.
