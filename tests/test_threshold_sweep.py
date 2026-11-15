@@ -11,6 +11,7 @@ from quantrl.disturbances.phase_detector import PhaseDetectorConfig, run_phase_d
 from quantrl.disturbances.threshold_sweep import (
     SweepConfigError,
     _stratified_indices,
+    detector_names,
     episode_scores,
     exact_curve,
     first_departure,
@@ -164,3 +165,29 @@ def test_config_and_score_keys(tmp_path):
     (tmp_path / "bad.json").write_text(json.dumps({**values, "target_fprs": [1.5]}))
     with pytest.raises(SweepConfigError):
         load_sweep_config(tmp_path / "bad.json")
+
+
+def test_per_seed_matched_envelope_is_the_best_member():
+    import pandas as pd
+
+    from quantrl.disturbances.threshold_sweep import per_seed_matched
+
+    config = load_sweep_config(CONFIG)
+    rng = np.random.default_rng(3)
+    rows = []
+    for seed in (0, 1):
+        for episode in range(40):
+            row: dict[str, object] = {
+                "training_seed": seed, "disturbance_type": "x", "failure": episode % 3 == 0
+            }  # fmt: skip
+            for name, *_ in detector_names(config):
+                base = rng.normal()
+                for lead in config.min_leads:
+                    row[f"{name}|{lead}"] = base - 0.1 * lead
+            rows.append(row)
+    table = per_seed_matched(pd.DataFrame(rows), config)
+    part = table[(table["training_seed"] == 0) & (table["min_lead"] == 5)
+                 & (table["target_fpr"] == 0.1)]  # fmt: skip
+    members = part[part["detector"].str.startswith("distance")]["detection"]
+    envelope = part[part["detector"] == "envelope:distance_only"]["detection"].iloc[0]
+    assert envelope == members.max()

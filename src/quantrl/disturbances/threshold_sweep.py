@@ -365,6 +365,38 @@ def by_condition(scores: pd.DataFrame, config: SweepConfig) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def per_seed_matched(scores: pd.DataFrame, config: SweepConfig) -> pd.DataFrame:
+    """Matched-FPR detection within each training seed (threshold chosen within the seed),
+    for every detector and the two family envelopes. Point estimates only: a consistency
+    check across the three trained policies, which the episode bootstrap does not resample."""
+    disturbed = scores[scores["disturbance_type"] != "none"]
+    detectors = detector_names(config)
+    rows = []
+    for seed, group in disturbed.groupby("training_seed"):
+        failure = group["failure"].to_numpy(bool)
+        values: dict[tuple, float] = {}
+        for name, *_ in detectors:
+            any_scores = group[f"{name}|0"].to_numpy(float)
+            for lead in config.min_leads:
+                lead_scores = group[f"{name}|{lead}"].to_numpy(float)
+                for target in config.target_fprs:
+                    value = detection_at_fpr(lead_scores[failure], any_scores[~failure], target)[1]
+                    values[(name, lead, target)] = value
+                    rows.append({"training_seed": seed, "detector": name, "min_lead": lead,
+                                 "target_fpr": target, "detection": value})  # fmt: skip
+        for family, members in (
+            ("envelope:distance_only", [d[0] for d in detectors if d[1] == "distance_only"]),
+            ("envelope:phase_aware_m_off",
+             [d[0] for d in detectors if d[1] == "phase_aware" and d[4] is None]),
+        ):  # fmt: skip
+            for lead in config.min_leads:
+                for target in config.target_fprs:
+                    best = np.nanmax([values[(m, lead, target)] for m in members])
+                    rows.append({"training_seed": seed, "detector": family, "min_lead": lead,
+                                 "target_fpr": target, "detection": float(best)})  # fmt: skip
+    return pd.DataFrame(rows)
+
+
 def curves(scores: pd.DataFrame, config: SweepConfig) -> pd.DataFrame:
     disturbed = scores[scores["disturbance_type"] != "none"]
     failure = disturbed["failure"].to_numpy(bool)
@@ -408,6 +440,7 @@ def run_sweep(config: SweepConfig, output_dir: Path, config_path: Path | None = 
         "envelopes": envelopes,
         "paired": paired,
         "by_condition": by_condition(scores, config),
+        "per_seed": per_seed_matched(scores, config),
         "curves": full_curves,
         "curves_grid": curve_on_grid(full_curves),
     }
