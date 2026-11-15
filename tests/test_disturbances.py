@@ -616,3 +616,31 @@ def pd_read(path):
     import pandas as pd
 
     return pd.read_csv(path)
+
+
+def test_gripper_positions_are_ground_truth_and_ignore_observation_noise(push_env):
+    normalizer = FrozenNormalizer(GoalObservationNormalizer(25, 3, eps=1.0, normalized_clip=200.0))
+
+    def policy(inputs):
+        return np.tile(np.array([0.4, 0.2, -0.1, 0.0]), (inputs.shape[0], 1))
+
+    clean = run_disturbed_episode(push_env, policy, normalizer, ConditionSpec("u", ()), SEED, PSEED)
+    assert clean.gripper_positions is not None
+    observation, _ = push_env.reset(seed=SEED)
+    assert np.allclose(clean.gripper_positions[0], observation["observation"][0:3])
+    noisy = run_disturbed_episode(
+        push_env,
+        policy,
+        normalizer,
+        condition(DisturbanceSpec("observation_noise", 0.05, mask="positions")),
+        SEED,
+        PSEED,
+    )
+    assert noisy.gripper_positions is not None
+    unwrapped = push_env.unwrapped
+    site = unwrapped._utils.get_site_xpos(unwrapped.model, unwrapped.data, "robot0:grip")
+    assert np.allclose(noisy.gripper_positions[-1], site)
+    # the policy ignores its input, so the noise must not show up in the logged positions
+    assert np.array_equal(noisy.gripper_positions, clean.gripper_positions)
+    assert clean.gripper_positions.shape == (51, 3)
+    assert np.linalg.norm(clean.gripper_positions[-1] - clean.gripper_positions[0]) > 0.05

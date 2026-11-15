@@ -87,6 +87,9 @@ class EpisodeTrajectory:
     active: dict[str, np.ndarray] = field(default_factory=dict)  # label -> (T,) bool
     goal_events: list[dict[str, Any]] = field(default_factory=list)
     initial_success: bool = False
+    # (T+1, 3) ground-truth gripper (grip site) position, read from the simulator's
+    # observation before any observation noise; layout validated against the simulator
+    gripper_positions: np.ndarray | None = None
 
 
 def _controller_view(observation: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
@@ -140,6 +143,9 @@ def run_disturbed_episode(
     base_history: list[np.ndarray] = []
 
     original_goal = np.asarray(unwrapped.goal, np.float64).copy()
+    gripper_slice = layout.slices["gripper_position"]
+    gripper = np.zeros((horizon + 1, 3))
+    gripper[0] = observation["observation"][gripper_slice]
     achieved[0] = observation["achieved_goal"]
     desired[0] = unwrapped.goal
     if not np.allclose(observation["desired_goal"], unwrapped.goal):
@@ -178,6 +184,7 @@ def run_disturbed_episode(
                 f"(terminated={terminated}, truncated={truncated}, horizon={horizon})"
             )
         achieved[step + 1] = observation["achieved_goal"]
+        gripper[step + 1] = observation["observation"][gripper_slice]
         desired[step + 1] = unwrapped.goal
         if not np.allclose(observation["desired_goal"], unwrapped.goal):
             raise RolloutContractError("observation desired_goal differs from the simulator goal")
@@ -225,4 +232,5 @@ def run_disturbed_episode(
         active=labels,
         goal_events=[shift.event for shift in goal_perturbations if shift.event is not None],
         initial_success=bool(distances[0] < threshold),
+        gripper_positions=gripper,
     )

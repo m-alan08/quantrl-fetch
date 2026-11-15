@@ -1,0 +1,125 @@
+{
+  "name": "phase1_extended_push_gripper",
+  "description": "FetchPush-only rerun of phase1_extended with identical seeds, perturbation seed and conditions, adding per-state ground-truth gripper positions. Used for the phase-aware detector; its episodes are checked to match phase1_extended exactly. Reach-only conditions are skipped automatically through env_ids.",
+  "stage": "validation",
+  "episodes": 100,
+  "episode_seed_offset": 3500000,
+  "perturbation_seed": 20261115,
+  "checkpoints": [
+    "runs/fetch_push_fp32_seed0/checkpoint.pt",
+    "runs/fetch_push_fp32_seed1/checkpoint.pt",
+    "runs/fetch_push_fp32_seed2/checkpoint.pt"
+  ],
+  "conditions": [
+    {
+      "type": "none",
+      "name": "undisturbed"
+    },
+    {
+      "type": "action_scale",
+      "severities": [
+        0.5,
+        0.65,
+        0.75,
+        0.85
+      ],
+      "onset": 0,
+      "duration": null,
+      "env_ids": [
+        "FetchPush-v4"
+      ]
+    },
+    {
+      "type": "action_scale",
+      "severities": [
+        0.75,
+        0.9
+      ],
+      "onset": 0,
+      "duration": null,
+      "env_ids": [
+        "FetchReach-v4"
+      ]
+    },
+    {
+      "type": "action_noise",
+      "severities": [
+        0.3,
+        0.6,
+        1.0
+      ],
+      "onset": 0,
+      "duration": null
+    },
+    {
+      "type": "action_delay",
+      "severities": [
+        1,
+        3
+      ],
+      "onset": 0,
+      "duration": null
+    },
+    {
+      "type": "goal_shift",
+      "severity": 0.1,
+      "onsets": [
+        25,
+        40
+      ],
+      "duration": null,
+      "max_attempts": 1000
+    },
+    {
+      "type": "observation_noise",
+      "mask": "positions",
+      "severities": [
+        0.005,
+        0.01,
+        0.02
+      ],
+      "onset": 0,
+      "duration": null
+    },
+    {
+      "type": "action_scale",
+      "severities": [
+        0.5,
+        0.85
+      ],
+      "onset": 15,
+      "duration": 10
+    },
+    {
+      "type": "action_noise",
+      "severities": [
+        0.6,
+        1.0
+      ],
+      "onset": 15,
+      "duration": 10
+    },
+    {
+      "type": "observation_noise",
+      "mask": "full",
+      "severity": 0.01,
+      "onset": 0,
+      "duration": null
+    },
+    {
+      "type": "observation_noise",
+      "mask": "velocities",
+      "severities": [
+        0.05,
+        0.25
+      ],
+      "onset": 0,
+      "duration": null
+    }
+  ],
+  "output_dir": "~/quantrl-experiments",
+  "save_trajectories": true,
+  "bootstrap_resamples": 10000,
+  "confidence": 0.95,
+  "torch_threads": 1
+}

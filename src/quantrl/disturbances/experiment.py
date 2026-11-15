@@ -223,6 +223,9 @@ def trajectory_rows(
         for axis in range(trajectory.achieved_goals.shape[1]):
             row[f"achieved_{axis}"] = trajectory.achieved_goals[state, axis]
             row[f"goal_{axis}"] = trajectory.desired_goals[state, axis]
+        if trajectory.gripper_positions is not None:
+            for axis in range(3):
+                row[f"gripper_{axis}"] = trajectory.gripper_positions[state, axis]
         if state == 0:
             row["success"] = trajectory.initial_success
         else:
