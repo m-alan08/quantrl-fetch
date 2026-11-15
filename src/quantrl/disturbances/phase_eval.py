@@ -469,3 +469,40 @@ def run_phase_evaluation(
     paths["metadata"] = output_dir / "phase_detector_metadata.json"
     paths["metadata"].write_text(json.dumps(metadata, indent=2, default=str) + "\n")
     return paths
+
+
+def compare_detectors(
+    results: pd.DataFrame, first: str, second: str, resamples: int, seed: int
+) -> dict[str, Any]:
+    """Episode-paired difference (first minus second) in detection rate and false-positive rate
+    over the disturbed episodes, with seed-then-episode bootstrap intervals. Choosing which
+    pairs to compare after seeing aggregate results makes these comparisons post hoc."""
+    rng = np.random.default_rng(seed)
+    disturbed = results[results["disturbance_type"] != "none"]
+    a = disturbed[disturbed["detector"] == first][[*EPISODE_KEYS, "failure", "warned"]]
+    b = disturbed[disturbed["detector"] == second][[*EPISODE_KEYS, "warned"]]
+    if a.empty or b.empty:
+        raise KeyError(f"unknown detector {first if a.empty else second!r}")
+    merged = a.merge(b, on=EPISODE_KEYS, suffixes=("", "_other"), validate="one_to_one")
+    row: dict[str, Any] = {"first": first, "second": second}
+    for name, failed in (("detection", True), ("fpr", False)):
+        part = merged[merged["failure"] == failed]
+        ours, theirs = part["warned"].astype(bool), part["warned_other"].astype(bool)
+        differences = [
+            (part[part["training_seed"] == s]["warned"].astype(float)
+             - part[part["training_seed"] == s]["warned_other"].astype(float)).to_numpy()
+            for s in sorted(part["training_seed"].unique())
+        ]  # fmt: skip
+        low, high = hierarchical_bootstrap_interval(differences, resamples, 0.95, rng)
+        row.update(
+            {
+                f"{name}_first": float(ours.mean()),
+                f"{name}_second": float(theirs.mean()),
+                f"{name}_difference": float(ours.mean() - theirs.mean()),
+                f"{name}_difference_ci_low": low,
+                f"{name}_difference_ci_high": high,
+                f"{name}_only_first": int((ours & ~theirs).sum()),
+                f"{name}_only_second": int((~ours & theirs).sum()),
+            }
+        )
+    return row

@@ -193,3 +193,34 @@ def test_context_and_warning_row_timing():
     assert late["late_by_object_speed"]
     quiet = warning_row("x", "phase_aware", None, context, evaluation, 0.01, None, {})
     assert quiet["lead_time"] is None and quiet["warned"] is False
+
+
+def test_compare_detectors_pairs_episodes():
+    import pandas as pd
+
+    from quantrl.disturbances.phase_eval import compare_detectors
+
+    rows = []
+    for seed in (0, 1):
+        for episode, (failure, a, b) in enumerate(
+            [(True, True, False), (True, True, True), (False, False, True), (False, False, False)]
+        ):
+            for detector, warned in (("A", a), ("B", b)):
+                rows.append(
+                    {
+                        "env_id": "e",
+                        "training_seed": seed,
+                        "condition": "c",
+                        "episode_seed": episode,
+                        "disturbance_type": "x",
+                        "failure": failure,
+                        "detector": detector,
+                        "warned": warned,
+                    }
+                )
+    row = compare_detectors(pd.DataFrame(rows), "A", "B", 200, 0)
+    assert row["detection_first"] == 1.0 and row["detection_second"] == 0.5
+    assert row["detection_difference"] == 0.5 and row["detection_only_first"] == 2
+    assert row["fpr_difference"] == -0.5 and row["fpr_only_second"] == 2
+    with pytest.raises(KeyError):
+        compare_detectors(pd.DataFrame(rows), "A", "missing", 10, 0)
