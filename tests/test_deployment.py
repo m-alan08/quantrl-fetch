@@ -61,13 +61,21 @@ def test_nibble_packing_preserves_odd_shapes_and_all_levels():
 
 @pytest.mark.parametrize(
     "backend",
-    ["torch_fp32", "torchscript_fp32", "torch_int8", "packed4_load_fp32", "ort_fp32", "ort_int8"],
+    [
+        "torch_fp32",
+        "torchscript_fp32",
+        "torch_int8",
+        "packed4_load_fp32",
+        "ort_fp32",
+        "ort_int8",
+        "ort_packed4",
+    ],
 )
 def test_export_parity_normalization_and_source_preservation(source, tmp_path, backend):
     path, bits = source
     if "int8" in backend and bits == 32:
         pytest.skip("No implicit FP32 quantization")
-    if backend == "packed4_load_fp32" and bits != 4:
+    if backend in ("packed4_load_fp32", "ort_packed4") and bits != 4:
         pytest.skip("Packed nibble export requires 4-bit grid")
     if backend.startswith("ort"):
         pytest.importorskip("onnxruntime")

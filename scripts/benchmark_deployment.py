@@ -259,6 +259,7 @@ def main():
                 if stage == "profile" and item["backend"] not in [
                     "torch_int8",
                     "ort_int8",
+                    "ort_packed4",
                     "ort_fp32",
                     "ort_fp16",
                 ]:

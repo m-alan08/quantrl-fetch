@@ -21,6 +21,7 @@ BACKENDS = (
     "ort_fp32",
     "ort_fp16",
     "ort_int8",
+    "ort_packed4",
     "mlx_fp32",
     "mlx_fp16",
     "mlx_packed4",
@@ -34,7 +35,7 @@ def export_actor(checkpoint: str | Path, destination: Path, backend: str) -> dic
     if backend not in BACKENDS:
         raise ValueError(backend)
     integer = backend in ("torch_int8", "ort_int8")
-    packed = backend in ("packed4_load_fp32", "mlx_packed4")
+    packed = backend in ("packed4_load_fp32", "mlx_packed4", "ort_packed4")
     mode = "integer" if integer else ("packed4" if packed else "float")
     manifest = export_bundle(checkpoint, destination, mode)
     spec, arrays = read_bundle(destination)
@@ -94,7 +95,7 @@ def export_actor(checkpoint: str | Path, destination: Path, backend: str) -> dic
                 arithmetic="FP32 matmul; storage-only control",
                 native_low_precision_claim="None",
             )
-        else:
+        elif backend == "mlx_packed4":
             meta.update(
                 dequantization="Packed uint32 weights consumed by MLX quantized_matmul",
                 arithmetic="Mixed packed-weight/float-activation kernel; INT4 ALU not established",
@@ -121,7 +122,24 @@ def export_actor(checkpoint: str | Path, destination: Path, backend: str) -> dic
             np.savez(destination / "mlx_weights.npz", **mlx_arrays)
             meta["logical_array_bytes"] = sum(v.nbytes for v in mlx_arrays.values())
     if backend.startswith("ort_"):
-        export_onnx(destination, destination / "actor.onnx", integer=integer, half=half)
+        export_onnx(
+            destination,
+            destination / "actor.onnx",
+            integer=integer,
+            half=half,
+            packed4=backend == "ort_packed4",
+        )
+        import onnx
+
+        meta["logical_array_bytes"] = sum(
+            len(t.raw_data) for t in onnx.load(destination / "actor.onnx").graph.initializer
+        )
+        if backend == "ort_packed4":
+            meta.update(
+                dequantization="ORT MatMulNBits consumes packed blocks; accuracy_level=0",
+                arithmetic="Packed W4 / FP32 activation operator; INT4 ALU not established",
+                native_low_precision_claim="Verified CPU packed-weight kernel, no ISA claim",
+            )
     if backend == "torchscript_fp32" or backend.startswith("coreml_"):
         module = FrozenActor(spec, arrays).eval()
         traced = torch.jit.trace(module, torch.zeros(1, input_dim), check_trace=True)
@@ -177,6 +195,7 @@ def export_actor(checkpoint: str | Path, destination: Path, backend: str) -> dic
         "ort_fp32",
         "ort_fp16",
         "ort_int8",
+        "ort_packed4",
         "torchscript_fp32",
         "mlx_packed4",
     ) or backend.startswith("coreml_"):
@@ -195,7 +214,7 @@ def export_actor(checkpoint: str | Path, destination: Path, backend: str) -> dic
     if backend == "torch_reference":
         meta["serialized_bytes"] = Path(checkpoint).stat().st_size
         meta["artifact_note"] = (
-            "Research reference loads full training checkpoint; compare against slim torch_fp32 baseline"
+            "Research reference loads full training state; use slim torch_fp32 baseline"
         )
     meta["files"] = {str(p.relative_to(destination)): file_sha256(p) for p in files}
     (destination / "deployment.json").write_text(json.dumps(meta, indent=2) + "\n")

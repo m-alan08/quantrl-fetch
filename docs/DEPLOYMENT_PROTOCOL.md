@@ -72,3 +72,19 @@ chronological timings. Do not force clock speeds or claim thermal equivalence.
 Use multiple backend orders, show repeat variability. GPU synchronization and
 host/device copies are mandatory. Small MLP overhead may dominate: storage-only
 benefits or slowdowns are valid results. Reuse checkpoints and preserve originals.
+
+## Additional faithful CPU packed-weight probe
+
+Before held-out evaluation, a separate fixed plan `configs/deployment/ort4.json`
+tests `MatMulNBits` on the same Reach/Push 4-bit actors, with same-runtime FP32 and
+INT8 controls. Encode the existing symmetric -7..7 weights as 1..15 with implicit
+zero point 8, repeat the original per-output scales across 32-element blocks, and
+pad stored weight rows with zero-valued codes. Use original K, no new quantization,
+and accuracy_level=0. Verify numerical parity before execution. This is packed W4 /
+FP32 activation execution, not a claim about integer INT4 arithmetic or acceleration.
+Do not overlap its timing workers with primary timing/evaluation or test jobs.
+
+MLX FP32 uses `MLX_ENABLE_TF32=0`, because the installed MLX defaults to reduced
+precision for float32 matrix multiplication. Keep initial default-TF32 diagnostic
+results in probes.json. Core ML compression of FP32 sources is explicitly a new
+weight-only PTQ recipe; it is never substituted for existing QAT checkpoints.

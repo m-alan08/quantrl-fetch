@@ -4,10 +4,12 @@ from pathlib import Path
 
 import numpy as np
 
-from quantrl.deployment.model import read_bundle
+from quantrl.deployment.artifacts import pack_nibbles, read_bundle, unpack_nibbles
 
 
-def export_onnx(bundle: Path, output: Path, integer: bool = False, half: bool = False) -> None:
+def export_onnx(
+    bundle: Path, output: Path, integer: bool = False, half: bool = False, packed4: bool = False
+) -> None:
     import onnx
     from onnx import TensorProto, helper, numpy_helper
 
@@ -63,7 +65,25 @@ def export_onnx(bundle: Path, output: Path, integer: bool = False, half: bool = 
                 x = op("Mul", [x, scale], f"dequant{i}")
         elif integer:
             raise ValueError("Integer export needs frozen activation quantization")
-        if not integer:
+        if packed4:
+            n, k = spec["shape"]
+            blocks = (k + 31) // 32
+            q = unpack_nibbles(arrays[f"p{i}"], (n, k)) + 1
+            q = np.pad(q, ((0, 0), (0, blocks * 32 - k)), constant_values=8)
+            packed_weight = pack_nibbles(q).reshape(n, blocks, 16)
+            scales = np.repeat(arrays[f"s{i}"][:, None], blocks, axis=1).reshape(-1)
+            x = op(
+                "MatMulNBits",
+                [x, constant(f"w{i}", packed_weight), constant(f"ws{i}", scales)],
+                f"mm{i}",
+                domain="com.microsoft",
+                K=k,
+                N=n,
+                bits=4,
+                block_size=32,
+                accuracy_level=0,
+            )
+        elif not integer:
             x = op(
                 "MatMul", [x, constant(f"w{i}", arrays[f"w{i}"].T.astype(dtype).copy())], f"mm{i}"
             )
@@ -89,6 +109,9 @@ def export_onnx(bundle: Path, output: Path, integer: bool = False, half: bool = 
         ],
         initializers,
     )
-    model = helper.make_model(graph, opset_imports=[helper.make_opsetid("", 17)], ir_version=10)
+    imports = [helper.make_opsetid("", 17)]
+    if packed4:
+        imports.append(helper.make_opsetid("com.microsoft", 1))
+    model = helper.make_model(graph, opset_imports=imports, ir_version=10)
     onnx.checker.check_model(model)
     onnx.save(model, output)
