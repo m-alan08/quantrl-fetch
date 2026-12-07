@@ -57,3 +57,14 @@ are resource costs of the experiment, not integer deployment benefits.
 
 Seed correction before any pilot: the disturbance study reserves 4–5 million;
 this study uses entirely new 7–10 million ranges to preserve that holdout.
+
+## Control correction during development
+
+Initial runner label `qat_matched` inherited frozen PTQ ranges; BC and KD+RL have
+adaptive EMA ranges. Retain these results as a **frozen-range QAT ablation**, not
+the main matched comparison. Before interpreting the full pilot, add
+`qat_adaptive`: the identical calibrated PTQ actor with only frozen flags set false.
+All other online budgets, teacher critics, actor optimizer reset, and seeds match
+KD+RL. This correction was motivated by a code audit, not favorable outcomes.
+Keep every initial row and checkpoint. The main comparison is KD+RL vs
+`qat_adaptive`; BC optimization and its data collection remain additional costs.

@@ -1,0 +1,12 @@
+{
+  "output_dir": "runs/distillation_smoke",
+  "results_dir": "results/distillation_smoke",
+  "tasks": {"reach": [3]},
+  "seeds": [0],
+  "collection_episodes": 2,
+  "validation_episodes": 2,
+  "eval_episodes": 2,
+  "bc_steps": 5,
+  "rl_steps": 100,
+  "batch_size": 32
+}

@@ -64,7 +64,13 @@ def test_collection_normalization_actions_and_repeatability(teacher):
 
 
 def test_seed_isolation_and_config_validation():
-    for splits in ({"a": [1], "b": [1]}, {"a": [1, 1]}, {"a": []}, {"a": [-1]}):
+    invalid_splits: tuple[dict[str, list[int]], ...] = (
+        {"a": [1], "b": [1]},
+        {"a": [1, 1]},
+        {"a": []},
+        {"a": [-1]},
+    )
+    for splits in invalid_splits:
         with pytest.raises(ValueError):
             validate_seed_splits(**splits)
     for config in (
@@ -136,8 +142,12 @@ def test_quantized_gradient_and_teacher_freezing(teacher):
     mse, kl = agreement_loss(agent.actor, x, mean, log_std)
     (mse + 0.001 * kl).backward()
     assert all(p.grad is None for p in teacher_actor.parameters())
-    assert sum(p.grad.abs().sum() for p in agent.actor.parameters()) > 0
-    assert all(torch.isfinite(p.grad).all() for p in agent.actor.parameters())
+    gradients = []
+    for parameter in agent.actor.parameters():
+        assert parameter.grad is not None
+        gradients.append(parameter.grad)
+    assert torch.stack([g.abs().sum() for g in gradients]).sum() > 0
+    assert all(torch.isfinite(g).all() for g in gradients)
 
 
 def test_bc_rl_handoff_and_her_resume(teacher, tmp_path):
@@ -182,3 +192,23 @@ def test_bc_rl_handoff_and_her_resume(teacher, tmp_path):
         assert torch.equal(
             value, load_checkpoint(config.run_dir / "checkpoint.pt")["agent"]["actor"][key]
         )
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"tasks": {"reach": [3, 3]}},
+        {"seeds": [0, 0]},
+        {"seeds": [-1]},
+        {"collection_offset": 4_000_000},
+        {"validation_offset": 7_000_000},
+        {"rl_steps": 51},
+        {"updates_per_step": 0},
+        {"eval_episodes": 0},
+    ],
+)
+def test_experiment_plan_rejects_invalid_or_leaking_configuration(changes):
+    from quantrl.distillation_experiment import DistillationPlan
+
+    with pytest.raises(ValueError):
+        DistillationPlan(**changes).validate()
