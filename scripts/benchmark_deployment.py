@@ -181,6 +181,16 @@ def worker(item, root, stage, rep, plan):
         payload = json.loads(path.read_text())
         payload["parent_process_launch_to_exit_ms"] = (time.perf_counter() - start) * 1000
         atomic_json(path, payload)
+        failures = json.loads((root / "failures.json").read_text())
+        for failure in failures:
+            if (
+                failure.get("case"),
+                failure.get("backend"),
+                failure.get("stage"),
+                failure.get("rep"),
+            ) == (item["case"], item["backend"], stage, rep):
+                failure["resolved_by"] = str(path)
+        atomic_json(root / "failures.json", failures)
     print(stage, rep, item["case"], item["backend"], result.returncode, flush=True)
 
 
@@ -228,6 +238,9 @@ def main():
         )
     else:
         exports = json.loads((root / "exports.json").read_text())
+    for item in exports:
+        if file_sha256(item["checkpoint"]) != item["checkpoint_sha256"]:
+            raise ValueError(f"Source checkpoint changed: {item['checkpoint']}")
     for stage in ["bench", "development", "profile", "heldout"]:
         if args.stage not in (stage, "all"):
             continue

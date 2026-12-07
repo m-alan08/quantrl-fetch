@@ -352,3 +352,37 @@ Primary policies were frozen and evaluated once on 100 held-out episodes per pol
 The fixed-budget study does not establish a general advantage over conventional QAT.
 Fake quantization tests numerical robustness using floating-point execution; it does
 not measure integer deployment acceleration, energy, or memory savings.
+
+
+## Actual deployment inference on Apple M5
+
+The `codex/low-precision-inference` branch adds deployment exports and measured CPU/
+Metal execution without retraining. See the [interactive benchmark report](results/deployment_report/REPORT.html),
+[research/engineering report](results/deployment_report/REPORT.md),
+[backend precision audit](docs/DEPLOYMENT_BACKENDS.md), and
+[fixed benchmark protocol](docs/DEPLOYMENT_PROTOCOL.md).
+
+PyTorch and ONNX INT8 dot products preserve existing low-bit QAT grids with INT32
+accumulation; 4-bit grid values in INT8 containers remain INT8 execution. ONNX and
+MLX packed-weight paths preserve the trained 4-bit weights. Their APIs do not prove
+INT4 integer multiply hardware. Core ML weight compression is a separately labeled
+floating-point weight-only PTQ method. FP16 exports can change QAT activation bins.
+
+Measured low-bit storage savings are real; latency benefits are not consistent at
+batch size 1 on this Mac. The report retains contradictory timing rounds and
+negative results, and separates precision gains from runtime/graph optimization.
+No integer-hardware energy claims, Neural Engine claims or physical robot deployment
+are made. Physical SO-101/SO-102 deployment remains V2.
+
+```sh
+uv sync --locked --group deployment
+.venv/bin/python scripts/export_actor.py CHECKPOINT --backend ort_int8 --output NEW_DIRECTORY
+.venv/bin/python scripts/benchmark_deployment.py --plan configs/deployment/m5.json --stage bench
+.venv/bin/python scripts/report_deployment.py
+```
+
+The recorded plans and held-out artifact manifests are immutable. Resume individual
+stages to reuse completed workers. Use copied plans with new output directories for
+a full fresh run; preparation is forbidden after held-out freeze. Exported model
+files live in gitignored `runs/deployment_m5/` and `runs/deployment_ort4/` and need a
+separate backup; raw benchmark results and reports are tracked.

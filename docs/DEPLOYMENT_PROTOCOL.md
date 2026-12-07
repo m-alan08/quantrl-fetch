@@ -34,7 +34,8 @@ Do not silently replace the QAT grid with a backend's different PTQ scheme.
 
 ## Fixed measurements
 
-CPU one thread, inter-op one where configurable; Metal/Core ML thread scheduling
+CPU intra-op one thread; ONNX inter-op one. PyTorch inter-op stays at its default
+(the exported serial MLPs use no fork/parallel branches); Metal/Core ML thread scheduling
 is runtime-controlled. CPU and GPU host boundary costs are included in the default
 API latency: float32 NumPy batch in, float32 NumPy action out, synchronized. Warmup
 100 calls, 3 repetitions of 300 calls for batches 1/8/64, with randomized backend

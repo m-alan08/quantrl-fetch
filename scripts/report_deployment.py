@@ -174,6 +174,51 @@ def main():
         raise ValueError("No actual benchmark measurements")
     out = Path(args.output)
     out.mkdir(parents=True, exist_ok=True)
+    for row in rows:
+        artifact = Path(row["artifact"])
+        backend = row["backend"]
+        descriptor = json.loads((artifact / "deployment.json").read_text())
+        row["serialized_bytes"] = (
+            Path(descriptor["checkpoint"]).stat().st_size
+            if backend == "torch_reference"
+            else sum((artifact / name).stat().st_size for name in descriptor["files"])
+        ) + (artifact / "deployment.json").stat().st_size
+        if backend.startswith("coreml_"):
+            row["encoded_weight_bytes"] = sum(
+                p.stat().st_size for p in (artifact / "actor.mlpackage").rglob("*.bin")
+            )
+            row["resident_weight_bytes"] = None
+            row["resident_footprint_note"] = (
+                "Core ML residency/prepacking opaque; measure process RSS separately"
+            )
+        elif backend.startswith("ort_"):
+            import onnx
+
+            model = onnx.load(artifact / "actor.onnx")
+            row["encoded_weight_bytes"] = sum(len(t.raw_data) for t in model.graph.initializer)
+            row["resident_weight_bytes"] = None
+            row["resident_footprint_note"] = (
+                "Initializer bytes known; allocator/prepacking residency opaque"
+            )
+        else:
+            row["encoded_weight_bytes"] = row["logical_array_bytes"]
+            if backend == "packed4_load_fp32":
+                spec = json.loads((artifact / "manifest.json").read_text())
+                row["resident_weight_bytes"] = sum(
+                    (np.prod(s["shape"]) + s["shape"][0]) * 4 for s in spec["layers"]
+                )
+            elif backend == "torch_int8":
+                spec = json.loads((artifact / "manifest.json").read_text())
+                row["resident_weight_bytes"] = row["logical_array_bytes"] + sum(
+                    s["shape"][0] * 8 for s in spec["layers"]
+                )
+            elif backend == "torch_reference":
+                row["resident_weight_bytes"] = None
+            else:
+                row["resident_weight_bytes"] = row["logical_array_bytes"]
+            row["resident_footprint_note"] = (
+                "Retained parameter/scale/bias payload, not allocator or total process physical memory"
+            )
     frame = pd.DataFrame(rows)
     for index, row in frame.iterrows():
         own = frame[
@@ -271,12 +316,10 @@ def main():
 
     single = frame[frame.batch_size == 1]
     for metric, label, name in [
-        ("median_us", "Median host-to-host inference latency (µs)", "precision_latency"),
-        ("serialized_bytes", "Serialized deployment bytes", "precision_footprint"),
+        ("median_us", "Median latency (µs)", "precision_latency"),
+        ("serialized_bytes", "Deployment size (bytes)", "precision_footprint"),
     ] + (
-        [("success_rate", "Held-out final-step success rate", "precision_success")]
-        if not final.empty
-        else []
+        [("success_rate", "Held-out success rate", "precision_success")] if not final.empty else []
     ):
         fig, axes = plt.subplots(2, 4, figsize=(13, 6.5), squeeze=False)
         for ax, case in zip(axes.flat, cases, strict=False):
@@ -287,7 +330,7 @@ def main():
                 )
             ax.set(
                 title=case,
-                xlabel="Weight storage precision (bits)",
+                xlabel="Weight storage (bits)",
                 ylabel=label,
                 xticks=[4, 8, 16, 32],
             )
@@ -335,6 +378,7 @@ def main():
     save(fig, "batch_sensitivity")
     heldout_count = sum(r["episodes"] for r in evaluations if r["stage"] == "heldout")
     approximate = [e for e in exports if not e["parity_threshold_pass"]]
+    unresolved = sum(not bool(f.get("resolved_by")) for f in failures)
     lines = []
     for case in cases:
         selected = single[
@@ -400,14 +444,22 @@ No INT4 ALU, Neural Engine, energy or physical-robot claim is made.
 {findings_text}
 
 Speed ratios above 1 mean lower measured median latency; below 1 mean a slowdown.
-The small INT8 CPU gains are single-machine observations, not a robust acceleration
-claim across thermal states or hardware. Packed INT4 primarily helps file/tensor
+The supplemental INT8 gains are not reproduced by the primary timing group: its
+INT8 calls were slightly slower than its FP32 controls on both 4-bit actors. This
+ordering reversal is direct evidence against claiming a reliable small speedup.
+Different randomized process rounds on an interactive Mac remain sensitive to OS
+load, frequency and temperature. Packed INT4 primarily helps file/tensor
 storage here. A fast runtime matters more than lowering weight bits for batch 1.
 A GPU packed-weight gain against its own float baseline does not make it faster
 than the optimized CPU path. End-to-end preprocessing further reduces practical
 latency differences. Model weights are small relative to 16 GiB unified memory and
 runtime-library RSS, so storage savings alone do not establish a system-memory benefit.
 No confidence/significance claim is made from three timing repetitions.
+For the tested single-robot host boundary, the practical recommendation is the
+small, optimized ONNX CPU FP32 export when latency is the priority. INT8 and packed
+INT4 are useful storage options with preserved policy behavior, but this study does
+not demonstrate a dependable low-bit latency benefit on M5. This conclusion does
+not extend to GPU-resident batches or an integer-only embedded deployment target.
 
 ![Precision versus latency](precision_latency.png)
 
@@ -423,7 +475,9 @@ No confidence/significance claim is made from three timing repetitions.
 - `torch_int8`, `ort_int8`: original trained 4/5/8-bit numerical grids are represented
   in INT8 containers. Integer dot products accumulate to INT32; scaling, FP32 bias,
   ReLU and tanh use floating point. A 4-bit source here still executes INT8, not INT4.
-  Runtime operator traces prove the selected integer primitive/provider, not a
+  Torch's unsigned-eight-bit offset correction uses an INT64 sum buffer in this
+  implementation, after the INT32 dot; ONNX correction is INT32. Other elementwise
+  precision remains as stated. Runtime traces prove the selected primitive, not a
   particular ISA instruction. PyTorch `_int_mm` is a private API with portability risk.
 - `mlx_packed4`: packed uint32 nibble weights, repeated original per-output scales,
   affine offset -7*scale and zero padding to 64-element groups. Metal consumes packed
@@ -454,6 +508,13 @@ full-float32 configuration was fixed before benchmarks and held-out evaluation.
 
 ## Measurement method and limits
 
+The failure ledger retains {len(failures)} initial profiling-harness invocations
+that could not write into a missing output directory. A regression-tested fix
+created the directory before profiling, and the successful repeated profiles are
+linked via `resolved_by`. Unresolved failures: {unresolved}. No export or closed-loop
+runtime failure was discarded. Timing and held-out policies were not rerun to
+select favorable results.
+
 Raw per-call times live under each results root's workers/bench directory. Three
 fresh process repetitions, randomized backend order, 100 warmups and 300 timed calls
 per batch (1/8/64); Core ML exports support batch 1 only and are not silently looped
@@ -467,13 +528,18 @@ Cold process timing includes imports from the early worker timer through first o
 parent launch-to-exit includes interpreter/exit overhead. Load and first-action times
 are separate. Input fixture loading is included in process-to-first-action. File and
 compiler caches are not flushed, so these are process-cold, not machine-cold tests.
-CPU one thread where configurable; ONNX sequential CPU provider one intra/inter-op
+CPU intra-op one thread; PyTorch inter-op retains its default, with no parallel
+branches in these serial MLPs. ONNX sequential CPU provider uses one intra/inter-op
 thread. Core ML and Metal scheduling are opaque. Background OS load and temperature
 were not controlled; repeat medians/std and raw P95/P99 reveal some variability.
 Model compilation/export occurs outside steady-state inference timing.
 
 Serialized bytes include model files and required normalization metadata. Logical
-weight/initializer bytes are different from total process RSS. Process RSS includes
+weight/initializer bytes are different from total process RSS. The CSV separates
+encoded_weight_bytes and known retained tensor payloads from opaque runtime residency.
+Core ML weight-blob bytes and ONNX initializer bytes are measured from actual artifacts;
+physical per-model residency is not exposed. Storage-only unpacking's resident weights
+are counted as FP32, and integer Torch correction buffers are included. Process RSS includes
 runtime libraries, allocator caches and shared pages; deltas can be noisy and should
 not be interpreted as exact per-model physical memory. MLX active/peak allocations
 are recorded when available. No energy mechanism was used.

@@ -133,3 +133,47 @@ def test_mlx_export_preserves_grid(source, tmp_path):
         x = np.random.default_rng(3).normal(size=(16, 13)).astype(np.float32)
         expected = deterministic_policy_function(load_policy(path).actor)(x)
         np.testing.assert_allclose(runtime(x), expected, atol=2e-5, rtol=1e-5)
+
+
+def test_profiler_creates_missing_output_parent(source, tmp_path):
+    import json
+    import subprocess
+    import sys
+
+    pytest.importorskip("onnxruntime")
+    pytest.importorskip("onnx")
+    path, bits = source
+    backend = "ort_fp32" if bits == 32 else "ort_int8"
+    artifact = tmp_path / "actor"
+    export_actor(path, artifact, backend)
+    inputs = tmp_path / "inputs.npz"
+    np.savez(
+        inputs,
+        inputs=np.zeros((64, 13), np.float32),
+        observations=np.zeros((64, 10)),
+        goals=np.zeros((64, 3)),
+    )
+    output = tmp_path / "previously_missing" / "nested" / "profile.json"
+    result = subprocess.run(
+        [
+            sys.executable,
+            "scripts/deployment_worker.py",
+            "--artifact",
+            str(artifact),
+            "--inputs",
+            str(inputs),
+            "--output",
+            str(output),
+            "--stage",
+            "profile",
+        ],
+        text=True,
+        capture_output=True,
+        timeout=60,
+    )
+    assert result.returncode == 0, result.stderr
+    evidence = json.loads(output.read_text())
+    assert evidence["kernel_events"]
+    assert all(e["provider"] == "CPUExecutionProvider" for e in evidence["kernel_events"])
+    if bits != 32:
+        assert any(e["op_name"] == "MatMulInteger" for e in evidence["kernel_events"])

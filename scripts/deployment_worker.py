@@ -50,6 +50,7 @@ def main():
     parser.add_argument("--warmup", type=int, default=100)
     parser.add_argument("--rep", type=int, default=0)
     args = parser.parse_args()
+    Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     if args.iterations < 1 or args.warmup < 1:
         raise ValueError("Positive benchmark budgets required")
     process = psutil.Process()

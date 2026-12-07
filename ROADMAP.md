@@ -70,3 +70,14 @@ The frozen evaluation completed 7,800 initial held-out episodes plus 2,400
 corrected-grid historical QAT context episodes; see
 `results/distillation_v1/heldout/REPORT.md`. Longer-budget convergence claims,
 code review, merge approval and final V1 release remain open.
+
+
+### Local deployment execution study
+
+`codex/low-precision-inference` exports existing actors without retraining and tests
+actual INT8 matrix products, FP16 graphs, packed 4-bit ONNX/MLX kernels, and Core ML
+compression. The study records batch-1/8/64 timings, cold process costs, footprints,
+parity, and 6,900 held-out closed-loop episodes. See
+`results/deployment_report/REPORT.md`. Low-bit storage helps; a consistent batch-1
+latency benefit over optimized FP32 CPU inference is not established. Final review
+and merge remain open; physical robot deployment remains a separate V2 objective.
