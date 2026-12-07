@@ -74,6 +74,17 @@ def initialize_agent_from_checkpoint(
     env: gym.Env,
 ) -> int:
     agent_state = checkpoint["agent"]
+    if "distillation" in checkpoint["metadata"] or checkpoint["metadata"].get(
+        "exact_quantized_initialization", False
+    ):
+        saved = saved_config_from_dict(checkpoint["config"])
+        if saved.quant != config.quant:
+            raise CheckpointMismatchError("Distilled checkpoint quantization must match exactly")
+        agent.load_state_dict(agent_state)
+        apply_configured_learning_rates(agent)
+        normalizer.load_state_dict(checkpoint["normalizer"])
+        # Preserve learned ranges and their frozen state at the BC -> RL handoff.
+        return 0
     load_full_precision_weights(agent.actor, agent_state["actor"])
     load_full_precision_weights(agent.critic, agent_state["critic"])
     load_full_precision_weights(agent.critic_target, agent_state["critic_target"])

@@ -1,0 +1,59 @@
+# Distillation protocol (registered before pilots)
+
+Starting revision: 633d953, phase1-disturbance-eval. Existing artifacts are immutable.
+The Phase 4 unsigned-grid sweeps supersede the earlier signed-grid references.
+
+Question: does teacher-initialized quantized behavioral distillation improve over
+matched PTQ and QAT continuation, and does SAC + HER recover further performance?
+This is an initialization experiment, not compression to a smaller architecture.
+
+## Fixed pilot
+
+CPU, one torch thread, sequential runs. Reach bits 3/4; Push bits 4/5.
+Teacher seed 0 for initial smoke, then teacher/training seeds 0,1,2 if feasible.
+Use original teacher architecture, per-channel weights, unsigned post-ReLU inputs,
+FP32 critics. Distillation starts from teacher weights and train-only calibration.
+Teacher and normalizer are frozen throughout collection and distillation.
+Collect 20 deterministic teacher episodes (1,000 transitions) per dataset split.
+Collection seeds 7,000,000–7,000,019; validation 8,000,000–8,000,019.
+Development rollout seeds 9,000,000–9,000,019. Reserved held-out seeds
+10,000,000–10,000,099 must not be used for configuration selection.
+Existing evaluations used other seeds; historical results are context, not paired tests.
+
+BC: 500 updates, batch 256, Adam 1e-4; deterministic action MSE.
+Optional ablation: coefficient 0.001 times teacher-to-student diagonal Gaussian KL
+before tanh. The common invertible tanh preserves KL in exact arithmetic; extreme
+log standard deviations can make it numerically unstable. Do not silently clip KL.
+Report deterministic MSE and KL on separate validation trajectories before/after.
+No best-checkpoint selection. Fixed final update. Save optimizer and minibatch RNG.
+
+RL: 1,000 additional transitions (20 episodes), batch 256, 0.2 updates/step,
+actor/critic LR 1e-4, alpha LR 0, no random-action warmup, replay capacity 200
+whole episodes. Use existing SAC/HER, inherited teacher critics and temperature,
+reset actor Adam after BC; inherited critic Adam is identical for matched QAT.
+Normalizer updates online by the existing training convention. Quantizer ranges
+adapt online. Save exact BC quantizer state at the handoff (do not recalibrate).
+RL QAT control receives the same collection calibration and optimizer conventions.
+Record teacher pretraining steps separately from collection steps, BC updates,
+and additional RL transitions. QAT scratch historical budgets are not matched.
+
+## Metrics and decisions
+
+Primary: final-step task success. Secondary: episodic return, final goal distance
+(m), validation action MSE, KL, wall time, environment transitions and BC updates.
+Save per-episode paired outcomes and per-seed summaries. Episode bootstrap intervals
+are descriptive conditional on a trained policy; they do not measure training-seed
+uncertainty. Report all seed points; three seeds are too few for strong significance.
+Do not interpret degenerate all-success bootstrap intervals as certainty.
+
+First run tiny collection/BC/RL loading and resume tests. Stop on nonfinite loss or
+gradients, contract failures, or changed provenance/configuration on resume.
+No tuning on held-out episodes. Pilot failure is a result, not a reason to discard.
+Expand to longer runs only if matched development pilots show useful recovery and
+resource costs remain practical; otherwise report insufficient evidence and V1 gaps.
+Do not launch paid compute. No speed/energy/integer-memory claims: fake quantization
+executes in floating point. Record process peak RSS and artifact disk bytes; these
+are resource costs of the experiment, not integer deployment benefits.
+
+Seed correction before any pilot: the disturbance study reserves 4–5 million;
+this study uses entirely new 7–10 million ranges to preserve that holdout.
