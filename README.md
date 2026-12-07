@@ -1,8 +1,8 @@
 # quantrl-fetch
 
-How few bits does a robot arm policy actually need? This project trains reinforcement learning policies for a simulated Fetch robot arm (MuJoCo, via Gymnasium Robotics) and then squeezes the policy's actor network down to low-bit integer precision: 8 bits, then 6, 5, 4, 3, and 2. It compares three ways of getting a low-bit actor (quantize after training, fine-tune with quantization in the loop, or train with quantization from the start) and later asks whether a post-training stage, behavior cloning followed by online post-training, can win back the performance that quantization costs. The motivation is deployment: a policy that runs on a microcontroller or a small accelerator has to live with low-precision arithmetic, and it is worth knowing where that starts to break a closed-loop controller and what it takes to repair it.
+How few bits does a robot arm policy actually need? This project trains reinforcement learning policies for a simulated Fetch robot arm (MuJoCo, via Gymnasium Robotics) and then studies the policy's robustness to simulated low-bit precision using fake quantization: 8 bits, then 6, 5, 4, 3, and 2. It compares three ways of getting a low-bit actor (quantize after training, fine-tune with quantization in the loop, or train with quantization from the start) and later asks whether a post-training stage, behavior cloning followed by online post-training, can win back the performance that quantization costs. The motivation is deployment: a policy that runs on a microcontroller or a small accelerator has to live with low-precision arithmetic, and it is worth knowing where that starts to break a closed-loop controller and what it takes to repair it.
 
-**Status:** Phases 0 to 4 are done: setup, SAC and HER at fp32 on FetchReach and FetchPush, the quantizer, and the comparison of PTQ, QAT fine-tuning, and QAT from scratch on both tasks. Phase 5 (post-training) is next. See [ROADMAP.md](ROADMAP.md).
+**Status:** Phases 0 to 4 are done: setup, SAC and HER at fp32 on FetchReach and FetchPush, the quantizer, and the comparison of PTQ, QAT fine-tuning, and QAT from scratch on both tasks. Phase 5 now has a reproducible distillation + SAC/HER continuation pipeline and a bounded development pilot; held-out V1 validation remains open. See [ROADMAP.md](ROADMAP.md).
 
 ## Key results
 
@@ -205,7 +205,7 @@ If `uv run` reports `No module named 'quantrl'` on macOS, the `.venv` files have
 
 ```
 src/quantrl/
-  algos/     SAC, networks, HER replay buffer, later BC and post-training
+  algos/     SAC, networks, HER replay buffer, quantized BC and SAC/HER post-training
   quant/     quantizers, fake-quant layers, PTQ calibration, QAT utilities
   envs/      environment creation and observation normalization
   eval/      deterministic evaluation and bootstrap statistics
@@ -326,3 +326,27 @@ See [ROADMAP.md](ROADMAP.md).
 - Todorov, Erez, Tassa. MuJoCo: A physics engine for model-based control. IROS 2012. Gymnasium and Gymnasium Robotics from the Farama Foundation.
 
 Released under the MIT License. See [LICENSE](LICENSE).
+
+
+## Quantized distillation and RL post-training (development)
+
+The implementation, protocol, and raw results are on the local research branch.
+Read the [research report](results/distillation_v1/REPORT.md), or open the
+[standalone interactive HTML report](results/distillation_v1/REPORT.html).
+The [registered protocol](docs/DISTILLATION_PROTOCOL.md) specifies separate
+collection, validation, development, and reserved held-out seed ranges.
+
+```sh
+.venv/bin/python scripts/run_distillation.py --plan configs/distillation/smoke.json
+.venv/bin/python scripts/run_distillation.py --plan configs/distillation/pilot.json
+.venv/bin/python scripts/report_distillation.py
+```
+
+The runner validates cached dataset/checkpoint provenance and resumes BC and online
+SAC/HER. Change output directories for a changed configuration. Original checkpoints
+and completed Phase 4 sweeps are reused. `qat_adaptive` is the main online QAT control;
+the initial `qat_matched` label denotes a retained **frozen-range ablation**, not the
+main matched comparison. Historical QAT rows have different training budgets.
+The pilot uses only development episodes and does not establish held-out superiority.
+Fake quantization tests numerical robustness using floating-point execution; it does
+not measure integer deployment acceleration, energy, or memory savings.

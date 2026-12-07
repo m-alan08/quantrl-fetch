@@ -133,6 +133,12 @@ def run_experiment(plan: DistillationPlan) -> list[dict[str, Any]]:
     rows = json.loads(result_path.read_text()) if result_path.exists() else []
     completed = {(r["task"], r["seed"], r["bits"], r["method"]) for r in rows}
     metadata = {**collect_run_metadata(0), **describe_device(torch.device("cpu"))}
+    invocation_path = result_dir / "invocation.json"
+    if invocation_path.exists():
+        history_path = result_dir / "invocation_history.json"
+        history = json.loads(history_path.read_text()) if history_path.exists() else []
+        history.append(json.loads(invocation_path.read_text()))
+        atomic_json(history_path, history)
     atomic_json(result_dir / "invocation.json", metadata)
     start = time.perf_counter()
 
@@ -196,6 +202,11 @@ def run_experiment(plan: DistillationPlan) -> list[dict[str, Any]]:
             ):
                 key = (task, seed, bits, method)
                 if key in completed:
+                    prior = next(
+                        r for r in rows if (r["task"], r["seed"], r["bits"], r["method"]) == key
+                    )
+                    if prior["checkpoint_sha256"] != file_sha256(checkpoint_path):
+                        raise ValueError(f"Completed checkpoint changed: {checkpoint_path}")
                     return
                 actor.eval()
                 env = make_env(teacher.config.env)
@@ -217,7 +228,11 @@ def run_experiment(plan: DistillationPlan) -> list[dict[str, Any]]:
                 with torch.no_grad():
                     mse, kl = agreement_loss(
                         actor,
-                        *(torch.as_tensor(validation[k]) for k in ("inputs", "means", "log_stds")),
+                        torch.as_tensor(
+                            normalizer(validation["raw_observations"], validation["raw_goals"])
+                        ),
+                        torch.as_tensor(validation["means"]),
+                        torch.as_tensor(validation["log_stds"]),
                     )
                 row = {
                     "task": task,
@@ -236,6 +251,7 @@ def run_experiment(plan: DistillationPlan) -> list[dict[str, Any]]:
                     **result.to_dict(),
                     "validation_action_mse": mse.item(),
                     "validation_gaussian_kl": kl.item(),
+                    "agreement_inputs": "policy_normalizer(raw_observations, raw_goals)",
                     "outcomes": [asdict(o) for o in outcomes],
                 }
                 rows.append(row)

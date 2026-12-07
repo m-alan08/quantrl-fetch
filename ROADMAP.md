@@ -56,3 +56,14 @@ Each phase lands on main through its own pull requests. A box is checked only af
 ## Phase 6: final write-up
 
 - [ ] README with results table, charts, embedded clips, reproduction steps, limitations, and citations
+
+
+### Phase 5 local research branch progress
+
+The local `codex/distillation-post-training` branch implements teacher dataset
+collection, quantized behavioral distillation, exact checkpoint/resume, and SAC +
+HER continuation (chosen in response to the V1 experiment request, superseding the
+earlier residual-RL suggestion). Three-seed development pilots target Reach 3/4
+bits and Push 4/5 bits. See `docs/DISTILLATION_PROTOCOL.md` and
+`results/distillation_v1/REPORT.md`. Boxes above remain merge/release gates.
+Held-out evaluation, justified longer budgets and final V1 claims remain open.

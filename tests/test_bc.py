@@ -212,3 +212,13 @@ def test_experiment_plan_rejects_invalid_or_leaking_configuration(changes):
 
     with pytest.raises(ValueError):
         DistillationPlan(**changes).validate()
+
+
+def test_gaussian_distribution_matching_is_zero_for_identical_actor(teacher):
+    path, data, _ = teacher
+    actor = load_policy(path).actor
+    x = torch.from_numpy(data["inputs"])
+    mean, log_std = actor(x)
+    mse, kl = agreement_loss(actor, x, mean.detach(), log_std.detach())
+    assert mse.item() == 0
+    assert abs(kl.item()) < 1e-6

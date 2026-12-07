@@ -23,7 +23,7 @@ This file explains how the code is organized and why. It is updated in the same 
 | `src/quantrl/algos/networks.py` | The MLP builder, the tanh-squashed Gaussian actor, and the twin Q critic. Every linear layer is created by a `linear_factory`, which is the hook that lets the quantization module swap in quantized layers without touching SAC. |
 | `src/quantrl/algos/sac.py` | `SACAgent`: action selection and one gradient update of critics, actor, and temperature. |
 | `src/quantrl/algos/replay.py` | `HindsightReplayBuffer`: stores whole episodes and relabels goals at sampling time. |
-| `src/quantrl/algos/bc.py`, `post_training.py` | Stubs for Phase 5. |
+| `src/quantrl/algos/bc.py`, `post_training.py` | Offline quantized distillation with provenance, validation and exact resume; SAC/HER continuation with preserved learned quantizer buffers. See DISTILLATION_PROTOCOL.md. |
 | `src/quantrl/training.py` | The training loop: collect an episode, store it, update the normalizer, run gradient updates, evaluate periodically, save checkpoints and logs. |
 | `src/quantrl/checkpoint.py` | Saving and loading checkpoints, rebuilding the actor and normalizer, and wrapping the actor as a deterministic policy function. |
 | `src/quantrl/eval/evaluate.py` | Deterministic evaluation on a fixed list of environment seeds. |
@@ -256,3 +256,25 @@ Compared with the earlier runs, the largest changes are on FetchPush at 4 bits: 
 - FetchReach is easy: all seeds solve it within a few thousand steps, so it can only reveal quantization damage that is large. FetchPush (Phase 2) is the more sensitive benchmark.
 - The sparse reward only asks the gripper to get within 5 cm. A trained FetchReach policy ends episodes about 3 cm from the goal on average, so there is little margin before quantization noise flips a success into a failure, and success rate alone can hide changes in precision. The mean final distance is logged for that reason.
 - Three training seeds give a rough estimate of spread across seeds, not a tight one.
+
+
+## Distillation development study
+
+`distillation_experiment.py` orchestrates train/validation trajectory collection,
+PTQ, teacher-initialized quantized BC, matched adaptive-range QAT continuation,
+and BC + SAC/HER. Both online arms inherit the same teacher critics and reset actor
+optimizer moments; BC preserves the teacher normalizer and online RL updates it by
+the existing training convention. Offline labels include pre-tanh Gaussian mean/log
+standard deviation, enabling action MSE and optional analytic KL matching. No teacher
+weights enter the BC optimizer. Dataset hashes, raw observations, goals and seeds
+permit normalization and action checks. Only quantized actor gradients are updated.
+
+The existing FP32-to-QAT initializer cannot load quantizer buffers as FP32 weights.
+The new explicit quantized-checkpoint handoff loads the exact actor state, skips
+recalibration, and checks the full quantization configuration. Online resumption
+continues to use existing replay/RNG/optimizer serialization. The primary control
+adapts ranges; original frozen-range control results remain as an ablation.
+
+Reports and portable structured results are in `results/distillation_v1/`;
+checkpoints and datasets are under `runs/distillation_v1/`. No paid services,
+held-out tuning, or integer hardware acceleration were used.

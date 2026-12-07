@@ -68,3 +68,28 @@ All other online budgets, teacher critics, actor optimizer reset, and seeds matc
 KD+RL. This correction was motivated by a code audit, not favorable outcomes.
 Keep every initial row and checkpoint. The main comparison is KD+RL vs
 `qat_adaptive`; BC optimization and its data collection remain additional costs.
+
+## Bounded distribution-matching diagnostic
+
+After the primary development pilot, run the pre-specified KL weight 0.001 only
+on teacher seed 0 for Reach 3-bit and Push 4-bit. Match every other primary budget
+and seed list. This checks whether distribution matching changes the particularly
+fragile low-bit initialization; one seed cannot support a comparative claim.
+Keep this in separate `distillation_kl_ablation` artifacts. No held-out access.
+
+## Final fixed-budget held-out evaluation
+
+After all primary three-seed development runs and the seed-0 KL diagnostic completed,
+freeze all final primary checkpoints (FP32, PTQ, KD, KD+RL, adaptive QAT continuation,
+and both historical QAT recipes) by SHA-256. Evaluate each once on seeds
+10,000,000–10,000,099, using the existing fixed 500-BC-update/1,000-RL-step recipe.
+Do not choose favorable checkpoints, extend training, tune, or switch the primary
+loss based on held-out results. KL remains development-only. Historical QAT budgets
+remain unequal and are labeled. Frozen manifests prohibit changed policies on resume.
+Record and report the bounded-budget result whether positive or negative. Longer
+training becomes a separate future study requiring new held-out seeds.
+
+Agreement-metric correction: online normalization changes the effective policy.
+For every checkpoint, normalize validation raw observations/goals with that policy's
+own normalizer before comparing to the immutable teacher labels. Preserve earlier
+teacher-normalized metrics as diagnostic columns, not the effective-policy metric.
