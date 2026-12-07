@@ -1,0 +1,80 @@
+{
+  "artifact": "runs/deployment_m5/push_fp32/ort_fp16",
+  "backend": "ort_fp16",
+  "rep": 0,
+  "stage": "profile",
+  "runtime_load_ms": 16.121417,
+  "first_action_ms": 0.146,
+  "process_start_to_first_action_ms": 50.038,
+  "rss_before_load_bytes": 35078144,
+  "rss_after_first_action_bytes": 62963712,
+  "rss_delta_bytes": 27885568,
+  "loaded_array_bytes": 560144,
+  "timestamp_unix": 1796634232.6501162,
+  "kernel_events": [
+    {
+      "name": "half_inputs_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Cast"
+    },
+    {
+      "name": "mm0/MatMulAddFusion_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Gemm"
+    },
+    {
+      "name": "InsertedPrecisionFreeCast_bias0_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Cast"
+    },
+    {
+      "name": "relu0_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Relu"
+    },
+    {
+      "name": "fused mm1/MatMulAddFusion_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "FusedGemm"
+    },
+    {
+      "name": "fused mm2/MatMulAddFusion_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "FusedGemm"
+    },
+    {
+      "name": "fused mm3/MatMulAddFusion_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "FusedGemm"
+    },
+    {
+      "name": "actions_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Cast"
+    }
+  ],
+  "optimized_ops": [
+    "Cast",
+    "Gemm",
+    "Cast",
+    "Relu",
+    "FusedGemm",
+    "FusedGemm",
+    "FusedGemm",
+    "Cast"
+  ],
+  "initializer_bytes": 545296,
+  "initializer_types": [
+    "FLOAT16",
+    "FLOAT16",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT"
+  ],
+  "peak_rss_bytes": 81707008,
+  "rss_at_end_bytes": 81707008,
+  "parent_process_launch_to_exit_ms": 98.50525017827749
+}

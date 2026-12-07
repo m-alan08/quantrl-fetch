@@ -1,0 +1,157 @@
+{
+  "artifact": "runs/deployment_m5/push_qat4/coreml_fp32",
+  "backend": "coreml_fp32",
+  "rep": 0,
+  "stage": "development",
+  "runtime_load_ms": 835.045459,
+  "first_action_ms": 15.071416,
+  "process_start_to_first_action_ms": 887.204625,
+  "rss_before_load_bytes": 35012608,
+  "rss_after_first_action_bytes": 286638080,
+  "rss_delta_bytes": 251625472,
+  "loaded_array_bytes": 560144,
+  "timestamp_unix": 1796634186.972646,
+  "episodes": 20,
+  "success_rate": 0.6,
+  "mean_return": -28.35,
+  "mean_final_distance": 0.04544911956675785,
+  "source_action_mse_on_deployed_trajectory": 3.1174542114431603e-16,
+  "inference": {
+    "median_us": 42.4375,
+    "p95_us": 51.12705,
+    "p99_us": 57.92573999999999,
+    "mean_us": 43.816375
+  },
+  "simulation_step": {
+    "median_us": 463.1035,
+    "p95_us": 595.5482,
+    "p99_us": 662.63983,
+    "mean_us": 473.340714
+  },
+  "wall_seconds": 0.885213291272521,
+  "outcomes": [
+    {
+      "seed": 11000000,
+      "success": 1.0,
+      "return": -5.0,
+      "final_distance": 0.031030103573288514
+    },
+    {
+      "seed": 11000001,
+      "success": 0.0,
+      "return": -50.0,
+      "final_distance": 0.05565769353218806
+    },
+    {
+      "seed": 11000002,
+      "success": 0.0,
+      "return": -50.0,
+      "final_distance": 0.06342685483275544
+    },
+    {
+      "seed": 11000003,
+      "success": 1.0,
+      "return": -8.0,
+      "final_distance": 0.04030686185054097
+    },
+    {
+      "seed": 11000004,
+      "success": 0.0,
+      "return": -50.0,
+      "final_distance": 0.05846193661522912
+    },
+    {
+      "seed": 11000005,
+      "success": 1.0,
+      "return": -13.0,
+      "final_distance": 0.035775122954719636
+    },
+    {
+      "seed": 11000006,
+      "success": 1.0,
+      "return": -26.0,
+      "final_distance": 0.021363276737343014
+    },
+    {
+      "seed": 11000007,
+      "success": 1.0,
+      "return": -48.0,
+      "final_distance": 0.03912565106591323
+    },
+    {
+      "seed": 11000008,
+      "success": 0.0,
+      "return": -48.0,
+      "final_distance": 0.13134766989605645
+    },
+    {
+      "seed": 11000009,
+      "success": 1.0,
+      "return": -6.0,
+      "final_distance": 0.009877625645663904
+    },
+    {
+      "seed": 11000010,
+      "success": 1.0,
+      "return": -24.0,
+      "final_distance": 0.030390600660321784
+    },
+    {
+      "seed": 11000011,
+      "success": 1.0,
+      "return": -26.0,
+      "final_distance": 0.01870116825929296
+    },
+    {
+      "seed": 11000012,
+      "success": 1.0,
+      "return": -20.0,
+      "final_distance": 0.043555889398789474
+    },
+    {
+      "seed": 11000013,
+      "success": 1.0,
+      "return": 0.0,
+      "final_distance": 0.026521333510537985
+    },
+    {
+      "seed": 11000014,
+      "success": 0.0,
+      "return": -46.0,
+      "final_distance": 0.059374812556228854
+    },
+    {
+      "seed": 11000015,
+      "success": 1.0,
+      "return": -10.0,
+      "final_distance": 0.048764052503698134
+    },
+    {
+      "seed": 11000016,
+      "success": 0.0,
+      "return": -39.0,
+      "final_distance": 0.055027125023602554
+    },
+    {
+      "seed": 11000017,
+      "success": 1.0,
+      "return": 0.0,
+      "final_distance": 0.017531625462020615
+    },
+    {
+      "seed": 11000018,
+      "success": 0.0,
+      "return": -48.0,
+      "final_distance": 0.07096315571259447
+    },
+    {
+      "seed": 11000019,
+      "success": 0.0,
+      "return": -50.0,
+      "final_distance": 0.051779831544371956
+    }
+  ],
+  "peak_rss_bytes": 379731968,
+  "rss_at_end_bytes": 379731968,
+  "parent_process_launch_to_exit_ms": 2090.3766667470336
+}

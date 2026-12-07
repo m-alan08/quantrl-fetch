@@ -1,0 +1,637 @@
+{
+  "artifact": "runs/deployment_m5/push_qat4/mlx_fp32",
+  "backend": "mlx_fp32",
+  "rep": 0,
+  "stage": "heldout",
+  "runtime_load_ms": 37.106458,
+  "first_action_ms": 7.877958,
+  "process_start_to_first_action_ms": 83.002666,
+  "rss_before_load_bytes": 34930688,
+  "rss_after_first_action_bytes": 52969472,
+  "rss_delta_bytes": 18038784,
+  "loaded_array_bytes": 560144,
+  "timestamp_unix": 1796634529.3481221,
+  "episodes": 100,
+  "success_rate": 0.61,
+  "mean_return": -29.3,
+  "mean_final_distance": 0.06730931554391298,
+  "source_action_mse_on_deployed_trajectory": 8.227883652178747e-16,
+  "inference": {
+    "median_us": 369.084,
+    "p95_us": 389.334,
+    "p99_us": 405.0884200000001,
+    "mean_us": 368.1040476
+  },
+  "simulation_step": {
+    "median_us": 416.563,
+    "p95_us": 567.4663499999999,
+    "p99_us": 652.5430900000001,
+    "mean_us": 439.9164752
+  },
+  "wall_seconds": 5.783493375405669,
+  "outcomes": [
+    {
+      "seed": 12000000,
+      "success": 0.0,
+      "return": -47.0,
+      "final_distance": 0.05025711339785764
+    },
+    {
+      "seed": 12000001,
+      "success": 1.0,
+      "return": -10.0,
+      "final_distance": 0.01409780406292329
+    },
+    {
+      "seed": 12000002,
+      "success": 0.0,
+      "return": -50.0,
+      "final_distance": 0.07112635235130539
+    },
+    {
+      "seed": 12000003,
+      "success": 1.0,
+      "return": -10.0,
+      "final_distance": 0.04826153932597393
+    },
+    {
+      "seed": 12000004,
+      "success": 0.0,
+      "return": -50.0,
+      "final_distance": 0.05784376774678608
+    },
+    {
+      "seed": 12000005,
+      "success": 0.0,
+      "return": -47.0,
+      "final_distance": 0.05482739188390845
+    },
+    {
+      "seed": 12000006,
+      "success": 0.0,
+      "return": -48.0,
+      "final_distance": 0.05024088368908206
+    },
+    {
+      "seed": 12000007,
+      "success": 0.0,
+      "return": -47.0,
+      "final_distance": 0.05044257929125206
+    },
+    {
+      "seed": 12000008,
+      "success": 0.0,
+      "return": -42.0,
+      "final_distance": 0.06205058736656239
+    },
+    {
+      "seed": 12000009,
+      "success": 1.0,
+      "return": -25.0,
+      "final_distance": 0.03502381909725915
+    },
+    {
+      "seed": 12000010,
+      "success": 0.0,
+      "return": -50.0,
+      "final_distance": 0.06086025282043446
+    },
+    {
+      "seed": 12000011,
+      "success": 1.0,
+      "return": -13.0,
+      "final_distance": 0.049517058535686935
+    },
+    {
+      "seed": 12000012,
+      "success": 1.0,
+      "return": -16.0,
+      "final_distance": 0.023530710698303894
+    },
+    {
+      "seed": 12000013,
+      "success": 1.0,
+      "return": -41.0,
+      "final_distance": 0.03854034893159281
+    },
+    {
+      "seed": 12000014,
+      "success": 0.0,
+      "return": -50.0,
+      "final_distance": 0.1681067251613082
+    },
+    {
+      "seed": 12000015,
+      "success": 1.0,
+      "return": 0.0,
+      "final_distance": 0.02463807317153479
+    },
+    {
+      "seed": 12000016,
+      "success": 1.0,
+      "return": -32.0,
+      "final_distance": 0.03628697550762121
+    },
+    {
+      "seed": 12000017,
+      "success": 1.0,
+      "return": -25.0,
+      "final_distance": 0.007150907629067776
+    },
+    {
+      "seed": 12000018,
+      "success": 1.0,
+      "return": -16.0,
+      "final_distance": 0.005007879376765675
+    },
+    {
+      "seed": 12000019,
+      "success": 1.0,
+      "return": -7.0,
+      "final_distance": 0.01231711935828237
+    },
+    {
+      "seed": 12000020,
+      "success": 1.0,
+      "return": -10.0,
+      "final_distance": 0.026153563875781098
+    },
+    {
+      "seed": 12000021,
+      "success": 0.0,
+      "return": -47.0,
+      "final_distance": 0.08933407074611509
+    },
+    {
+      "seed": 12000022,
+      "success": 1.0,
+      "return": -10.0,
+      "final_distance": 0.04790597211837473
+    },
+    {
+      "seed": 12000023,
+      "success": 0.0,
+      "return": -49.0,
+      "final_distance": 0.4457816811585696
+    },
+    {
+      "seed": 12000024,
+      "success": 0.0,
+      "return": -50.0,
+      "final_distance": 0.05770976204071073
+    },
+    {
+      "seed": 12000025,
+      "success": 0.0,
+      "return": -50.0,
+      "final_distance": 0.09082443024153601
+    },
+    {
+      "seed": 12000026,
+      "success": 0.0,
+      "return": -48.0,
+      "final_distance": 0.06264891562593909
+    },
+    {
+      "seed": 12000027,
+      "success": 0.0,
+      "return": -50.0,
+      "final_distance": 0.05808478721584264
+    },
+    {
+      "seed": 12000028,
+      "success": 1.0,
+      "return": -8.0,
+      "final_distance": 0.005043994362730048
+    },
+    {
+      "seed": 12000029,
+      "success": 0.0,
+      "return": -28.0,
+      "final_distance": 0.106406243866995
+    },
+    {
+      "seed": 12000030,
+      "success": 1.0,
+      "return": -38.0,
+      "final_distance": 0.04771972961114
+    },
+    {
+      "seed": 12000031,
+      "success": 1.0,
+      "return": 0.0,
+      "final_distance": 0.029678329620233958
+    },
+    {
+      "seed": 12000032,
+      "success": 0.0,
+      "return": -46.0,
+      "final_distance": 0.44910468462688274
+    },
+    {
+      "seed": 12000033,
+      "success": 0.0,
+      "return": -46.0,
+      "final_distance": 0.16398198655537655
+    },
+    {
+      "seed": 12000034,
+      "success": 1.0,
+      "return": -7.0,
+      "final_distance": 0.013879731676734513
+    },
+    {
+      "seed": 12000035,
+      "success": 1.0,
+      "return": -36.0,
+      "final_distance": 0.02488736772747605
+    },
+    {
+      "seed": 12000036,
+      "success": 1.0,
+      "return": -6.0,
+      "final_distance": 0.0286461989831343
+    },
+    {
+      "seed": 12000037,
+      "success": 1.0,
+      "return": -12.0,
+      "final_distance": 0.044651869180042006
+    },
+    {
+      "seed": 12000038,
+      "success": 1.0,
+      "return": -34.0,
+      "final_distance": 0.031157240559890307
+    },
+    {
+      "seed": 12000039,
+      "success": 0.0,
+      "return": -50.0,
+      "final_distance": 0.05320928280778479
+    },
+    {
+      "seed": 12000040,
+      "success": 1.0,
+      "return": -11.0,
+      "final_distance": 0.035912854576871926
+    },
+    {
+      "seed": 12000041,
+      "success": 1.0,
+      "return": -16.0,
+      "final_distance": 0.04475829745324482
+    },
+    {
+      "seed": 12000042,
+      "success": 1.0,
+      "return": -12.0,
+      "final_distance": 0.03318511983566143
+    },
+    {
+      "seed": 12000043,
+      "success": 1.0,
+      "return": -21.0,
+      "final_distance": 0.014064773074855041
+    },
+    {
+      "seed": 12000044,
+      "success": 1.0,
+      "return": 0.0,
+      "final_distance": 0.024269255100190058
+    },
+    {
+      "seed": 12000045,
+      "success": 0.0,
+      "return": -50.0,
+      "final_distance": 0.5806446075819818
+    },
+    {
+      "seed": 12000046,
+      "success": 0.0,
+      "return": -50.0,
+      "final_distance": 0.05935405446883247
+    },
+    {
+      "seed": 12000047,
+      "success": 0.0,
+      "return": -50.0,
+      "final_distance": 0.07988123087162856
+    },
+    {
+      "seed": 12000048,
+      "success": 0.0,
+      "return": -50.0,
+      "final_distance": 0.10088677113087184
+    },
+    {
+      "seed": 12000049,
+      "success": 1.0,
+      "return": -11.0,
+      "final_distance": 0.02756541969505324
+    },
+    {
+      "seed": 12000050,
+      "success": 1.0,
+      "return": -18.0,
+      "final_distance": 0.047577892874434424
+    },
+    {
+      "seed": 12000051,
+      "success": 1.0,
+      "return": -40.0,
+      "final_distance": 0.026930157758069857
+    },
+    {
+      "seed": 12000052,
+      "success": 1.0,
+      "return": -7.0,
+      "final_distance": 0.04011521410470627
+    },
+    {
+      "seed": 12000053,
+      "success": 1.0,
+      "return": -28.0,
+      "final_distance": 0.023663640047877993
+    },
+    {
+      "seed": 12000054,
+      "success": 1.0,
+      "return": -26.0,
+      "final_distance": 0.03555459948557595
+    },
+    {
+      "seed": 12000055,
+      "success": 0.0,
+      "return": -50.0,
+      "final_distance": 0.05171043099123866
+    },
+    {
+      "seed": 12000056,
+      "success": 0.0,
+      "return": -50.0,
+      "final_distance": 0.06178335149552883
+    },
+    {
+      "seed": 12000057,
+      "success": 1.0,
+      "return": -8.0,
+      "final_distance": 0.031011713990723788
+    },
+    {
+      "seed": 12000058,
+      "success": 1.0,
+      "return": -47.0,
+      "final_distance": 0.046151859478262725
+    },
+    {
+      "seed": 12000059,
+      "success": 0.0,
+      "return": -48.0,
+      "final_distance": 0.07004019293552882
+    },
+    {
+      "seed": 12000060,
+      "success": 1.0,
+      "return": -28.0,
+      "final_distance": 0.046185569168428295
+    },
+    {
+      "seed": 12000061,
+      "success": 1.0,
+      "return": -14.0,
+      "final_distance": 0.008541128389889024
+    },
+    {
+      "seed": 12000062,
+      "success": 1.0,
+      "return": -19.0,
+      "final_distance": 0.047344162436671215
+    },
+    {
+      "seed": 12000063,
+      "success": 0.0,
+      "return": -50.0,
+      "final_distance": 0.06666687681212455
+    },
+    {
+      "seed": 12000064,
+      "success": 1.0,
+      "return": -25.0,
+      "final_distance": 0.03401267834445095
+    },
+    {
+      "seed": 12000065,
+      "success": 1.0,
+      "return": -18.0,
+      "final_distance": 0.028578282857621647
+    },
+    {
+      "seed": 12000066,
+      "success": 1.0,
+      "return": -11.0,
+      "final_distance": 0.04070373972826639
+    },
+    {
+      "seed": 12000067,
+      "success": 0.0,
+      "return": -50.0,
+      "final_distance": 0.07774691757609287
+    },
+    {
+      "seed": 12000068,
+      "success": 0.0,
+      "return": -50.0,
+      "final_distance": 0.07493570133120761
+    },
+    {
+      "seed": 12000069,
+      "success": 1.0,
+      "return": -42.0,
+      "final_distance": 0.02775718842734319
+    },
+    {
+      "seed": 12000070,
+      "success": 0.0,
+      "return": -50.0,
+      "final_distance": 0.06416277055541254
+    },
+    {
+      "seed": 12000071,
+      "success": 1.0,
+      "return": -6.0,
+      "final_distance": 0.02699777021173193
+    },
+    {
+      "seed": 12000072,
+      "success": 0.0,
+      "return": -50.0,
+      "final_distance": 0.20492283638751374
+    },
+    {
+      "seed": 12000073,
+      "success": 0.0,
+      "return": -47.0,
+      "final_distance": 0.45873450999301507
+    },
+    {
+      "seed": 12000074,
+      "success": 0.0,
+      "return": -45.0,
+      "final_distance": 0.05636774222315285
+    },
+    {
+      "seed": 12000075,
+      "success": 1.0,
+      "return": -23.0,
+      "final_distance": 0.048240508717706444
+    },
+    {
+      "seed": 12000076,
+      "success": 1.0,
+      "return": -28.0,
+      "final_distance": 0.004581875175058119
+    },
+    {
+      "seed": 12000077,
+      "success": 1.0,
+      "return": -15.0,
+      "final_distance": 0.029315133008956083
+    },
+    {
+      "seed": 12000078,
+      "success": 1.0,
+      "return": -12.0,
+      "final_distance": 0.03614552147702249
+    },
+    {
+      "seed": 12000079,
+      "success": 1.0,
+      "return": -23.0,
+      "final_distance": 0.034624933650072125
+    },
+    {
+      "seed": 12000080,
+      "success": 1.0,
+      "return": -11.0,
+      "final_distance": 0.016739715390612545
+    },
+    {
+      "seed": 12000081,
+      "success": 1.0,
+      "return": -28.0,
+      "final_distance": 0.031491814823535434
+    },
+    {
+      "seed": 12000082,
+      "success": 1.0,
+      "return": -9.0,
+      "final_distance": 0.03582886448863198
+    },
+    {
+      "seed": 12000083,
+      "success": 1.0,
+      "return": -31.0,
+      "final_distance": 0.04384775732812381
+    },
+    {
+      "seed": 12000084,
+      "success": 0.0,
+      "return": -50.0,
+      "final_distance": 0.05336703626794525
+    },
+    {
+      "seed": 12000085,
+      "success": 1.0,
+      "return": -6.0,
+      "final_distance": 0.019065215425756853
+    },
+    {
+      "seed": 12000086,
+      "success": 1.0,
+      "return": -36.0,
+      "final_distance": 0.005056384759031991
+    },
+    {
+      "seed": 12000087,
+      "success": 1.0,
+      "return": -5.0,
+      "final_distance": 0.014106433782126506
+    },
+    {
+      "seed": 12000088,
+      "success": 1.0,
+      "return": -7.0,
+      "final_distance": 0.04385507012468934
+    },
+    {
+      "seed": 12000089,
+      "success": 0.0,
+      "return": -43.0,
+      "final_distance": 0.07086367529861749
+    },
+    {
+      "seed": 12000090,
+      "success": 1.0,
+      "return": -3.0,
+      "final_distance": 0.025961485326528345
+    },
+    {
+      "seed": 12000091,
+      "success": 0.0,
+      "return": -48.0,
+      "final_distance": 0.05916442448405827
+    },
+    {
+      "seed": 12000092,
+      "success": 1.0,
+      "return": -22.0,
+      "final_distance": 0.04872904980082807
+    },
+    {
+      "seed": 12000093,
+      "success": 0.0,
+      "return": -37.0,
+      "final_distance": 0.06598275554452294
+    },
+    {
+      "seed": 12000094,
+      "success": 0.0,
+      "return": -50.0,
+      "final_distance": 0.4214292113725921
+    },
+    {
+      "seed": 12000095,
+      "success": 1.0,
+      "return": -8.0,
+      "final_distance": 0.016848439450073277
+    },
+    {
+      "seed": 12000096,
+      "success": 0.0,
+      "return": -50.0,
+      "final_distance": 0.06439499306791048
+    },
+    {
+      "seed": 12000097,
+      "success": 1.0,
+      "return": -18.0,
+      "final_distance": 0.023112825208410657
+    },
+    {
+      "seed": 12000098,
+      "success": 1.0,
+      "return": -10.0,
+      "final_distance": 0.004484275022224534
+    },
+    {
+      "seed": 12000099,
+      "success": 1.0,
+      "return": -8.0,
+      "final_distance": 0.018037111997405066
+    }
+  ],
+  "peak_rss_bytes": 315179008,
+  "rss_at_end_bytes": 315179008,
+  "parent_process_launch_to_exit_ms": 6464.9243745952845
+}

@@ -1,0 +1,526 @@
+[
+  {
+    "artifact": "runs/deployment_m5/reach_fp32/torch_reference",
+    "files": {
+      "weights.npz": "1e8c90f919aa2ac981ddfd59d92f4f45a6c14a5a72734eacad24693f242b7fd7",
+      "manifest.json": "dddb1aa3af5d79280399c23ba9abac5c5c2a908de3b90f197912e4e73e88c70c"
+    },
+    "checkpoint_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5"
+  },
+  {
+    "artifact": "runs/deployment_m5/reach_fp32/torch_fp32",
+    "files": {
+      "weights.npz": "1e8c90f919aa2ac981ddfd59d92f4f45a6c14a5a72734eacad24693f242b7fd7",
+      "manifest.json": "dddb1aa3af5d79280399c23ba9abac5c5c2a908de3b90f197912e4e73e88c70c"
+    },
+    "checkpoint_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5"
+  },
+  {
+    "artifact": "runs/deployment_m5/reach_fp32/torch_fp16",
+    "files": {
+      "weights.npz": "58c51319c22902b3c00cb11d96278219b5afb589730cb25c309d9ddff876a8a5",
+      "manifest.json": "b0cf00b6f2084304befcc66bb80bff0777f876d9c86a79092fbdcbbc86435264"
+    },
+    "checkpoint_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5"
+  },
+  {
+    "artifact": "runs/deployment_m5/reach_fp32/torchscript_fp32",
+    "files": {
+      "actor.ts": "93077807cc855954dfb71b190fe2d34a537e653cb8cb978f37252212f978cdd5",
+      "manifest.json": "dddb1aa3af5d79280399c23ba9abac5c5c2a908de3b90f197912e4e73e88c70c"
+    },
+    "checkpoint_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5"
+  },
+  {
+    "artifact": "runs/deployment_m5/reach_fp32/ort_fp32",
+    "files": {
+      "manifest.json": "dddb1aa3af5d79280399c23ba9abac5c5c2a908de3b90f197912e4e73e88c70c",
+      "actor.onnx": "f66d15e4818fff993dfb68d308d09d4975ecd7763b5472ffd77bef00295c7e53"
+    },
+    "checkpoint_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5"
+  },
+  {
+    "artifact": "runs/deployment_m5/reach_fp32/ort_fp16",
+    "files": {
+      "manifest.json": "dddb1aa3af5d79280399c23ba9abac5c5c2a908de3b90f197912e4e73e88c70c",
+      "actor.onnx": "b15a157565ba871c835d09408efedcb52a0c85938c2877f310089c2c535f339f"
+    },
+    "checkpoint_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5"
+  },
+  {
+    "artifact": "runs/deployment_m5/reach_fp32/mlx_fp32",
+    "files": {
+      "weights.npz": "1e8c90f919aa2ac981ddfd59d92f4f45a6c14a5a72734eacad24693f242b7fd7",
+      "manifest.json": "dddb1aa3af5d79280399c23ba9abac5c5c2a908de3b90f197912e4e73e88c70c"
+    },
+    "checkpoint_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5"
+  },
+  {
+    "artifact": "runs/deployment_m5/reach_fp32/mlx_fp16",
+    "files": {
+      "weights.npz": "58c51319c22902b3c00cb11d96278219b5afb589730cb25c309d9ddff876a8a5",
+      "manifest.json": "b0cf00b6f2084304befcc66bb80bff0777f876d9c86a79092fbdcbbc86435264"
+    },
+    "checkpoint_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5"
+  },
+  {
+    "artifact": "runs/deployment_m5/reach_fp32/coreml_fp32",
+    "files": {
+      "manifest.json": "dddb1aa3af5d79280399c23ba9abac5c5c2a908de3b90f197912e4e73e88c70c",
+      "actor.mlpackage/Manifest.json": "5216e58c6e73e48e8775feab85f95a2f4b75d20ab76ff3e3db275c82ef8f0435",
+      "actor.mlpackage/Data/com.apple.CoreML/model.mlmodel": "6de576734c73f52554da0d83b553858da9724437c59c3f045b130cd9bb4f6214",
+      "actor.mlpackage/Data/com.apple.CoreML/weights/weight.bin": "526bccd77f814f0cdddc225598c9a6f360b8b84d286f5b013ba544be6e929c56"
+    },
+    "checkpoint_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5"
+  },
+  {
+    "artifact": "runs/deployment_m5/reach_fp32/coreml_fp16",
+    "files": {
+      "manifest.json": "dddb1aa3af5d79280399c23ba9abac5c5c2a908de3b90f197912e4e73e88c70c",
+      "actor.mlpackage/Manifest.json": "d09c8be3709b9388a70e3a2c8666f4f6a22900da06214625db0708295d0718f4",
+      "actor.mlpackage/Data/com.apple.CoreML/model.mlmodel": "0463ba1a5f90e64367e4dd8780bb87941aef33b47e41286bf9578f4fad9f6f7a",
+      "actor.mlpackage/Data/com.apple.CoreML/weights/weight.bin": "e4cf117324daa6be11c7dabe0f5fcb6f7ac147c5dfbc9b09f87e467292ffebf0"
+    },
+    "checkpoint_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5"
+  },
+  {
+    "artifact": "runs/deployment_m5/reach_fp32/coreml_w4",
+    "files": {
+      "manifest.json": "dddb1aa3af5d79280399c23ba9abac5c5c2a908de3b90f197912e4e73e88c70c",
+      "actor.mlpackage/Manifest.json": "470bed515027648ea4b3da21081ac45f6ecd99d21f4f30f139bbec4a4c66994a",
+      "actor.mlpackage/Data/com.apple.CoreML/model.mlmodel": "769d269c928aa7d57b3ad95092c667908bb5cd7371e9f24381f3ebad40bf62bc",
+      "actor.mlpackage/Data/com.apple.CoreML/weights/weight.bin": "5308c5a12d1f5bb9290a3712076ea8ca8f616e4e7f304470591296246378254f"
+    },
+    "checkpoint_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5"
+  },
+  {
+    "artifact": "runs/deployment_m5/reach_qat4/torch_reference",
+    "files": {
+      "weights.npz": "83887594a8be4791d1a6fb2a7e7645596989b03a9eaf55f4b73e828cc7a2e538",
+      "manifest.json": "eb31f810ac5203cf1d05ab7f1cec28e1d11119233d3a5821dd8a69e4c8c3eab8"
+    },
+    "checkpoint_sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71"
+  },
+  {
+    "artifact": "runs/deployment_m5/reach_qat4/torch_fp32",
+    "files": {
+      "weights.npz": "83887594a8be4791d1a6fb2a7e7645596989b03a9eaf55f4b73e828cc7a2e538",
+      "manifest.json": "eb31f810ac5203cf1d05ab7f1cec28e1d11119233d3a5821dd8a69e4c8c3eab8"
+    },
+    "checkpoint_sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71"
+  },
+  {
+    "artifact": "runs/deployment_m5/reach_qat4/torch_fp16",
+    "files": {
+      "weights.npz": "3b121fd69206732bcd527dd35cce7f173d67a8266e3f796e712b8d69ad64bad6",
+      "manifest.json": "e3b6fc1eda7624cfeb9de9503bc9f111b082092efe99a959b6a90e15242aacfb"
+    },
+    "checkpoint_sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71"
+  },
+  {
+    "artifact": "runs/deployment_m5/reach_qat4/torchscript_fp32",
+    "files": {
+      "actor.ts": "2d3e4b1782f49380d417adbf49e320a5d308e93de1b131db84f13b83ffb5a971",
+      "manifest.json": "eb31f810ac5203cf1d05ab7f1cec28e1d11119233d3a5821dd8a69e4c8c3eab8"
+    },
+    "checkpoint_sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71"
+  },
+  {
+    "artifact": "runs/deployment_m5/reach_qat4/torch_int8",
+    "files": {
+      "weights.npz": "606a0c1059a00a82389bfa6d7d0d95a2c3724b01dd2c1ba8a13d8d3b0ae5e2db",
+      "manifest.json": "0e1e8107b28f1d7383671c0a5686a2a6867c41e0229a2bb2e93f71e92f0cbc7d"
+    },
+    "checkpoint_sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71"
+  },
+  {
+    "artifact": "runs/deployment_m5/reach_qat4/packed4_load_fp32",
+    "files": {
+      "weights.npz": "40b0d5f0bc777fad383a48eab41519047ca5e00fd29e82f6b80f155b7a9cffb2",
+      "manifest.json": "8cdc92579a54cfad456d2d1a9dc5557e9d5255dde557e61eeb022e29c4ed5acd"
+    },
+    "checkpoint_sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71"
+  },
+  {
+    "artifact": "runs/deployment_m5/reach_qat4/ort_fp32",
+    "files": {
+      "manifest.json": "eb31f810ac5203cf1d05ab7f1cec28e1d11119233d3a5821dd8a69e4c8c3eab8",
+      "actor.onnx": "9b5af79e40ed33de994707df347acc9f64ef81992afd89debf314dc16217a605"
+    },
+    "checkpoint_sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71"
+  },
+  {
+    "artifact": "runs/deployment_m5/reach_qat4/ort_fp16",
+    "files": {
+      "manifest.json": "eb31f810ac5203cf1d05ab7f1cec28e1d11119233d3a5821dd8a69e4c8c3eab8",
+      "actor.onnx": "98600255f21a08ab0b26718e570d4572a2b38b316e930504d46107af602c5d7f"
+    },
+    "checkpoint_sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71"
+  },
+  {
+    "artifact": "runs/deployment_m5/reach_qat4/ort_int8",
+    "files": {
+      "manifest.json": "0e1e8107b28f1d7383671c0a5686a2a6867c41e0229a2bb2e93f71e92f0cbc7d",
+      "actor.onnx": "386c4ad5308f0da31c7d4bb33e085d81691013fcd9c884fdc936275bd61f1930"
+    },
+    "checkpoint_sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71"
+  },
+  {
+    "artifact": "runs/deployment_m5/reach_qat4/mlx_fp32",
+    "files": {
+      "weights.npz": "83887594a8be4791d1a6fb2a7e7645596989b03a9eaf55f4b73e828cc7a2e538",
+      "manifest.json": "eb31f810ac5203cf1d05ab7f1cec28e1d11119233d3a5821dd8a69e4c8c3eab8"
+    },
+    "checkpoint_sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71"
+  },
+  {
+    "artifact": "runs/deployment_m5/reach_qat4/mlx_fp16",
+    "files": {
+      "weights.npz": "3b121fd69206732bcd527dd35cce7f173d67a8266e3f796e712b8d69ad64bad6",
+      "manifest.json": "e3b6fc1eda7624cfeb9de9503bc9f111b082092efe99a959b6a90e15242aacfb"
+    },
+    "checkpoint_sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71"
+  },
+  {
+    "artifact": "runs/deployment_m5/reach_qat4/mlx_packed4",
+    "files": {
+      "mlx_weights.npz": "85c0c29ac2b9490f00bb461197afcd4031f09114792f6fec90982a8a638cc42f",
+      "manifest.json": "8cdc92579a54cfad456d2d1a9dc5557e9d5255dde557e61eeb022e29c4ed5acd"
+    },
+    "checkpoint_sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71"
+  },
+  {
+    "artifact": "runs/deployment_m5/reach_qat4/coreml_fp32",
+    "files": {
+      "manifest.json": "eb31f810ac5203cf1d05ab7f1cec28e1d11119233d3a5821dd8a69e4c8c3eab8",
+      "actor.mlpackage/Manifest.json": "ebb2e842644f7db0be60ec6447878a24cd9e73e96bffd88cf8de7e1656776fac",
+      "actor.mlpackage/Data/com.apple.CoreML/model.mlmodel": "d848f055a7b4b8a590dd70e11ac13d8312bee1b149b31d48294cd6fddf13aab8",
+      "actor.mlpackage/Data/com.apple.CoreML/weights/weight.bin": "b353269f64e5369f75146ad2135abcc7dbff4bb6ec15caa3aacdf128a73192ca"
+    },
+    "checkpoint_sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71"
+  },
+  {
+    "artifact": "runs/deployment_m5/reach_qat4/coreml_fp16",
+    "files": {
+      "manifest.json": "eb31f810ac5203cf1d05ab7f1cec28e1d11119233d3a5821dd8a69e4c8c3eab8",
+      "actor.mlpackage/Manifest.json": "6cc7a7f63a5c0af4ce5e5af9f370f8752a8a7d3a207473afb08bcd83ee65bba3",
+      "actor.mlpackage/Data/com.apple.CoreML/model.mlmodel": "2235ce8bdac5103298c4a1b4134b62ad18254fd79a576eb262d3bc93c3bc23b8",
+      "actor.mlpackage/Data/com.apple.CoreML/weights/weight.bin": "c7ea8888f83d426692a801e2e56a3c58e6dc1f875c584fa404809685352e5884"
+    },
+    "checkpoint_sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_fp32/torch_reference",
+    "files": {
+      "weights.npz": "0d795e2ee4f2b9595990e6f7fadd3156683ffa8b2129916b800727200a75039d",
+      "manifest.json": "ce1a832680485bcd4be0ff8e1a5b7eaa9f0fcdc8ee70e9a446c88dde4ec263b7"
+    },
+    "checkpoint_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_fp32/torch_fp32",
+    "files": {
+      "weights.npz": "0d795e2ee4f2b9595990e6f7fadd3156683ffa8b2129916b800727200a75039d",
+      "manifest.json": "ce1a832680485bcd4be0ff8e1a5b7eaa9f0fcdc8ee70e9a446c88dde4ec263b7"
+    },
+    "checkpoint_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_fp32/torch_fp16",
+    "files": {
+      "weights.npz": "3d4d57ec5425684a69bbc8d73fbf02f18ed4fd883996ad8e029c66bd078c2172",
+      "manifest.json": "6e3870022bc72492f88e2a9a2819694815ea283e4484553a5904a1acae14770f"
+    },
+    "checkpoint_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_fp32/torchscript_fp32",
+    "files": {
+      "actor.ts": "49432a7baafa3809f07469038e399eabece97f9cf9d1021daf3274bac7aeb950",
+      "manifest.json": "ce1a832680485bcd4be0ff8e1a5b7eaa9f0fcdc8ee70e9a446c88dde4ec263b7"
+    },
+    "checkpoint_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_fp32/ort_fp32",
+    "files": {
+      "manifest.json": "ce1a832680485bcd4be0ff8e1a5b7eaa9f0fcdc8ee70e9a446c88dde4ec263b7",
+      "actor.onnx": "9c14a5f2becd388ee10ac8d48258e973510ddced42c56bac28e5cf66c13f00a5"
+    },
+    "checkpoint_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_fp32/ort_fp16",
+    "files": {
+      "manifest.json": "ce1a832680485bcd4be0ff8e1a5b7eaa9f0fcdc8ee70e9a446c88dde4ec263b7",
+      "actor.onnx": "2d403eb0161371b1a677cf13b05021e24e34250512253b1d992899293a0b25f4"
+    },
+    "checkpoint_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_fp32/mlx_fp32",
+    "files": {
+      "weights.npz": "0d795e2ee4f2b9595990e6f7fadd3156683ffa8b2129916b800727200a75039d",
+      "manifest.json": "ce1a832680485bcd4be0ff8e1a5b7eaa9f0fcdc8ee70e9a446c88dde4ec263b7"
+    },
+    "checkpoint_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_fp32/mlx_fp16",
+    "files": {
+      "weights.npz": "3d4d57ec5425684a69bbc8d73fbf02f18ed4fd883996ad8e029c66bd078c2172",
+      "manifest.json": "6e3870022bc72492f88e2a9a2819694815ea283e4484553a5904a1acae14770f"
+    },
+    "checkpoint_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_fp32/coreml_fp32",
+    "files": {
+      "manifest.json": "ce1a832680485bcd4be0ff8e1a5b7eaa9f0fcdc8ee70e9a446c88dde4ec263b7",
+      "actor.mlpackage/Manifest.json": "06c78395319ca3bc203257eb57468fa8d0fa6a13e03fdd1a88920ab6589454e8",
+      "actor.mlpackage/Data/com.apple.CoreML/model.mlmodel": "dd6eac06ccc57f8bd6a5eb2019840fd2be8ba9c66d460f13bfbc571730d1bfdf",
+      "actor.mlpackage/Data/com.apple.CoreML/weights/weight.bin": "7c70cf3af7534533c90b9010ea53ce9ad01f43ffe8b82d70e6793c9c25e685ec"
+    },
+    "checkpoint_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_fp32/coreml_fp16",
+    "files": {
+      "manifest.json": "ce1a832680485bcd4be0ff8e1a5b7eaa9f0fcdc8ee70e9a446c88dde4ec263b7",
+      "actor.mlpackage/Manifest.json": "d16e954503e5f99feff7bc171d594fc0e6c57de0f13eec048dc58c16d314e9d7",
+      "actor.mlpackage/Data/com.apple.CoreML/model.mlmodel": "08155abcbce8b37725977787210d460865602732cecd726a5c7d5f5ea7d851fc",
+      "actor.mlpackage/Data/com.apple.CoreML/weights/weight.bin": "b092ef15b79d8533c27f914ff49f1bcdea7b264aba421ab24e3e932f37aa4edd"
+    },
+    "checkpoint_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_fp32/coreml_w4",
+    "files": {
+      "manifest.json": "ce1a832680485bcd4be0ff8e1a5b7eaa9f0fcdc8ee70e9a446c88dde4ec263b7",
+      "actor.mlpackage/Manifest.json": "f99ffb1cf5bf723de7d5a9f9b005d56a3c214cef0e9fed2bfb4dcf6242dbeed4",
+      "actor.mlpackage/Data/com.apple.CoreML/model.mlmodel": "67c969c21a62f806cb23e2da2cd26f5bf733c4537c23f2428d26e951316d56cb",
+      "actor.mlpackage/Data/com.apple.CoreML/weights/weight.bin": "0071ca3dd7f528bc563f071ef6ee34737063f57d71ff69fa8b2c7535ab10150e"
+    },
+    "checkpoint_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_qat4/torch_reference",
+    "files": {
+      "weights.npz": "3d01e7bdba549c87f04c783007bfb4f253c6547ea72f1d1542d2fc0c3b7523e2",
+      "manifest.json": "33a5022cdc49c77162a1fed54fc18f82a8ec4b8564e9558de7df20976be869f7"
+    },
+    "checkpoint_sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_qat4/torch_fp32",
+    "files": {
+      "weights.npz": "3d01e7bdba549c87f04c783007bfb4f253c6547ea72f1d1542d2fc0c3b7523e2",
+      "manifest.json": "33a5022cdc49c77162a1fed54fc18f82a8ec4b8564e9558de7df20976be869f7"
+    },
+    "checkpoint_sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_qat4/torch_fp16",
+    "files": {
+      "weights.npz": "17cf866bff72cd8302618ca8caeb4c879a7d716aeb28e3b9ea9503555eaf9758",
+      "manifest.json": "6801dbfc6e34e55180965f865279b16f0e4632180849e9d3b484741e9dc8df1c"
+    },
+    "checkpoint_sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_qat4/torchscript_fp32",
+    "files": {
+      "actor.ts": "8e15c018767a39f5a65f662e561f19692fa8e1cae95237a0e5b82ee1c7e43c65",
+      "manifest.json": "33a5022cdc49c77162a1fed54fc18f82a8ec4b8564e9558de7df20976be869f7"
+    },
+    "checkpoint_sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_qat4/torch_int8",
+    "files": {
+      "weights.npz": "541f203ce428ef4899dbb4ff3b0a4c08e8e9a5dac956983d77a162fa2377f84e",
+      "manifest.json": "b11970a18a1f2ef5d736fb10a1a3dfa3da42e91922f3984862e898b07f764901"
+    },
+    "checkpoint_sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_qat4/packed4_load_fp32",
+    "files": {
+      "weights.npz": "dbafb7a1b0d37bb234d2c6d4e241e50093400c2f8c435c2c974f4217ca4e8b2d",
+      "manifest.json": "e908c3c440950a4e0d6bc951c448c6133b4612dd45d99682f0d66e198b5bce2f"
+    },
+    "checkpoint_sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_qat4/ort_fp32",
+    "files": {
+      "manifest.json": "33a5022cdc49c77162a1fed54fc18f82a8ec4b8564e9558de7df20976be869f7",
+      "actor.onnx": "c899d8dfd23f5df3afe02182b2e0185385f29742b54758aebf87abe96d19e5f0"
+    },
+    "checkpoint_sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_qat4/ort_fp16",
+    "files": {
+      "manifest.json": "33a5022cdc49c77162a1fed54fc18f82a8ec4b8564e9558de7df20976be869f7",
+      "actor.onnx": "141336a4e6d29e1385fc8b2df888ba794917a80b68164c846301304ad2882f8f"
+    },
+    "checkpoint_sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_qat4/ort_int8",
+    "files": {
+      "manifest.json": "b11970a18a1f2ef5d736fb10a1a3dfa3da42e91922f3984862e898b07f764901",
+      "actor.onnx": "2b4cf503b598b32f0a66a4ad9a91847a75c4d433ffcd51fda00df56d829714f5"
+    },
+    "checkpoint_sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_qat4/mlx_fp32",
+    "files": {
+      "weights.npz": "3d01e7bdba549c87f04c783007bfb4f253c6547ea72f1d1542d2fc0c3b7523e2",
+      "manifest.json": "33a5022cdc49c77162a1fed54fc18f82a8ec4b8564e9558de7df20976be869f7"
+    },
+    "checkpoint_sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_qat4/mlx_fp16",
+    "files": {
+      "weights.npz": "17cf866bff72cd8302618ca8caeb4c879a7d716aeb28e3b9ea9503555eaf9758",
+      "manifest.json": "6801dbfc6e34e55180965f865279b16f0e4632180849e9d3b484741e9dc8df1c"
+    },
+    "checkpoint_sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_qat4/mlx_packed4",
+    "files": {
+      "mlx_weights.npz": "1bb6275fa603b8b0f5f198dd839335e59808c388c370f4ce34ce547345a9a4e7",
+      "manifest.json": "e908c3c440950a4e0d6bc951c448c6133b4612dd45d99682f0d66e198b5bce2f"
+    },
+    "checkpoint_sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_qat4/coreml_fp32",
+    "files": {
+      "manifest.json": "33a5022cdc49c77162a1fed54fc18f82a8ec4b8564e9558de7df20976be869f7",
+      "actor.mlpackage/Manifest.json": "6fd644f7be757eb8217be948c6831d62a02b45966eadf9325dbdbf1f96a44000",
+      "actor.mlpackage/Data/com.apple.CoreML/model.mlmodel": "7add1ac1825703af3dd583ed143d33634ae88f14345d1fd0424879a9d415e3be",
+      "actor.mlpackage/Data/com.apple.CoreML/weights/weight.bin": "2aa0ca92ca81428afbd73ead09dac4bba32a8f412a06b6c8513e9126d11f8250"
+    },
+    "checkpoint_sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_qat4/coreml_fp16",
+    "files": {
+      "manifest.json": "33a5022cdc49c77162a1fed54fc18f82a8ec4b8564e9558de7df20976be869f7",
+      "actor.mlpackage/Manifest.json": "c88c3020826fe3fed3f63c08850e1b00d18000a25424f9cabaaf255083008934",
+      "actor.mlpackage/Data/com.apple.CoreML/model.mlmodel": "13db9b761814dbff51ad510432bea4810aca78d05e81880462d1e9d07ed2e309",
+      "actor.mlpackage/Data/com.apple.CoreML/weights/weight.bin": "36ef12d249ae70aebaff333d5f0086e041d75323f42318088442a943992edbcf"
+    },
+    "checkpoint_sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_qat5/torch_reference",
+    "files": {
+      "weights.npz": "068230bfce4fba3059f5669fd8a177b4f7051f094e8516dcea06fda06d6fc493",
+      "manifest.json": "6bc49045effa78ba6cf0dbc807ebf50985bebdbf7a96707b1ad0a3628aaf5740"
+    },
+    "checkpoint_sha256": "480fe1926cae69e5183cad7d1093af01ef760b7399b620ef65aa71f0829f2b15"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_qat5/torch_fp32",
+    "files": {
+      "weights.npz": "068230bfce4fba3059f5669fd8a177b4f7051f094e8516dcea06fda06d6fc493",
+      "manifest.json": "6bc49045effa78ba6cf0dbc807ebf50985bebdbf7a96707b1ad0a3628aaf5740"
+    },
+    "checkpoint_sha256": "480fe1926cae69e5183cad7d1093af01ef760b7399b620ef65aa71f0829f2b15"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_qat5/torch_int8",
+    "files": {
+      "weights.npz": "f87d4def874ab3a73d6d14db3dae40d52dce581d68b3fcf58a2524faaa49432f",
+      "manifest.json": "469966496dee313313b72fb36e8d07aafe07b1e5cff0630d475599f3fdffb904"
+    },
+    "checkpoint_sha256": "480fe1926cae69e5183cad7d1093af01ef760b7399b620ef65aa71f0829f2b15"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_qat5/ort_fp32",
+    "files": {
+      "manifest.json": "6bc49045effa78ba6cf0dbc807ebf50985bebdbf7a96707b1ad0a3628aaf5740",
+      "actor.onnx": "426fee6673b189cf226d657138158bb86031afd36391c08f5db3e5f440b6f43a"
+    },
+    "checkpoint_sha256": "480fe1926cae69e5183cad7d1093af01ef760b7399b620ef65aa71f0829f2b15"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_qat5/ort_int8",
+    "files": {
+      "manifest.json": "469966496dee313313b72fb36e8d07aafe07b1e5cff0630d475599f3fdffb904",
+      "actor.onnx": "600feaf9692ebd3b6ac5875f400ce2ca94d3a41e60ec980a93cab3e08e5d70ef"
+    },
+    "checkpoint_sha256": "480fe1926cae69e5183cad7d1093af01ef760b7399b620ef65aa71f0829f2b15"
+  },
+  {
+    "artifact": "runs/deployment_m5/reach_qat8/torch_reference",
+    "files": {
+      "weights.npz": "1e36ec5312dedcc98c4af64ea2a34411c0dcc982ebd11ae73a84f7bc4ae75a24",
+      "manifest.json": "a5f15d21ccc507cfa4243cd6c07f78cabcfb5fae525d1bf60183b5aba74f0610"
+    },
+    "checkpoint_sha256": "ea7635e4a459e275b79403a1248bd847e970966d6e48972dcafd96addd734c58"
+  },
+  {
+    "artifact": "runs/deployment_m5/reach_qat8/torch_fp32",
+    "files": {
+      "weights.npz": "1e36ec5312dedcc98c4af64ea2a34411c0dcc982ebd11ae73a84f7bc4ae75a24",
+      "manifest.json": "a5f15d21ccc507cfa4243cd6c07f78cabcfb5fae525d1bf60183b5aba74f0610"
+    },
+    "checkpoint_sha256": "ea7635e4a459e275b79403a1248bd847e970966d6e48972dcafd96addd734c58"
+  },
+  {
+    "artifact": "runs/deployment_m5/reach_qat8/torch_int8",
+    "files": {
+      "weights.npz": "7067bd5855f4770165fec89318fca0d453206e2d8cf2950bda81bf8f25be2352",
+      "manifest.json": "fdf7e0315033db0d296dbf03d333daf6fe3243f0ccf1c281533c57284599f629"
+    },
+    "checkpoint_sha256": "ea7635e4a459e275b79403a1248bd847e970966d6e48972dcafd96addd734c58"
+  },
+  {
+    "artifact": "runs/deployment_m5/reach_qat8/ort_int8",
+    "files": {
+      "manifest.json": "fdf7e0315033db0d296dbf03d333daf6fe3243f0ccf1c281533c57284599f629",
+      "actor.onnx": "934cd52dfccdc1d26a8e6c1a1c9c3bb9634047f5a6d356cf15c03787e1fd3fdf"
+    },
+    "checkpoint_sha256": "ea7635e4a459e275b79403a1248bd847e970966d6e48972dcafd96addd734c58"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_qat8/torch_reference",
+    "files": {
+      "weights.npz": "2f2863bad9595688dd89ae94a540127141f168584d41da34f587177d923f4ee0",
+      "manifest.json": "325d2ca57302775cb5345e5755de13de520c2118f13b9c941035d01df2ed361d"
+    },
+    "checkpoint_sha256": "2128025f022275b5516a3d772032a049272a3e792fa69ea667018bbc62233a74"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_qat8/torch_fp32",
+    "files": {
+      "weights.npz": "2f2863bad9595688dd89ae94a540127141f168584d41da34f587177d923f4ee0",
+      "manifest.json": "325d2ca57302775cb5345e5755de13de520c2118f13b9c941035d01df2ed361d"
+    },
+    "checkpoint_sha256": "2128025f022275b5516a3d772032a049272a3e792fa69ea667018bbc62233a74"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_qat8/torch_int8",
+    "files": {
+      "weights.npz": "93e2a80a6fae7b14808942ed101ddb03418a832e828a8e98c72a8d73843e2b5e",
+      "manifest.json": "d5190fa4d083c5cb8c010746e06bf97731eced86a01326a61c1face557edcfc3"
+    },
+    "checkpoint_sha256": "2128025f022275b5516a3d772032a049272a3e792fa69ea667018bbc62233a74"
+  },
+  {
+    "artifact": "runs/deployment_m5/push_qat8/ort_int8",
+    "files": {
+      "manifest.json": "d5190fa4d083c5cb8c010746e06bf97731eced86a01326a61c1face557edcfc3",
+      "actor.onnx": "3df3cae7f69a8adfee1926a1abeb35c68a995cdf1c01103b745492a048bb0330"
+    },
+    "checkpoint_sha256": "2128025f022275b5516a3d772032a049272a3e792fa69ea667018bbc62233a74"
+  }
+]

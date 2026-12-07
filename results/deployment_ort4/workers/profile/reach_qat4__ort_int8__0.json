@@ -1,0 +1,202 @@
+{
+  "artifact": "runs/deployment_ort4/reach_qat4/ort_int8",
+  "backend": "ort_int8",
+  "rep": 0,
+  "stage": "profile",
+  "runtime_load_ms": 14.912417,
+  "first_action_ms": 0.135,
+  "process_start_to_first_action_ms": 46.627791,
+  "rss_before_load_bytes": 34979840,
+  "rss_after_first_action_bytes": 62128128,
+  "rss_delta_bytes": 27148288,
+  "loaded_array_bytes": 74052,
+  "timestamp_unix": 1796634916.86749,
+  "kernel_events": [
+    {
+      "name": "div0_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Div"
+    },
+    {
+      "name": "round0_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Round"
+    },
+    {
+      "name": "clip0_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Clip"
+    },
+    {
+      "name": "qi0_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Cast"
+    },
+    {
+      "name": "imm0_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "MatMulInteger"
+    },
+    {
+      "name": "float0_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Cast"
+    },
+    {
+      "name": "scaled0_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Mul"
+    },
+    {
+      "name": "bias0_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Add"
+    },
+    {
+      "name": "relu0_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Relu"
+    },
+    {
+      "name": "div1_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Div"
+    },
+    {
+      "name": "round1_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Round"
+    },
+    {
+      "name": "clip1_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Clip"
+    },
+    {
+      "name": "qi1_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Cast"
+    },
+    {
+      "name": "imm1_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "MatMulInteger"
+    },
+    {
+      "name": "float1_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Cast"
+    },
+    {
+      "name": "scaled1_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Mul"
+    },
+    {
+      "name": "bias1_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Add"
+    },
+    {
+      "name": "relu1_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Relu"
+    },
+    {
+      "name": "div2_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Div"
+    },
+    {
+      "name": "round2_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Round"
+    },
+    {
+      "name": "clip2_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Clip"
+    },
+    {
+      "name": "qi2_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Cast"
+    },
+    {
+      "name": "imm2_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "MatMulInteger"
+    },
+    {
+      "name": "float2_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Cast"
+    },
+    {
+      "name": "scaled2_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Mul"
+    },
+    {
+      "name": "bias2_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Add"
+    },
+    {
+      "name": "actions_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Tanh"
+    }
+  ],
+  "optimized_ops": [
+    "Div",
+    "Round",
+    "Clip",
+    "Cast",
+    "MatMulInteger",
+    "Cast",
+    "Mul",
+    "Add",
+    "Relu",
+    "Div",
+    "Round",
+    "Clip",
+    "Cast",
+    "MatMulInteger",
+    "Cast",
+    "Mul",
+    "Add",
+    "Relu",
+    "Div",
+    "Round",
+    "Clip",
+    "Cast",
+    "MatMulInteger",
+    "Cast",
+    "Mul",
+    "Add",
+    "Tanh"
+  ],
+  "initializer_bytes": 74044,
+  "initializer_types": [
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "INT8",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "INT8",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "INT8"
+  ],
+  "peak_rss_bytes": 78413824,
+  "rss_at_end_bytes": 78413824,
+  "parent_process_launch_to_exit_ms": 91.84183273464441
+}

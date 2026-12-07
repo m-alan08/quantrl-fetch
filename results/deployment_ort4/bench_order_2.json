@@ -1,0 +1,8 @@
+[
+  "push_qat4/ort_int8",
+  "push_qat4/ort_fp32",
+  "reach_qat4/ort_int8",
+  "push_qat4/ort_packed4",
+  "reach_qat4/ort_packed4",
+  "reach_qat4/ort_fp32"
+]

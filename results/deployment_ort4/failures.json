@@ -1,0 +1,62 @@
+[
+  {
+    "case": "reach_qat4",
+    "backend": "ort_packed4",
+    "stage": "profile",
+    "rep": 0,
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "2026-12-07 04:06:42.815 python[86867:320695183] 2026-12-07 04:06:42.815321 [W:onnxruntime:, inference_session.cc:3368 operator()] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.\nTraceback (most recent call last):\n  File \"/Users/alanmozhoor/Documents/quantrl-fetch/scripts/deployment_worker.py\", line 230, in <module>\n    main()\n  File \"/Users/alanmozhoor/Documents/quantrl-fetch/scripts/deployment_worker.py\", line 198, in main\n    events = json.loads(Path(profile).read_text())\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/alanmozhoor/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/pathlib.py\", line 1027, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/alanmozhoor/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'results/deployment_ort4/workers/profile/reach_qat4__ort_packed4__0_2026-12-07_04-06-42_814.json'\n",
+    "resolved_by": "results/deployment_ort4/workers/profile/reach_qat4__ort_packed4__0.json"
+  },
+  {
+    "case": "reach_qat4",
+    "backend": "ort_fp32",
+    "stage": "profile",
+    "rep": 0,
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "2026-12-07 04:06:42.912 python[86868:320695187] 2026-12-07 04:06:42.912282 [W:onnxruntime:, inference_session.cc:3368 operator()] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.\nTraceback (most recent call last):\n  File \"/Users/alanmozhoor/Documents/quantrl-fetch/scripts/deployment_worker.py\", line 230, in <module>\n    main()\n  File \"/Users/alanmozhoor/Documents/quantrl-fetch/scripts/deployment_worker.py\", line 198, in main\n    events = json.loads(Path(profile).read_text())\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/alanmozhoor/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/pathlib.py\", line 1027, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/alanmozhoor/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'results/deployment_ort4/workers/profile/reach_qat4__ort_fp32__0_2026-12-07_04-06-42_911.json'\n",
+    "resolved_by": "results/deployment_ort4/workers/profile/reach_qat4__ort_fp32__0.json"
+  },
+  {
+    "case": "push_qat4",
+    "backend": "ort_int8",
+    "stage": "profile",
+    "rep": 0,
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "2026-12-07 04:06:43.007 python[86869:320695191] 2026-12-07 04:06:43.007734 [W:onnxruntime:, inference_session.cc:3368 operator()] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.\nTraceback (most recent call last):\n  File \"/Users/alanmozhoor/Documents/quantrl-fetch/scripts/deployment_worker.py\", line 230, in <module>\n    main()\n  File \"/Users/alanmozhoor/Documents/quantrl-fetch/scripts/deployment_worker.py\", line 198, in main\n    events = json.loads(Path(profile).read_text())\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/alanmozhoor/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/pathlib.py\", line 1027, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/alanmozhoor/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'results/deployment_ort4/workers/profile/push_qat4__ort_int8__0_2026-12-07_04-06-43_006.json'\n",
+    "resolved_by": "results/deployment_ort4/workers/profile/push_qat4__ort_int8__0.json"
+  },
+  {
+    "case": "push_qat4",
+    "backend": "ort_packed4",
+    "stage": "profile",
+    "rep": 0,
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "2026-12-07 04:06:43.103 python[86870:320695195] 2026-12-07 04:06:43.103738 [W:onnxruntime:, inference_session.cc:3368 operator()] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.\nTraceback (most recent call last):\n  File \"/Users/alanmozhoor/Documents/quantrl-fetch/scripts/deployment_worker.py\", line 230, in <module>\n    main()\n  File \"/Users/alanmozhoor/Documents/quantrl-fetch/scripts/deployment_worker.py\", line 198, in main\n    events = json.loads(Path(profile).read_text())\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/alanmozhoor/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/pathlib.py\", line 1027, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/alanmozhoor/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'results/deployment_ort4/workers/profile/push_qat4__ort_packed4__0_2026-12-07_04-06-43_102.json'\n",
+    "resolved_by": "results/deployment_ort4/workers/profile/push_qat4__ort_packed4__0.json"
+  },
+  {
+    "case": "push_qat4",
+    "backend": "ort_fp32",
+    "stage": "profile",
+    "rep": 0,
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "2026-12-07 04:06:43.345 python[86871:320695201] 2026-12-07 04:06:43.345439 [W:onnxruntime:, inference_session.cc:3368 operator()] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.\nTraceback (most recent call last):\n  File \"/Users/alanmozhoor/Documents/quantrl-fetch/scripts/deployment_worker.py\", line 230, in <module>\n    main()\n  File \"/Users/alanmozhoor/Documents/quantrl-fetch/scripts/deployment_worker.py\", line 198, in main\n    events = json.loads(Path(profile).read_text())\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/alanmozhoor/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/pathlib.py\", line 1027, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/alanmozhoor/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'results/deployment_ort4/workers/profile/push_qat4__ort_fp32__0_2026-12-07_04-06-43_344.json'\n",
+    "resolved_by": "results/deployment_ort4/workers/profile/push_qat4__ort_fp32__0.json"
+  },
+  {
+    "case": "reach_qat4",
+    "backend": "ort_int8",
+    "stage": "profile",
+    "rep": 0,
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "2026-12-07 04:06:43.443 python[86873:320695206] 2026-12-07 04:06:43.443197 [W:onnxruntime:, inference_session.cc:3368 operator()] Serializing optimized model with Graph Optimization level greater than ORT_ENABLE_EXTENDED and the NchwcTransformer enabled. The generated model may contain hardware specific optimizations, and should only be used in the same environment the model was optimized in.\nTraceback (most recent call last):\n  File \"/Users/alanmozhoor/Documents/quantrl-fetch/scripts/deployment_worker.py\", line 230, in <module>\n    main()\n  File \"/Users/alanmozhoor/Documents/quantrl-fetch/scripts/deployment_worker.py\", line 198, in main\n    events = json.loads(Path(profile).read_text())\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/alanmozhoor/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/pathlib.py\", line 1027, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/alanmozhoor/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'results/deployment_ort4/workers/profile/reach_qat4__ort_int8__0_2026-12-07_04-06-43_442.json'\n",
+    "resolved_by": "results/deployment_ort4/workers/profile/reach_qat4__ort_int8__0.json"
+  }
+]

@@ -1,0 +1,160 @@
+{
+  "artifact": "runs/deployment_m5/push_qat4/ort_fp32",
+  "backend": "ort_fp32",
+  "rep": 0,
+  "stage": "profile",
+  "runtime_load_ms": 16.311,
+  "first_action_ms": 0.137625,
+  "process_start_to_first_action_ms": 50.311875,
+  "rss_before_load_bytes": 35110912,
+  "rss_after_first_action_bytes": 63078400,
+  "rss_delta_bytes": 27967488,
+  "loaded_array_bytes": 560144,
+  "timestamp_unix": 1796634232.551061,
+  "kernel_events": [
+    {
+      "name": "div0_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Div"
+    },
+    {
+      "name": "round0_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Round"
+    },
+    {
+      "name": "clip0_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Clip"
+    },
+    {
+      "name": "dequant0_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Mul"
+    },
+    {
+      "name": "fused mm0/MatMulAddFusion_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "FusedGemm"
+    },
+    {
+      "name": "div1_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Div"
+    },
+    {
+      "name": "round1_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Round"
+    },
+    {
+      "name": "clip1_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Clip"
+    },
+    {
+      "name": "dequant1_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Mul"
+    },
+    {
+      "name": "fused mm1/MatMulAddFusion_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "FusedGemm"
+    },
+    {
+      "name": "div2_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Div"
+    },
+    {
+      "name": "round2_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Round"
+    },
+    {
+      "name": "clip2_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Clip"
+    },
+    {
+      "name": "dequant2_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Mul"
+    },
+    {
+      "name": "fused mm2/MatMulAddFusion_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "FusedGemm"
+    },
+    {
+      "name": "div3_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Div"
+    },
+    {
+      "name": "round3_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Round"
+    },
+    {
+      "name": "clip3_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Clip"
+    },
+    {
+      "name": "dequant3_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Mul"
+    },
+    {
+      "name": "fused mm3/MatMulAddFusion_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "FusedGemm"
+    }
+  ],
+  "optimized_ops": [
+    "Div",
+    "Round",
+    "Clip",
+    "Mul",
+    "FusedGemm",
+    "Div",
+    "Round",
+    "Clip",
+    "Mul",
+    "FusedGemm",
+    "Div",
+    "Round",
+    "Clip",
+    "Mul",
+    "FusedGemm",
+    "Div",
+    "Round",
+    "Clip",
+    "Mul",
+    "FusedGemm"
+  ],
+  "initializer_bytes": 560176,
+  "initializer_types": [
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT"
+  ],
+  "peak_rss_bytes": 81559552,
+  "rss_at_end_bytes": 81559552,
+  "parent_process_launch_to_exit_ms": 98.84725045412779
+}

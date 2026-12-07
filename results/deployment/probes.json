@@ -1,0 +1,152 @@
+[
+  {
+    "source": "fp32",
+    "backend": "torch_reference",
+    "max_abs_error": 0.0,
+    "status": "ok"
+  },
+  {
+    "source": "fp32",
+    "backend": "torch_fp32",
+    "max_abs_error": 0.0,
+    "status": "ok"
+  },
+  {
+    "source": "fp32",
+    "backend": "torch_fp16",
+    "max_abs_error": 0.009146928787231445,
+    "status": "ok"
+  },
+  {
+    "source": "fp32",
+    "backend": "torchscript_fp32",
+    "max_abs_error": 0.0,
+    "status": "ok"
+  },
+  {
+    "source": "fp32",
+    "backend": "ort_fp32",
+    "max_abs_error": 2.86102294921875e-06,
+    "status": "ok"
+  },
+  {
+    "source": "fp32",
+    "backend": "ort_fp16",
+    "max_abs_error": 0.007461130619049072,
+    "status": "ok"
+  },
+  {
+    "source": "fp32",
+    "backend": "mlx_fp32",
+    "max_abs_error": 0.0071277618408203125,
+    "status": "ok"
+  },
+  {
+    "source": "fp32",
+    "backend": "mlx_fp16",
+    "max_abs_error": 0.009146928787231445,
+    "status": "ok"
+  },
+  {
+    "source": "fp32",
+    "backend": "coreml_fp32",
+    "max_abs_error": 7.748603820800781e-07,
+    "status": "ok"
+  },
+  {
+    "source": "fp32",
+    "backend": "coreml_fp16",
+    "max_abs_error": 0.005829274654388428,
+    "status": "ok"
+  },
+  {
+    "source": "fp32",
+    "backend": "coreml_w4",
+    "max_abs_error": 1.587820291519165,
+    "status": "ok"
+  },
+  {
+    "source": "qat4",
+    "backend": "torch_reference",
+    "max_abs_error": 0.0,
+    "status": "ok"
+  },
+  {
+    "source": "qat4",
+    "backend": "torch_fp32",
+    "max_abs_error": 0.0,
+    "status": "ok"
+  },
+  {
+    "source": "qat4",
+    "backend": "torch_fp16",
+    "max_abs_error": 0.08560842275619507,
+    "status": "ok"
+  },
+  {
+    "source": "qat4",
+    "backend": "torchscript_fp32",
+    "max_abs_error": 0.0,
+    "status": "ok"
+  },
+  {
+    "source": "qat4",
+    "backend": "torch_int8",
+    "max_abs_error": 3.8743019104003906e-07,
+    "status": "ok"
+  },
+  {
+    "source": "qat4",
+    "backend": "packed4_load_fp32",
+    "max_abs_error": 0.0,
+    "status": "ok"
+  },
+  {
+    "source": "qat4",
+    "backend": "ort_fp32",
+    "max_abs_error": 1.7881393432617188e-07,
+    "status": "ok"
+  },
+  {
+    "source": "qat4",
+    "backend": "ort_fp16",
+    "max_abs_error": 0.08599931001663208,
+    "status": "ok"
+  },
+  {
+    "source": "qat4",
+    "backend": "ort_int8",
+    "max_abs_error": 3.8743019104003906e-07,
+    "status": "ok"
+  },
+  {
+    "source": "qat4",
+    "backend": "mlx_fp32",
+    "max_abs_error": 0.08649629354476929,
+    "status": "ok"
+  },
+  {
+    "source": "qat4",
+    "backend": "mlx_fp16",
+    "max_abs_error": 0.08645731210708618,
+    "status": "ok"
+  },
+  {
+    "source": "qat4",
+    "backend": "mlx_packed4",
+    "max_abs_error": 1.1324882507324219e-06,
+    "status": "ok"
+  },
+  {
+    "source": "qat4",
+    "backend": "coreml_fp32",
+    "max_abs_error": 5.960464477539063e-08,
+    "status": "ok"
+  },
+  {
+    "source": "qat4",
+    "backend": "coreml_fp16",
+    "max_abs_error": 0.00026851892471313477,
+    "status": "ok"
+  }
+]

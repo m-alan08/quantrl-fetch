@@ -1,0 +1,133 @@
+AdroitHandRelocateDense-v1, AdroitHandHammerDense-v1, AdroitHandDoorDense-v1 environment's reward functions were updated in v1.2.1 without an environment version update. Therefore, use gymnasium-robotics==1.2.0 for v1 reproducibility or use v2 in gymnasium-robotics>=1.4.3. See https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/220 for more details
+exported reach_fp32 torch_reference error 0.0
+exported reach_fp32 torch_fp32 error 0.0
+exported reach_fp32 torch_fp16 error 0.004431024193763733
+/Users/alanmozhoor/Documents/quantrl-fetch/.venv/lib/python3.12/site-packages/torch/jit/_trace.py:1006: FutureWarning: `torch.jit.trace` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/Users/alanmozhoor/Documents/quantrl-fetch/.venv/lib/python3.12/site-packages/torch/jit/_trace.py:1145: FutureWarning: `torch.jit.trace_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/Users/alanmozhoor/Documents/quantrl-fetch/.venv/lib/python3.12/site-packages/torch/jit/_freeze.py:106: FutureWarning: `torch.jit.freeze` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+/Users/alanmozhoor/Documents/quantrl-fetch/.venv/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+exported reach_fp32 torchscript_fp32 error 0.0
+exported reach_fp32 ort_fp32 error 7.748603820800781e-07
+exported reach_fp32 ort_fp16 error 0.004123285412788391
+exported reach_fp32 mlx_fp32 error 7.450580596923828e-07
+exported reach_fp32 mlx_fp16 error 0.004095365758985281
+/Users/alanmozhoor/Documents/quantrl-fetch/.venv/lib/python3.12/site-packages/torch/jit/_trace.py:1006: FutureWarning: `torch.jit.trace` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/Users/alanmozhoor/Documents/quantrl-fetch/.venv/lib/python3.12/site-packages/torch/jit/_trace.py:1145: FutureWarning: `torch.jit.trace_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Torch version 2.14.1 has not been tested with coremltools. You may run into unexpected errors. Torch 2.7.0 is the most recent version that has been tested.
+Converting PyTorch Frontend ==> MIL Ops:   0%|          | 0/11 [00:00<?, ? ops/s]Converting PyTorch Frontend ==> MIL Ops:  91%|█████████ | 10/11 [00:00<00:00, 4168.46 ops/s]
+Running MIL frontend_pytorch pipeline:   0%|          | 0/5 [00:00<?, ? passes/s]Running MIL frontend_pytorch pipeline: 100%|██████████| 5/5 [00:00<00:00, 11238.76 passes/s]
+Running MIL default pipeline:   0%|          | 0/92 [00:00<?, ? passes/s]Running MIL default pipeline: 100%|██████████| 92/92 [00:00<00:00, 12571.71 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 22712.84 passes/s]
+exported reach_fp32 coreml_fp32 error 8.046627044677734e-07
+/Users/alanmozhoor/Documents/quantrl-fetch/.venv/lib/python3.12/site-packages/torch/jit/_trace.py:1006: FutureWarning: `torch.jit.trace` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/Users/alanmozhoor/Documents/quantrl-fetch/.venv/lib/python3.12/site-packages/torch/jit/_trace.py:1145: FutureWarning: `torch.jit.trace_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Converting PyTorch Frontend ==> MIL Ops:   0%|          | 0/11 [00:00<?, ? ops/s]Converting PyTorch Frontend ==> MIL Ops:  91%|█████████ | 10/11 [00:00<00:00, 18691.19 ops/s]
+Running MIL frontend_pytorch pipeline:   0%|          | 0/5 [00:00<?, ? passes/s]Running MIL frontend_pytorch pipeline: 100%|██████████| 5/5 [00:00<00:00, 17133.59 passes/s]
+Running MIL default pipeline:   0%|          | 0/95 [00:00<?, ? passes/s]Running MIL default pipeline: 100%|██████████| 95/95 [00:00<00:00, 8657.63 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 23035.08 passes/s]
+exported reach_fp32 coreml_fp16 error 0.004217436071485281
+Converting PyTorch Frontend ==> MIL Ops:   0%|          | 0/11 [00:00<?, ? ops/s]Converting PyTorch Frontend ==> MIL Ops:  91%|█████████ | 10/11 [00:00<00:00, 9969.82 ops/s]
+Running MIL frontend_pytorch pipeline:   0%|          | 0/5 [00:00<?, ? passes/s]Running MIL frontend_pytorch pipeline: 100%|██████████| 5/5 [00:00<00:00, 6992.84 passes/s]
+Running MIL default pipeline:   0%|          | 0/95 [00:00<?, ? passes/s]Running MIL default pipeline: 100%|██████████| 95/95 [00:00<00:00, 6515.34 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 10999.05 passes/s]
+Running compression pass linear_quantize_weights:   0%|          | 0/5 [00:00<?, ? ops/s]Running compression pass linear_quantize_weights: 100%|██████████| 5/5 [00:00<00:00, 1435.13 ops/s]
+Running MIL frontend_milinternal pipeline: 0 passes [00:00, ? passes/s]Running MIL frontend_milinternal pipeline: 0 passes [00:00, ? passes/s]
+Running MIL default pipeline:   0%|          | 0/92 [00:00<?, ? passes/s]Running MIL default pipeline: 100%|██████████| 92/92 [00:00<00:00, 6110.66 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 13450.47 passes/s]
+exported reach_fp32 coreml_w4 error 0.992602527141571
+exported reach_qat4 torch_reference error 0.0
+exported reach_qat4 torch_fp32 error 0.0
+exported reach_qat4 torch_fp16 error 0.6754478216171265
+/Users/alanmozhoor/Documents/quantrl-fetch/.venv/lib/python3.12/site-packages/torch/jit/_freeze.py:106: FutureWarning: `torch.jit.freeze` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+/Users/alanmozhoor/Documents/quantrl-fetch/.venv/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+exported reach_qat4 torchscript_fp32 error 0.0
+exported reach_qat4 torch_int8 error 1.4901161193847656e-07
+exported reach_qat4 packed4_load_fp32 error 0.0
+exported reach_qat4 ort_fp32 error 1.7881393432617188e-07
+exported reach_qat4 ort_fp16 error 0.6753535270690918
+exported reach_qat4 ort_int8 error 1.7881393432617188e-07
+exported reach_qat4 mlx_fp32 error 1.7881393432617188e-07
+exported reach_qat4 mlx_fp16 error 0.6754478216171265
+exported reach_qat4 mlx_packed4 error 9.462237358093262e-07
+Converting PyTorch Frontend ==> MIL Ops:   0%|          | 0/35 [00:00<?, ? ops/s]Converting PyTorch Frontend ==> MIL Ops:  97%|█████████▋| 34/35 [00:00<00:00, 17708.47 ops/s]
+Running MIL frontend_pytorch pipeline:   0%|          | 0/5 [00:00<?, ? passes/s]Running MIL frontend_pytorch pipeline: 100%|██████████| 5/5 [00:00<00:00, 6434.96 passes/s]
+Running MIL default pipeline:   0%|          | 0/92 [00:00<?, ? passes/s]Running MIL default pipeline: 100%|██████████| 92/92 [00:00<00:00, 6147.26 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 9599.78 passes/s]
+exported reach_qat4 coreml_fp32 error 1.4901161193847656e-07
+Converting PyTorch Frontend ==> MIL Ops:   0%|          | 0/35 [00:00<?, ? ops/s]Converting PyTorch Frontend ==> MIL Ops:  97%|█████████▋| 34/35 [00:00<00:00, 17579.68 ops/s]
+Running MIL frontend_pytorch pipeline:   0%|          | 0/5 [00:00<?, ? passes/s]Running MIL frontend_pytorch pipeline: 100%|██████████| 5/5 [00:00<00:00, 2804.80 passes/s]
+Running MIL default pipeline:   0%|          | 0/95 [00:00<?, ? passes/s]Running MIL default pipeline: 100%|██████████| 95/95 [00:00<00:00, 2654.07 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 9267.47 passes/s]
+exported reach_qat4 coreml_fp16 error 0.6759361028671265
+exported push_fp32 torch_reference error 0.0
+exported push_fp32 torch_fp32 error 0.0
+exported push_fp32 torch_fp16 error 0.020545706152915955
+exported push_fp32 torchscript_fp32 error 0.0
+exported push_fp32 ort_fp32 error 4.649162292480469e-06
+exported push_fp32 ort_fp16 error 0.020195260643959045
+exported push_fp32 mlx_fp32 error 4.678964614868164e-06
+exported push_fp32 mlx_fp16 error 0.019447073340415955
+Converting PyTorch Frontend ==> MIL Ops:   0%|          | 0/13 [00:00<?, ? ops/s]Converting PyTorch Frontend ==> MIL Ops:  92%|█████████▏| 12/13 [00:00<00:00, 20832.64 ops/s]
+Running MIL frontend_pytorch pipeline:   0%|          | 0/5 [00:00<?, ? passes/s]Running MIL frontend_pytorch pipeline: 100%|██████████| 5/5 [00:00<00:00, 17374.91 passes/s]
+Running MIL default pipeline:   0%|          | 0/92 [00:00<?, ? passes/s]Running MIL default pipeline: 100%|██████████| 92/92 [00:00<00:00, 12992.89 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 19893.93 passes/s]
+exported push_fp32 coreml_fp32 error 4.678964614868164e-06
+Converting PyTorch Frontend ==> MIL Ops:   0%|          | 0/13 [00:00<?, ? ops/s]Converting PyTorch Frontend ==> MIL Ops:  92%|█████████▏| 12/13 [00:00<00:00, 21015.30 ops/s]
+Running MIL frontend_pytorch pipeline:   0%|          | 0/5 [00:00<?, ? passes/s]Running MIL frontend_pytorch pipeline: 100%|██████████| 5/5 [00:00<00:00, 15386.29 passes/s]
+Running MIL default pipeline:   0%|          | 0/95 [00:00<?, ? passes/s]Running MIL default pipeline: 100%|██████████| 95/95 [00:00<00:00, 7141.22 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 18322.41 passes/s]
+exported push_fp32 coreml_fp16 error 0.03890063613653183
+Converting PyTorch Frontend ==> MIL Ops:   0%|          | 0/13 [00:00<?, ? ops/s]Converting PyTorch Frontend ==> MIL Ops:  92%|█████████▏| 12/13 [00:00<00:00, 21546.08 ops/s]
+Running MIL frontend_pytorch pipeline:   0%|          | 0/5 [00:00<?, ? passes/s]Running MIL frontend_pytorch pipeline: 100%|██████████| 5/5 [00:00<00:00, 14831.34 passes/s]
+Running MIL default pipeline:   0%|          | 0/95 [00:00<?, ? passes/s]Running MIL default pipeline: 100%|██████████| 95/95 [00:00<00:00, 7004.76 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 19050.59 passes/s]
+Running compression pass linear_quantize_weights:   0%|          | 0/7 [00:00<?, ? ops/s]Running compression pass linear_quantize_weights: 100%|██████████| 7/7 [00:00<00:00, 3751.13 ops/s]
+Running MIL frontend_milinternal pipeline: 0 passes [00:00, ? passes/s]Running MIL frontend_milinternal pipeline: 0 passes [00:00, ? passes/s]
+Running MIL default pipeline:   0%|          | 0/92 [00:00<?, ? passes/s]Running MIL default pipeline: 100%|██████████| 92/92 [00:00<00:00, 9524.74 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 12764.81 passes/s]
+exported push_fp32 coreml_w4 error 1.9988682270050049
+exported push_qat4 torch_reference error 0.0
+exported push_qat4 torch_fp32 error 0.0
+exported push_qat4 torch_fp16 error 0.9293472766876221
+exported push_qat4 torchscript_fp32 error 0.0
+exported push_qat4 torch_int8 error 1.4901161193847656e-07
+exported push_qat4 packed4_load_fp32 error 0.0
+exported push_qat4 ort_fp32 error 1.7881393432617188e-07
+exported push_qat4 ort_fp16 error 0.929833173751831
+exported push_qat4 ort_int8 error 1.7881393432617188e-07
+exported push_qat4 mlx_fp32 error 1.1920928955078125e-07
+exported push_qat4 mlx_fp16 error 0.9293472766876221
+exported push_qat4 mlx_packed4 error 6.556510925292969e-07
+Converting PyTorch Frontend ==> MIL Ops:   0%|          | 0/45 [00:00<?, ? ops/s]Converting PyTorch Frontend ==> MIL Ops:  98%|█████████▊| 44/45 [00:00<00:00, 18941.74 ops/s]
+Running MIL frontend_pytorch pipeline:   0%|          | 0/5 [00:00<?, ? passes/s]Running MIL frontend_pytorch pipeline: 100%|██████████| 5/5 [00:00<00:00, 5403.64 passes/s]
+Running MIL default pipeline:   0%|          | 0/92 [00:00<?, ? passes/s]Running MIL default pipeline: 100%|██████████| 92/92 [00:00<00:00, 4791.47 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 7375.68 passes/s]
+exported push_qat4 coreml_fp32 error 1.1920928955078125e-07
+Converting PyTorch Frontend ==> MIL Ops:   0%|          | 0/45 [00:00<?, ? ops/s]Converting PyTorch Frontend ==> MIL Ops:  98%|█████████▊| 44/45 [00:00<00:00, 20046.64 ops/s]
+Running MIL frontend_pytorch pipeline:   0%|          | 0/5 [00:00<?, ? passes/s]Running MIL frontend_pytorch pipeline: 100%|██████████| 5/5 [00:00<00:00, 4869.17 passes/s]
+Running MIL default pipeline:   0%|          | 0/95 [00:00<?, ? passes/s]Running MIL default pipeline: 100%|██████████| 95/95 [00:00<00:00, 2864.45 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 6780.50 passes/s]
+exported push_qat4 coreml_fp16 error 0.9298355579376221
+exported push_qat5 torch_reference error 0.0
+exported push_qat5 torch_fp32 error 0.0
+exported push_qat5 torch_int8 error 3.2782554626464844e-07
+exported push_qat5 ort_fp32 error 4.023313522338867e-07
+exported push_qat5 ort_int8 error 3.427267074584961e-07
+exported reach_qat8 torch_reference error 0.0
+exported reach_qat8 torch_fp32 error 0.0
+exported reach_qat8 torch_int8 error 4.76837158203125e-07
+exported reach_qat8 ort_int8 error 4.76837158203125e-07
+exported push_qat8 torch_reference error 0.0
+exported push_qat8 torch_fp32 error 0.0
+exported push_qat8 torch_int8 error 3.427267074584961e-07
+exported push_qat8 ort_int8 error 3.427267074584961e-07
