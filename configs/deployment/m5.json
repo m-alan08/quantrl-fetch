@@ -1,0 +1,16 @@
+{
+  "artifact_dir": "runs/deployment_m5",
+  "results_dir": "results/deployment",
+  "warmup": 100,
+  "iterations": 300,
+  "repetitions": 3,
+  "cases": [
+    {"name": "reach_fp32", "task": "reach", "checkpoint": "runs/fetch_reach_fp32_seed0/checkpoint.pt", "backends": ["torch_reference", "torch_fp32", "torch_fp16", "torchscript_fp32", "ort_fp32", "ort_fp16", "mlx_fp32", "mlx_fp16", "coreml_fp32", "coreml_fp16", "coreml_w4"]},
+    {"name": "reach_qat4", "task": "reach", "checkpoint": "runs/v2/fetch_reach_fp32_qat_finetune_w4a4_seed0/checkpoint.pt", "backends": ["torch_reference", "torch_fp32", "torch_fp16", "torchscript_fp32", "torch_int8", "packed4_load_fp32", "ort_fp32", "ort_fp16", "ort_int8", "mlx_fp32", "mlx_fp16", "mlx_packed4", "coreml_fp32", "coreml_fp16"]},
+    {"name": "push_fp32", "task": "push", "checkpoint": "runs/fetch_push_fp32_seed0/checkpoint.pt", "backends": ["torch_reference", "torch_fp32", "torch_fp16", "torchscript_fp32", "ort_fp32", "ort_fp16", "mlx_fp32", "mlx_fp16", "coreml_fp32", "coreml_fp16", "coreml_w4"]},
+    {"name": "push_qat4", "task": "push", "checkpoint": "runs/v2/fetch_push_fp32_qat_scratch_w4a4_seed0/checkpoint.pt", "backends": ["torch_reference", "torch_fp32", "torch_fp16", "torchscript_fp32", "torch_int8", "packed4_load_fp32", "ort_fp32", "ort_fp16", "ort_int8", "mlx_fp32", "mlx_fp16", "mlx_packed4", "coreml_fp32", "coreml_fp16"]},
+    {"name": "push_qat5", "task": "push", "checkpoint": "runs/v2/fetch_push_fp32_qat_scratch_w5a5_seed0/checkpoint.pt", "backends": ["torch_reference", "torch_fp32", "torch_int8", "ort_fp32", "ort_int8"]},
+    {"name": "reach_qat8", "task": "reach", "checkpoint": "runs/v2/fetch_reach_fp32_qat_finetune_w8a8_seed0/checkpoint.pt", "backends": ["torch_reference", "torch_fp32", "torch_int8", "ort_int8"]},
+    {"name": "push_qat8", "task": "push", "checkpoint": "runs/v2/fetch_push_fp32_qat_scratch_w8a8_seed0/checkpoint.pt", "backends": ["torch_reference", "torch_fp32", "torch_int8", "ort_int8"]}
+  ]
+}
