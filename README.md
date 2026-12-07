@@ -356,6 +356,8 @@ not measure integer deployment acceleration, energy, or memory savings.
 
 ## Actual deployment inference on Apple M5
 
+**Stage complete.** See the [handoff and integration requirements](docs/DEPLOYMENT_HANDOFF.md).
+
 The `codex/low-precision-inference` branch adds deployment exports and measured CPU/
 Metal execution without retraining. See the [interactive benchmark report](results/deployment_report/REPORT.html),
 [research/engineering report](results/deployment_report/REPORT.md),
@@ -364,9 +366,12 @@ Metal execution without retraining. See the [interactive benchmark report](resul
 
 PyTorch and ONNX INT8 dot products preserve existing low-bit QAT grids with INT32
 accumulation; 4-bit grid values in INT8 containers remain INT8 execution. ONNX and
-MLX packed-weight paths preserve the trained 4-bit weights. Their APIs do not prove
-INT4 integer multiply hardware. Core ML weight compression is a separately labeled
+MLX packed-weight paths preserve the trained 4-bit weights. The sampled ONNX W4 path dequantizes during execution for FP32 computation;
+MLX’s API does not prove INT4 integer multiply hardware. Core ML weight compression is a separately labeled
 floating-point weight-only PTQ method. FP16 exports can change QAT activation bins.
+
+**Core ML W4 Push falls from 100% to 87% held-out success (−13 percentage points);
+its smaller package is not a task-preserving replacement.**
 
 Measured low-bit storage savings are real; latency benefits are not consistent at
 batch size 1 on this Mac. The report retains contradictory timing rounds and

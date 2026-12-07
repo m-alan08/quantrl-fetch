@@ -3,6 +3,25 @@
 Measured machine: Apple M5, arm64 macOS 26.5, 16 GiB unified memory. Versions and
 all raw results are in `results/deployment/metadata.json`. No CUDA was used.
 
+## Completed-stage findings
+
+Optimized ONNX CPU FP32 is the measured batch-1 latency default. ONNX INT8 adds
+conversions and less-fused graph work; its small gains reverse between timing groups.
+The installed ORT 1.32.0 packed W4 accuracy_level=0 path dequantizes at execution:
+FP32 FMA at B1 and tiled FP32 SGEMM at B64, verified by matching source and local
+stack samples. This is compressed weight storage, not native INT4 integer arithmetic.
+
+**Core ML W4 Push degrades from 100% to 87% success on 100 paired held-out seeds.**
+Mean final error rises from 0.02190 m to 0.04257 m. Its 6.80× package compression
+is a storage benefit, not evidence of task preservation, reduced process memory,
+or dependable latency improvement. This new PTQ recipe is unsuitable as a
+transparent replacement. See [stage handoff](DEPLOYMENT_HANDOFF.md).
+
+Serialized package bytes, encoded weight bytes, retained tensor payload, process
+RSS, executed arithmetic and synchronized call latency are separate quantities.
+Runtime allocator/prepacking residency is opaque; RSS includes libraries and caches.
+No proportional system-memory benefit follows from compressed model files.
+
 ## Actor contract
 
 Reach: 13 -> 256 -> 256 -> 4 deterministic outputs. Push: 28 -> 256 -> 256 ->

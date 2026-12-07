@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import re
 from pathlib import Path
 
 import matplotlib
@@ -19,6 +20,33 @@ import pandas as pd
 
 def dump(path, value):
     path.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
+
+
+def augment_analysis(output: Path) -> None:
+    """Update report prose only; do not regenerate original measurements or plots."""
+    markdown = output / "analysis/FINDINGS.md"
+    rich = output / "analysis/findings.html"
+    if not markdown.exists() or not rich.exists():
+        return
+    start, end = "<!-- BOUNDED_ANALYSIS_START -->", "<!-- BOUNDED_ANALYSIS_END -->"
+    pattern = re.escape(start) + r".*?" + re.escape(end)
+    for name, content, heading in (
+        (
+            "REPORT.md",
+            "## Bounded explanation of the deployment results\n\n" + markdown.read_text(),
+            "\n",
+        ),
+        ("REPORT.html", rich.read_text(), "</h1>"),
+    ):
+        path = output / name
+        original = path.read_text()
+        replacement = start + "\n" + content + "\n" + end
+        if match := re.search(pattern, original, flags=re.DOTALL):
+            updated = original[: match.start()] + replacement + original[match.end() :]
+        else:
+            position = original.index(heading) + len(heading)
+            updated = original[:position] + "\n" + replacement + "\n" + original[position:]
+        path.write_text(updated)
 
 
 def family(backend):
@@ -167,7 +195,15 @@ def main():
         "--roots", nargs="+", default=["results/deployment", "results/deployment_ort4"]
     )
     parser.add_argument("--output", default="results/deployment_report")
+    parser.add_argument(
+        "--analysis-only",
+        action="store_true",
+        help="Insert saved bounded analysis without regenerating data or plots",
+    )
     args = parser.parse_args()
+    if args.analysis_only:
+        augment_analysis(Path(args.output))
+        return
     roots = [Path(p) for p in args.roots if (Path(p) / "exports.json").exists()]
     rows, evaluations, exports, profiles, failures = build(roots)
     if not rows:
@@ -484,9 +520,10 @@ not extend to GPU-resident batches or an integer-only embedded deployment target
   weights via quantized_matmul with FP32 activations. No alternate PTQ recipe is used.
 - `ort_packed4`: original 4-bit weights in 32-element packed blocks; original K,
   zero point 8, identical per-output scales repeated across blocks. MatMulNBits
-  accuracy_level=0 uses FP32 activations. No native INT4 integer arithmetic is asserted.
-  Internal unpacking/prepacking buffers are implementation-dependent and not measured
-  in isolation; the graph's packed representation alone does not prove an ISA mode.
+  accuracy_level=0 uses FP32 activations. Matching ORT 1.32.0 source and local stack
+  samples verify execution-time dequantization with FP32 FMA at B1 and tiled FP32
+  SGEMM at B64, not native INT4 integer arithmetic. Isolated allocator/prepacking
+  memory is unmeasured; see the bounded analysis for kernel evidence.
 - `packed4_load_fp32`: compressed storage unpacked to full FP32 at load, then ordinary
   FP32 inference. It demonstrates storage savings without low-precision arithmetic.
 - FP16 exports store half-precision parameters/operand graphs. Accumulation and
@@ -621,6 +658,7 @@ for(const v of values){const td=document.createElement('td');td.textContent=v;tr
 for(const id of ['case','family','batch'])document.getElementById(id).addEventListener('change',render);render();</script></html>"""
     )
     (out / "REPORT.html").write_text(document)
+    augment_analysis(out)
     print(
         f"Reported {len(exports)} exports, {len(rows)} benchmark aggregates, {heldout_count} held-out episodes"
     )
