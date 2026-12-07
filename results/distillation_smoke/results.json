@@ -1,0 +1,292 @@
+[
+  {
+    "task": "reach",
+    "seed": 0,
+    "bits": 32,
+    "method": "fp32",
+    "evaluation_split": "development",
+    "checkpoint": "runs/fetch_reach_fp32_seed0/checkpoint.pt",
+    "checkpoint_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5",
+    "teacher_steps": 30000,
+    "teacher_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5",
+    "bc_updates": 0,
+    "rl_steps": 0,
+    "collection_steps": 0,
+    "episodes": 2,
+    "success_rate": 1.0,
+    "success_ci_low": 1.0,
+    "success_ci_high": 1.0,
+    "mean_return": -1.5,
+    "return_ci_low": -2.0,
+    "return_ci_high": -1.0,
+    "mean_final_distance": 0.033637031768483,
+    "validation_action_mse": 1.3970832683004447e-14,
+    "validation_gaussian_kl": -9.53674295089968e-09,
+    "outcomes": [
+      {
+        "seed": 9000000,
+        "success": 1.0,
+        "episode_return": -2.0,
+        "final_distance": 0.03123705973731592
+      },
+      {
+        "seed": 9000001,
+        "success": 1.0,
+        "episode_return": -1.0,
+        "final_distance": 0.03603700379965008
+      }
+    ],
+    "teacher_normalized_action_mse": 1.3970832683004447e-14,
+    "teacher_normalized_gaussian_kl": -9.53674295089968e-09,
+    "agreement_inputs": "policy_normalizer(raw_observations, raw_goals)"
+  },
+  {
+    "task": "reach",
+    "seed": 0,
+    "bits": 3,
+    "method": "ptq",
+    "evaluation_split": "development",
+    "checkpoint": "runs/distillation_smoke/reach_seed0/w3/ptq.pt",
+    "checkpoint_sha256": "06546663c8c5bf41446023c7b4a39f015904ae72b0789448372b8ebbd5ec8ac6",
+    "teacher_steps": 30000,
+    "teacher_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5",
+    "bc_updates": 0,
+    "rl_steps": 0,
+    "collection_steps": 100,
+    "episodes": 2,
+    "success_rate": 1.0,
+    "success_ci_low": 1.0,
+    "success_ci_high": 1.0,
+    "mean_return": -19.0,
+    "return_ci_low": -33.0,
+    "return_ci_high": -5.0,
+    "mean_final_distance": 0.034611237478438195,
+    "validation_action_mse": 0.3779759109020233,
+    "validation_gaussian_kl": 218.97413635253906,
+    "outcomes": [
+      {
+        "seed": 9000000,
+        "success": 1.0,
+        "episode_return": -5.0,
+        "final_distance": 0.03540623611715514
+      },
+      {
+        "seed": 9000001,
+        "success": 1.0,
+        "episode_return": -33.0,
+        "final_distance": 0.03381623883972125
+      }
+    ],
+    "teacher_normalized_action_mse": 0.3779759109020233,
+    "teacher_normalized_gaussian_kl": 218.97413635253906,
+    "agreement_inputs": "policy_normalizer(raw_observations, raw_goals)"
+  },
+  {
+    "task": "reach",
+    "seed": 0,
+    "bits": 3,
+    "method": "qat_scratch_historical",
+    "evaluation_split": "development",
+    "checkpoint": "runs/fetch_reach_fp32_qat_scratch_w3a3_seed0/checkpoint.pt",
+    "checkpoint_sha256": "a632e2f1277edc14a78279e27b6eabaf77373ef3f123d9fc29e1676d041ef502",
+    "teacher_steps": 30000,
+    "teacher_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5",
+    "bc_updates": 0,
+    "rl_steps": 30000,
+    "collection_steps": 0,
+    "episodes": 2,
+    "success_rate": 0.0,
+    "success_ci_low": 0.0,
+    "success_ci_high": 0.0,
+    "mean_return": -39.0,
+    "return_ci_low": -48.0,
+    "return_ci_high": -30.0,
+    "mean_final_distance": 0.10196716538693962,
+    "validation_action_mse": 0.28742077946662903,
+    "validation_gaussian_kl": 29.801368713378906,
+    "outcomes": [
+      {
+        "seed": 9000000,
+        "success": 0.0,
+        "episode_return": -48.0,
+        "final_distance": 0.13087733473094218
+      },
+      {
+        "seed": 9000001,
+        "success": 0.0,
+        "episode_return": -30.0,
+        "final_distance": 0.07305699604293707
+      }
+    ],
+    "teacher_normalized_action_mse": 0.2883448898792267,
+    "teacher_normalized_gaussian_kl": 31.08682632446289,
+    "agreement_inputs": "policy_normalizer(raw_observations, raw_goals)"
+  },
+  {
+    "task": "reach",
+    "seed": 0,
+    "bits": 3,
+    "method": "qat_finetune_historical",
+    "evaluation_split": "development",
+    "checkpoint": "runs/fetch_reach_fp32_qat_finetune_w3a3_seed0/checkpoint.pt",
+    "checkpoint_sha256": "a99b99b2bd5389f2bb05cb6d7ed204b42bbe8d27084c97fe6d306190942c8a93",
+    "teacher_steps": 30000,
+    "teacher_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5",
+    "bc_updates": 0,
+    "rl_steps": 10000,
+    "collection_steps": 0,
+    "episodes": 2,
+    "success_rate": 1.0,
+    "success_ci_low": 1.0,
+    "success_ci_high": 1.0,
+    "mean_return": -27.0,
+    "return_ci_low": -38.0,
+    "return_ci_high": -16.0,
+    "mean_final_distance": 0.029326285170232495,
+    "validation_action_mse": 0.26579979062080383,
+    "validation_gaussian_kl": 63707.28125,
+    "outcomes": [
+      {
+        "seed": 9000000,
+        "success": 1.0,
+        "episode_return": -16.0,
+        "final_distance": 0.016784346994017093
+      },
+      {
+        "seed": 9000001,
+        "success": 1.0,
+        "episode_return": -38.0,
+        "final_distance": 0.041868223346447894
+      }
+    ],
+    "teacher_normalized_action_mse": 0.2669430673122406,
+    "teacher_normalized_gaussian_kl": 13608.625,
+    "agreement_inputs": "policy_normalizer(raw_observations, raw_goals)"
+  },
+  {
+    "task": "reach",
+    "seed": 0,
+    "bits": 3,
+    "method": "kd",
+    "evaluation_split": "development",
+    "checkpoint": "runs/distillation_smoke/reach_seed0/w3/bc/checkpoint.pt",
+    "checkpoint_sha256": "6724ec74c2f27ed795022dbdd446aa5d2186d03f6096e48bf101aad5c536af2a",
+    "teacher_steps": 30000,
+    "teacher_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5",
+    "bc_updates": 5,
+    "rl_steps": 0,
+    "collection_steps": 100,
+    "stage_wall_seconds": 0.05645908322185278,
+    "episodes": 2,
+    "success_rate": 1.0,
+    "success_ci_low": 1.0,
+    "success_ci_high": 1.0,
+    "mean_return": -15.0,
+    "return_ci_low": -27.0,
+    "return_ci_high": -3.0,
+    "mean_final_distance": 0.03169397747846041,
+    "validation_action_mse": 0.2700035274028778,
+    "validation_gaussian_kl": 403.0020446777344,
+    "outcomes": [
+      {
+        "seed": 9000000,
+        "success": 1.0,
+        "episode_return": -3.0,
+        "final_distance": 0.018896101247351558
+      },
+      {
+        "seed": 9000001,
+        "success": 1.0,
+        "episode_return": -27.0,
+        "final_distance": 0.044491853709569255
+      }
+    ],
+    "teacher_normalized_action_mse": 0.2700035274028778,
+    "teacher_normalized_gaussian_kl": 403.0020446777344,
+    "agreement_inputs": "policy_normalizer(raw_observations, raw_goals)"
+  },
+  {
+    "task": "reach",
+    "seed": 0,
+    "bits": 3,
+    "method": "qat_matched",
+    "evaluation_split": "development",
+    "checkpoint": "runs/distillation_smoke/reach_seed0/w3/qat_matched_seed0/checkpoint.pt",
+    "checkpoint_sha256": "4834dd3ba33c1038603952d428d2a805b006f9b9e11ad8de3093878e79e8075a",
+    "teacher_steps": 30000,
+    "teacher_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5",
+    "bc_updates": 0,
+    "rl_steps": 100,
+    "collection_steps": 100,
+    "stage_wall_seconds": 0.44,
+    "episodes": 2,
+    "success_rate": 1.0,
+    "success_ci_low": 1.0,
+    "success_ci_high": 1.0,
+    "mean_return": -9.0,
+    "return_ci_low": -15.0,
+    "return_ci_high": -3.0,
+    "mean_final_distance": 0.0357801163277269,
+    "validation_action_mse": 0.3766095042228699,
+    "validation_gaussian_kl": 214.701171875,
+    "outcomes": [
+      {
+        "seed": 9000000,
+        "success": 1.0,
+        "episode_return": -3.0,
+        "final_distance": 0.034153213543736675
+      },
+      {
+        "seed": 9000001,
+        "success": 1.0,
+        "episode_return": -15.0,
+        "final_distance": 0.037407019111717135
+      }
+    ],
+    "teacher_normalized_action_mse": 0.3766095042228699,
+    "teacher_normalized_gaussian_kl": 214.701171875,
+    "agreement_inputs": "policy_normalizer(raw_observations, raw_goals)"
+  },
+  {
+    "task": "reach",
+    "seed": 0,
+    "bits": 3,
+    "method": "kd_rl",
+    "evaluation_split": "development",
+    "checkpoint": "runs/distillation_smoke/reach_seed0/w3/kd_rl_seed0/checkpoint.pt",
+    "checkpoint_sha256": "72dc17d029635d59bff7cf05cd51f310106638c3f1f93db1992183bcdbb15c15",
+    "teacher_steps": 30000,
+    "teacher_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5",
+    "bc_updates": 5,
+    "rl_steps": 100,
+    "collection_steps": 100,
+    "stage_wall_seconds": 0.43,
+    "episodes": 2,
+    "success_rate": 0.5,
+    "success_ci_low": 0.0,
+    "success_ci_high": 1.0,
+    "mean_return": -9.5,
+    "return_ci_low": -17.0,
+    "return_ci_high": -2.0,
+    "mean_final_distance": 0.04754145720098017,
+    "validation_action_mse": 0.4085962772369385,
+    "validation_gaussian_kl": 489.2295227050781,
+    "outcomes": [
+      {
+        "seed": 9000000,
+        "success": 1.0,
+        "episode_return": -2.0,
+        "final_distance": 0.041162779212103
+      },
+      {
+        "seed": 9000001,
+        "success": 0.0,
+        "episode_return": -17.0,
+        "final_distance": 0.05392013518985735
+      }
+    ],
+    "teacher_normalized_action_mse": 0.4085962772369385,
+    "teacher_normalized_gaussian_kl": 489.2295227050781,
+    "agreement_inputs": "policy_normalizer(raw_observations, raw_goals)"
+  }
+]

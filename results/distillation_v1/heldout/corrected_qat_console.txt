@@ -1,0 +1,25 @@
+AdroitHandRelocateDense-v1, AdroitHandHammerDense-v1, AdroitHandDoorDense-v1 environment's reward functions were updated in v1.2.1 without an environment version update. Therefore, use gymnasium-robotics==1.2.0 for v1 reproducibility or use v2 in gymnasium-robotics>=1.4.3. See https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/220 for more details
+reach seed=0 bits=3 qat_scratch_v2: success=0.230
+reach seed=0 bits=3 qat_finetune_v2: success=0.500
+reach seed=0 bits=4 qat_scratch_v2: success=0.950
+reach seed=0 bits=4 qat_finetune_v2: success=1.000
+reach seed=1 bits=3 qat_scratch_v2: success=0.240
+reach seed=1 bits=3 qat_finetune_v2: success=0.400
+reach seed=1 bits=4 qat_scratch_v2: success=1.000
+reach seed=1 bits=4 qat_finetune_v2: success=1.000
+reach seed=2 bits=3 qat_scratch_v2: success=0.220
+reach seed=2 bits=3 qat_finetune_v2: success=0.480
+reach seed=2 bits=4 qat_scratch_v2: success=0.990
+reach seed=2 bits=4 qat_finetune_v2: success=1.000
+push seed=0 bits=4 qat_scratch_v2: success=0.640
+push seed=0 bits=4 qat_finetune_v2: success=0.410
+push seed=0 bits=5 qat_scratch_v2: success=0.980
+push seed=0 bits=5 qat_finetune_v2: success=0.930
+push seed=1 bits=4 qat_scratch_v2: success=0.810
+push seed=1 bits=4 qat_finetune_v2: success=0.640
+push seed=1 bits=5 qat_scratch_v2: success=1.000
+push seed=1 bits=5 qat_finetune_v2: success=0.970
+push seed=2 bits=4 qat_scratch_v2: success=0.730
+push seed=2 bits=4 qat_finetune_v2: success=0.410
+push seed=2 bits=5 qat_scratch_v2: success=0.990
+push seed=2 bits=5 qat_finetune_v2: success=0.980

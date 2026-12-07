@@ -1,0 +1,8 @@
+{
+  "initial_episodes": 7800,
+  "corrected_qat_context_episodes": 2400,
+  "total_episodes": 10200,
+  "total_evaluation_environment_steps": 510000,
+  "initial_evaluation_wall_seconds": 499.755845583044,
+  "corrected_qat_elapsed_file_timestamps_seconds": 152.56280422210693
+}

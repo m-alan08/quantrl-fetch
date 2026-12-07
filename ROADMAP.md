@@ -66,6 +66,7 @@ HER continuation (chosen in response to the V1 experiment request, superseding t
 earlier residual-RL suggestion). Three-seed development pilots target Reach 3/4
 bits and Push 4/5 bits. See `docs/DISTILLATION_PROTOCOL.md` and
 `results/distillation_v1/REPORT.md`. Boxes above remain merge/release gates.
-The frozen primary evaluation completed 7,800 held-out episodes; see
+The frozen evaluation completed 7,800 initial held-out episodes plus 2,400
+corrected-grid historical QAT context episodes; see
 `results/distillation_v1/heldout/REPORT.md`. Longer-budget convergence claims,
 code review, merge approval and final V1 release remain open.

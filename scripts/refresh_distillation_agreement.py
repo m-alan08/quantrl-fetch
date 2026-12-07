@@ -22,6 +22,18 @@ def main():
     rows = json.loads(path.read_text())
     torch.set_num_threads(1)
     for row in rows:
+        if file_sha256(row["checkpoint"]) != row["checkpoint_sha256"]:
+            raise ValueError("Cannot refresh metrics for a changed checkpoint")
+        policy = load_policy(row["checkpoint"])
+        row.update(
+            {
+                "relu_activation_grid": policy.config.quant.relu_activation_grid,
+                "weight_bits": policy.config.quant.weight_bits,
+                "activation_bits": policy.config.quant.activation_bits,
+                "per_channel_weights": policy.config.quant.per_channel_weights,
+                "quantize_critics": policy.config.quant.quantize_critics,
+            }
+        )
         if row["method"] == "qat_scratch_historical":
             # The teacher is an agreement reference, not scratch-training initialization.
             row["teacher_steps"] = 0
@@ -31,9 +43,6 @@ def main():
         row["validation_collection_steps"] = plan["validation_episodes"] * 50
         if row.get("agreement_inputs") == "policy_normalizer(raw_observations, raw_goals)":
             continue
-        if file_sha256(row["checkpoint"]) != row["checkpoint_sha256"]:
-            raise ValueError("Cannot refresh metrics for a changed checkpoint")
-        policy = load_policy(row["checkpoint"])
         data = torch.load(
             Path(plan["output_dir"]) / f"{row['task']}_seed{row['seed']}" / "validation.pt",
             weights_only=False,

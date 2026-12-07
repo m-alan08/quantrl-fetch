@@ -1,0 +1,731 @@
+{
+  "policies": [
+    {
+      "task": "reach",
+      "seed": 0,
+      "bits": 32,
+      "method": "fp32",
+      "checkpoint": "runs/fetch_reach_fp32_seed0/checkpoint.pt",
+      "checkpoint_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5"
+    },
+    {
+      "task": "reach",
+      "seed": 0,
+      "bits": 3,
+      "method": "ptq",
+      "checkpoint": "runs/distillation_v1/reach_seed0/w3/ptq.pt",
+      "checkpoint_sha256": "f1a7222e8e4a20e351cabf3d7093690292778e8d6c61930ce3b5aa62178b4fb1"
+    },
+    {
+      "task": "reach",
+      "seed": 0,
+      "bits": 3,
+      "method": "qat_scratch_historical",
+      "checkpoint": "runs/fetch_reach_fp32_qat_scratch_w3a3_seed0/checkpoint.pt",
+      "checkpoint_sha256": "a632e2f1277edc14a78279e27b6eabaf77373ef3f123d9fc29e1676d041ef502"
+    },
+    {
+      "task": "reach",
+      "seed": 0,
+      "bits": 3,
+      "method": "qat_finetune_historical",
+      "checkpoint": "runs/fetch_reach_fp32_qat_finetune_w3a3_seed0/checkpoint.pt",
+      "checkpoint_sha256": "a99b99b2bd5389f2bb05cb6d7ed204b42bbe8d27084c97fe6d306190942c8a93"
+    },
+    {
+      "task": "reach",
+      "seed": 0,
+      "bits": 3,
+      "method": "kd",
+      "checkpoint": "runs/distillation_v1/reach_seed0/w3/bc/checkpoint.pt",
+      "checkpoint_sha256": "0c72e3b54f4552423ce88ed04f2a54196609e2de38aa930c23522c376750fa4c"
+    },
+    {
+      "task": "reach",
+      "seed": 0,
+      "bits": 3,
+      "method": "kd_rl",
+      "checkpoint": "runs/distillation_v1/reach_seed0/w3/kd_rl_seed0/checkpoint.pt",
+      "checkpoint_sha256": "c5003f38e4429604ab37de8c64d8a0280807d100680e3e4274c5ead7a32e9eac"
+    },
+    {
+      "task": "reach",
+      "seed": 0,
+      "bits": 4,
+      "method": "ptq",
+      "checkpoint": "runs/distillation_v1/reach_seed0/w4/ptq.pt",
+      "checkpoint_sha256": "9e395aff8f49ae509b494e0800e6c388c5f478b62d36599b3b0bb11ce9515801"
+    },
+    {
+      "task": "reach",
+      "seed": 0,
+      "bits": 4,
+      "method": "qat_scratch_historical",
+      "checkpoint": "runs/fetch_reach_fp32_qat_scratch_w4a4_seed0/checkpoint.pt",
+      "checkpoint_sha256": "e669b156e6535475e3880cd2b0b67a7ae8c979ccaa3a3ca0c1252c074d09c4e8"
+    },
+    {
+      "task": "reach",
+      "seed": 0,
+      "bits": 4,
+      "method": "qat_finetune_historical",
+      "checkpoint": "runs/fetch_reach_fp32_qat_finetune_w4a4_seed0/checkpoint.pt",
+      "checkpoint_sha256": "e9484ade42a1e8d95de97c2a76abd958ed60f7722fe46ab92ea6aeafdaebdced"
+    },
+    {
+      "task": "reach",
+      "seed": 0,
+      "bits": 4,
+      "method": "kd",
+      "checkpoint": "runs/distillation_v1/reach_seed0/w4/bc/checkpoint.pt",
+      "checkpoint_sha256": "bfa1b3ff446472a967be9aed69386a4eef839b1bc68f233298486deabb587333"
+    },
+    {
+      "task": "reach",
+      "seed": 0,
+      "bits": 4,
+      "method": "kd_rl",
+      "checkpoint": "runs/distillation_v1/reach_seed0/w4/kd_rl_seed0/checkpoint.pt",
+      "checkpoint_sha256": "e7ba64d5285fe6c9a3903f8cdca3ca2a23e734e3325225cf0f79f6582544e420"
+    },
+    {
+      "task": "reach",
+      "seed": 1,
+      "bits": 32,
+      "method": "fp32",
+      "checkpoint": "runs/fetch_reach_fp32_seed1/checkpoint.pt",
+      "checkpoint_sha256": "c96098003621d06a3d518e2e94746860499f56d9b2a99a0cbb0b7c7487061c70"
+    },
+    {
+      "task": "reach",
+      "seed": 1,
+      "bits": 3,
+      "method": "ptq",
+      "checkpoint": "runs/distillation_v1/reach_seed1/w3/ptq.pt",
+      "checkpoint_sha256": "e366bd0a06f136c8a09f6d98125b184e3bac90b33bcb21d3779cadb487c8c761"
+    },
+    {
+      "task": "reach",
+      "seed": 1,
+      "bits": 3,
+      "method": "qat_scratch_historical",
+      "checkpoint": "runs/fetch_reach_fp32_qat_scratch_w3a3_seed1/checkpoint.pt",
+      "checkpoint_sha256": "81280a4cffc85d22364db329e2728d12bdd19386902e51aa25099ae4da88fa91"
+    },
+    {
+      "task": "reach",
+      "seed": 1,
+      "bits": 3,
+      "method": "qat_finetune_historical",
+      "checkpoint": "runs/fetch_reach_fp32_qat_finetune_w3a3_seed1/checkpoint.pt",
+      "checkpoint_sha256": "61b701d34ad390b0976758a67ec7d83869038911ef26dc6fabd55461db7c33c3"
+    },
+    {
+      "task": "reach",
+      "seed": 1,
+      "bits": 3,
+      "method": "kd",
+      "checkpoint": "runs/distillation_v1/reach_seed1/w3/bc/checkpoint.pt",
+      "checkpoint_sha256": "4487b176b99b8d5347b70d1a45c97d6d7f456ae93ed4c09ab03caa4a971145e1"
+    },
+    {
+      "task": "reach",
+      "seed": 1,
+      "bits": 3,
+      "method": "kd_rl",
+      "checkpoint": "runs/distillation_v1/reach_seed1/w3/kd_rl_seed1/checkpoint.pt",
+      "checkpoint_sha256": "d5f3b8c327ac58d2eb93b5f6718cec6096a8a6f0ca08170ff015bd0b2848d168"
+    },
+    {
+      "task": "reach",
+      "seed": 1,
+      "bits": 4,
+      "method": "ptq",
+      "checkpoint": "runs/distillation_v1/reach_seed1/w4/ptq.pt",
+      "checkpoint_sha256": "3b8172916e620a6e4ec4ae7f76b9b4fb4833bb402ba40299607966b3444dcd06"
+    },
+    {
+      "task": "reach",
+      "seed": 1,
+      "bits": 4,
+      "method": "qat_scratch_historical",
+      "checkpoint": "runs/fetch_reach_fp32_qat_scratch_w4a4_seed1/checkpoint.pt",
+      "checkpoint_sha256": "7f2454faa56a8e85c16cd19272a8adb88688790c7f652a2543f746ad62d05148"
+    },
+    {
+      "task": "reach",
+      "seed": 1,
+      "bits": 4,
+      "method": "qat_finetune_historical",
+      "checkpoint": "runs/fetch_reach_fp32_qat_finetune_w4a4_seed1/checkpoint.pt",
+      "checkpoint_sha256": "deb87c1293b0da3813db8ad9a8acc79b8affa90da4f9e354934805a8253b2816"
+    },
+    {
+      "task": "reach",
+      "seed": 1,
+      "bits": 4,
+      "method": "kd",
+      "checkpoint": "runs/distillation_v1/reach_seed1/w4/bc/checkpoint.pt",
+      "checkpoint_sha256": "71346063f826e93cba5963a4f62938ca78bc280972fe711b56db89401bfe77b4"
+    },
+    {
+      "task": "reach",
+      "seed": 1,
+      "bits": 4,
+      "method": "kd_rl",
+      "checkpoint": "runs/distillation_v1/reach_seed1/w4/kd_rl_seed1/checkpoint.pt",
+      "checkpoint_sha256": "0625539a9cfc606114b26685d0064a8a045de500c9c45cb2306ca9dac5c9ebc7"
+    },
+    {
+      "task": "reach",
+      "seed": 2,
+      "bits": 32,
+      "method": "fp32",
+      "checkpoint": "runs/fetch_reach_fp32_seed2/checkpoint.pt",
+      "checkpoint_sha256": "79c2d8b3c1ac59017ea59f3239049e0ac7ad6600ae29ba3d803285a9f7aa3e87"
+    },
+    {
+      "task": "reach",
+      "seed": 2,
+      "bits": 3,
+      "method": "ptq",
+      "checkpoint": "runs/distillation_v1/reach_seed2/w3/ptq.pt",
+      "checkpoint_sha256": "4e9b9368226cc367cba22642f55bc21a9f5d662e07478cbdf6f6020bd86daa56"
+    },
+    {
+      "task": "reach",
+      "seed": 2,
+      "bits": 3,
+      "method": "qat_scratch_historical",
+      "checkpoint": "runs/fetch_reach_fp32_qat_scratch_w3a3_seed2/checkpoint.pt",
+      "checkpoint_sha256": "61482461a052ee32359303f95b0307066618fae3004aae7cd84f44c3a75c2a0b"
+    },
+    {
+      "task": "reach",
+      "seed": 2,
+      "bits": 3,
+      "method": "qat_finetune_historical",
+      "checkpoint": "runs/fetch_reach_fp32_qat_finetune_w3a3_seed2/checkpoint.pt",
+      "checkpoint_sha256": "fb60d6429a0d0ef07025f8607a1f37c751f5870094a8e7dcf2d999bc44bf966f"
+    },
+    {
+      "task": "reach",
+      "seed": 2,
+      "bits": 3,
+      "method": "kd",
+      "checkpoint": "runs/distillation_v1/reach_seed2/w3/bc/checkpoint.pt",
+      "checkpoint_sha256": "439f5c8afb557cd83bf9d7bdbc6128e6d2b1468e3f7683417a7582814108ad1a"
+    },
+    {
+      "task": "reach",
+      "seed": 2,
+      "bits": 3,
+      "method": "kd_rl",
+      "checkpoint": "runs/distillation_v1/reach_seed2/w3/kd_rl_seed2/checkpoint.pt",
+      "checkpoint_sha256": "604d5597aa479f84c08ce0d76741358d92db7d487161b13ba0d853c12cdee735"
+    },
+    {
+      "task": "reach",
+      "seed": 2,
+      "bits": 4,
+      "method": "ptq",
+      "checkpoint": "runs/distillation_v1/reach_seed2/w4/ptq.pt",
+      "checkpoint_sha256": "a242a39181a38c9ed0935266ff216d7539474daeaa0f16afee19997008ef0700"
+    },
+    {
+      "task": "reach",
+      "seed": 2,
+      "bits": 4,
+      "method": "qat_scratch_historical",
+      "checkpoint": "runs/fetch_reach_fp32_qat_scratch_w4a4_seed2/checkpoint.pt",
+      "checkpoint_sha256": "b6cab82c9ac0ffce8f1d9266c1402fdaa58d39d5eb5b27c005451644c21d9454"
+    },
+    {
+      "task": "reach",
+      "seed": 2,
+      "bits": 4,
+      "method": "qat_finetune_historical",
+      "checkpoint": "runs/fetch_reach_fp32_qat_finetune_w4a4_seed2/checkpoint.pt",
+      "checkpoint_sha256": "2f9bdb61b43c5dad161012187145f06cc141912a4addea3ba536dd40c60a2c63"
+    },
+    {
+      "task": "reach",
+      "seed": 2,
+      "bits": 4,
+      "method": "kd",
+      "checkpoint": "runs/distillation_v1/reach_seed2/w4/bc/checkpoint.pt",
+      "checkpoint_sha256": "14b353fe0640e05722addbd650257bf43c9e53db0a9dbac1e512d54777a80534"
+    },
+    {
+      "task": "reach",
+      "seed": 2,
+      "bits": 4,
+      "method": "kd_rl",
+      "checkpoint": "runs/distillation_v1/reach_seed2/w4/kd_rl_seed2/checkpoint.pt",
+      "checkpoint_sha256": "d14230c0e0fe132fa551bbd184d462be5366882e367aca096993231cfad459a3"
+    },
+    {
+      "task": "push",
+      "seed": 0,
+      "bits": 32,
+      "method": "fp32",
+      "checkpoint": "runs/fetch_push_fp32_seed0/checkpoint.pt",
+      "checkpoint_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9"
+    },
+    {
+      "task": "push",
+      "seed": 0,
+      "bits": 4,
+      "method": "ptq",
+      "checkpoint": "runs/distillation_v1/push_seed0/w4/ptq.pt",
+      "checkpoint_sha256": "19312a3b3e4faa3091f5d81c5e00b162562ee59205c8f42680ce502a8645f1d7"
+    },
+    {
+      "task": "push",
+      "seed": 0,
+      "bits": 4,
+      "method": "qat_scratch_historical",
+      "checkpoint": "runs/fetch_push_fp32_qat_scratch_w4a4_seed0/checkpoint.pt",
+      "checkpoint_sha256": "a53edbafa7d5d93cc2a95fcc4082cd8666c0b17d155508ae346c2774b1c27356"
+    },
+    {
+      "task": "push",
+      "seed": 0,
+      "bits": 4,
+      "method": "qat_finetune_historical",
+      "checkpoint": "runs/fetch_push_fp32_qat_finetune_w4a4_seed0/checkpoint.pt",
+      "checkpoint_sha256": "96124b3e8a68f5187e144ae1809d143ec203f0c1811d393639e94c9204e48122"
+    },
+    {
+      "task": "push",
+      "seed": 0,
+      "bits": 4,
+      "method": "kd",
+      "checkpoint": "runs/distillation_v1/push_seed0/w4/bc/checkpoint.pt",
+      "checkpoint_sha256": "c9729d38373f016760803c3febccb597f50cc34214c9f770607544e1e9d5e932"
+    },
+    {
+      "task": "push",
+      "seed": 0,
+      "bits": 4,
+      "method": "kd_rl",
+      "checkpoint": "runs/distillation_v1/push_seed0/w4/kd_rl_seed0/checkpoint.pt",
+      "checkpoint_sha256": "bbbda0f7aae2c0ab26d0c2e814d692b3cbb8259b6feb2d67fbbcea51c433a52c"
+    },
+    {
+      "task": "push",
+      "seed": 0,
+      "bits": 5,
+      "method": "ptq",
+      "checkpoint": "runs/distillation_v1/push_seed0/w5/ptq.pt",
+      "checkpoint_sha256": "3115e176092d0f72e01f64b6f458b688fa2b0551b3719b4389535dc534fa8d7a"
+    },
+    {
+      "task": "push",
+      "seed": 0,
+      "bits": 5,
+      "method": "qat_scratch_historical",
+      "checkpoint": "runs/fetch_push_fp32_qat_scratch_w5a5_seed0/checkpoint.pt",
+      "checkpoint_sha256": "5a6cf4d7f1b8c7e4729aab03c2db0e5ae2d78c8e792ebe56cab4e18efd335442"
+    },
+    {
+      "task": "push",
+      "seed": 0,
+      "bits": 5,
+      "method": "qat_finetune_historical",
+      "checkpoint": "runs/fetch_push_fp32_qat_finetune_w5a5_seed0/checkpoint.pt",
+      "checkpoint_sha256": "bc3fa4857421ad85b3448e1d32694b9fc55eb2b8dffda76c6899cf40d85397b7"
+    },
+    {
+      "task": "push",
+      "seed": 0,
+      "bits": 5,
+      "method": "kd",
+      "checkpoint": "runs/distillation_v1/push_seed0/w5/bc/checkpoint.pt",
+      "checkpoint_sha256": "17540a85daaba86e47d6919dfbcc412c60718fc9c0f471b56c0c713380be818b"
+    },
+    {
+      "task": "push",
+      "seed": 0,
+      "bits": 5,
+      "method": "kd_rl",
+      "checkpoint": "runs/distillation_v1/push_seed0/w5/kd_rl_seed0/checkpoint.pt",
+      "checkpoint_sha256": "bbf35ce94c823baea4003a4588cd18780dad8cdb88a1d8c9e43aa7ce07e66bfa"
+    },
+    {
+      "task": "push",
+      "seed": 1,
+      "bits": 32,
+      "method": "fp32",
+      "checkpoint": "runs/fetch_push_fp32_seed1/checkpoint.pt",
+      "checkpoint_sha256": "1f569ab405ed710b17a931fa1c9af44e3cf33f7d5dc7794db1f6a5ea4761aa4f"
+    },
+    {
+      "task": "push",
+      "seed": 1,
+      "bits": 4,
+      "method": "ptq",
+      "checkpoint": "runs/distillation_v1/push_seed1/w4/ptq.pt",
+      "checkpoint_sha256": "47395746d0f6b94ee071419d6f598dfea9eb9dacd86d68fff091e9131d8122a1"
+    },
+    {
+      "task": "push",
+      "seed": 1,
+      "bits": 4,
+      "method": "qat_scratch_historical",
+      "checkpoint": "runs/fetch_push_fp32_qat_scratch_w4a4_seed1/checkpoint.pt",
+      "checkpoint_sha256": "d528902f3ccb268f4c07f082ca45c77ae79ec0e401f38c889eeda79d1db6bd74"
+    },
+    {
+      "task": "push",
+      "seed": 1,
+      "bits": 4,
+      "method": "qat_finetune_historical",
+      "checkpoint": "runs/fetch_push_fp32_qat_finetune_w4a4_seed1/checkpoint.pt",
+      "checkpoint_sha256": "89fd36bb232f4393fe88bf501c321dcf89601fa106c57474cef08468fbe5c5e5"
+    },
+    {
+      "task": "push",
+      "seed": 1,
+      "bits": 4,
+      "method": "kd",
+      "checkpoint": "runs/distillation_v1/push_seed1/w4/bc/checkpoint.pt",
+      "checkpoint_sha256": "7d16306c2019ad6d58a7ee3ee5e112ecc569dafd306cb4e86739d50aac551af7"
+    },
+    {
+      "task": "push",
+      "seed": 1,
+      "bits": 4,
+      "method": "kd_rl",
+      "checkpoint": "runs/distillation_v1/push_seed1/w4/kd_rl_seed1/checkpoint.pt",
+      "checkpoint_sha256": "0ba5916fd0a95e8feebf95a215e2e896fa4f63e8f1c0e082f7271010e1fe51f9"
+    },
+    {
+      "task": "push",
+      "seed": 1,
+      "bits": 5,
+      "method": "ptq",
+      "checkpoint": "runs/distillation_v1/push_seed1/w5/ptq.pt",
+      "checkpoint_sha256": "75dfbaf7a4560469f93fcb6524cae4fccda529c4125ee3cd3751f5c7a562bdec"
+    },
+    {
+      "task": "push",
+      "seed": 1,
+      "bits": 5,
+      "method": "qat_scratch_historical",
+      "checkpoint": "runs/fetch_push_fp32_qat_scratch_w5a5_seed1/checkpoint.pt",
+      "checkpoint_sha256": "6fb63b3186e55f293c20a4b72cffd21045edd7d96f4e9353a02b2a179d5856ea"
+    },
+    {
+      "task": "push",
+      "seed": 1,
+      "bits": 5,
+      "method": "qat_finetune_historical",
+      "checkpoint": "runs/fetch_push_fp32_qat_finetune_w5a5_seed1/checkpoint.pt",
+      "checkpoint_sha256": "024e0ebb740e295c56ea25687c2309f5871b4de9159175e51210a5c31879de50"
+    },
+    {
+      "task": "push",
+      "seed": 1,
+      "bits": 5,
+      "method": "kd",
+      "checkpoint": "runs/distillation_v1/push_seed1/w5/bc/checkpoint.pt",
+      "checkpoint_sha256": "da551106afd12be81999043a8c5b7173d3dfe55f5015c764f2ff871e0f6fed34"
+    },
+    {
+      "task": "push",
+      "seed": 1,
+      "bits": 5,
+      "method": "kd_rl",
+      "checkpoint": "runs/distillation_v1/push_seed1/w5/kd_rl_seed1/checkpoint.pt",
+      "checkpoint_sha256": "05e32462c231984c3230287aa22409fa4315e9e5b7022947c1737bc60798d548"
+    },
+    {
+      "task": "push",
+      "seed": 2,
+      "bits": 32,
+      "method": "fp32",
+      "checkpoint": "runs/fetch_push_fp32_seed2/checkpoint.pt",
+      "checkpoint_sha256": "901ab0c01a2a3a4edda10c51090d532c1d006d95cb3ed71497592e47fd8e09e9"
+    },
+    {
+      "task": "push",
+      "seed": 2,
+      "bits": 4,
+      "method": "ptq",
+      "checkpoint": "runs/distillation_v1/push_seed2/w4/ptq.pt",
+      "checkpoint_sha256": "2d455fd36fb106a188d5391344dedf8059bab4ac9ff6f1cd7e985b8ef913a7fa"
+    },
+    {
+      "task": "push",
+      "seed": 2,
+      "bits": 4,
+      "method": "qat_scratch_historical",
+      "checkpoint": "runs/fetch_push_fp32_qat_scratch_w4a4_seed2/checkpoint.pt",
+      "checkpoint_sha256": "9cd8ba186cc4e7069a2c35f5684aaf72e8de7d21143bac39fef9fe8d6f78d9e6"
+    },
+    {
+      "task": "push",
+      "seed": 2,
+      "bits": 4,
+      "method": "qat_finetune_historical",
+      "checkpoint": "runs/fetch_push_fp32_qat_finetune_w4a4_seed2/checkpoint.pt",
+      "checkpoint_sha256": "3b5ed19ae25400e3b59efaf266628da53c4795c7828d58a156f00ae3616feea4"
+    },
+    {
+      "task": "push",
+      "seed": 2,
+      "bits": 4,
+      "method": "kd",
+      "checkpoint": "runs/distillation_v1/push_seed2/w4/bc/checkpoint.pt",
+      "checkpoint_sha256": "952cb97c925bd509f9831a44b27091480f12c068da921bfa410b4073add723c1"
+    },
+    {
+      "task": "push",
+      "seed": 2,
+      "bits": 4,
+      "method": "kd_rl",
+      "checkpoint": "runs/distillation_v1/push_seed2/w4/kd_rl_seed2/checkpoint.pt",
+      "checkpoint_sha256": "0320d9447c30732782fe6cb1a3a64bd07617bd6c0d4e0004ffb51befdbda8e44"
+    },
+    {
+      "task": "push",
+      "seed": 2,
+      "bits": 5,
+      "method": "ptq",
+      "checkpoint": "runs/distillation_v1/push_seed2/w5/ptq.pt",
+      "checkpoint_sha256": "8f8cc5a88ce14fdcf998d5e6a79ff59fadb176745810c3056c2bb3012c9bc863"
+    },
+    {
+      "task": "push",
+      "seed": 2,
+      "bits": 5,
+      "method": "qat_scratch_historical",
+      "checkpoint": "runs/fetch_push_fp32_qat_scratch_w5a5_seed2/checkpoint.pt",
+      "checkpoint_sha256": "fb32754b4d223442c45824bfd33147ab921f10c1cc84a59467ac2e076045eb5c"
+    },
+    {
+      "task": "push",
+      "seed": 2,
+      "bits": 5,
+      "method": "qat_finetune_historical",
+      "checkpoint": "runs/fetch_push_fp32_qat_finetune_w5a5_seed2/checkpoint.pt",
+      "checkpoint_sha256": "e1f8a4bd099bff00957adbba83c2f54c2a536344e23c0442d87e0d746e14b102"
+    },
+    {
+      "task": "push",
+      "seed": 2,
+      "bits": 5,
+      "method": "kd",
+      "checkpoint": "runs/distillation_v1/push_seed2/w5/bc/checkpoint.pt",
+      "checkpoint_sha256": "c8dfbb7f90caba29173775b0bb33f2ce6c8a75fad7bd5bb34b8339f9208275c4"
+    },
+    {
+      "task": "push",
+      "seed": 2,
+      "bits": 5,
+      "method": "kd_rl",
+      "checkpoint": "runs/distillation_v1/push_seed2/w5/kd_rl_seed2/checkpoint.pt",
+      "checkpoint_sha256": "62c317d60e775fd4e9cc482e032312041b363e6a3120b02d9b9b43466f9c9f07"
+    },
+    {
+      "task": "reach",
+      "seed": 0,
+      "bits": 3,
+      "method": "qat_adaptive",
+      "checkpoint": "runs/distillation_v1/reach_seed0/w3/qat_adaptive_seed0/checkpoint.pt",
+      "checkpoint_sha256": "20aca9c2cac7ff8454969fe22b1b31a883e00448d8b228cead0e5c11b6be2749"
+    },
+    {
+      "task": "reach",
+      "seed": 0,
+      "bits": 4,
+      "method": "qat_adaptive",
+      "checkpoint": "runs/distillation_v1/reach_seed0/w4/qat_adaptive_seed0/checkpoint.pt",
+      "checkpoint_sha256": "633bb4a593e109353cf0fa2d519b32ece869ebb266d5c0dd619dcce2c9b8be83"
+    },
+    {
+      "task": "reach",
+      "seed": 1,
+      "bits": 3,
+      "method": "qat_adaptive",
+      "checkpoint": "runs/distillation_v1/reach_seed1/w3/qat_adaptive_seed1/checkpoint.pt",
+      "checkpoint_sha256": "469e4bff7818b5f3aba2fe150463931472b1f57a27381b808769cc0b8e1e58b1"
+    },
+    {
+      "task": "reach",
+      "seed": 1,
+      "bits": 4,
+      "method": "qat_adaptive",
+      "checkpoint": "runs/distillation_v1/reach_seed1/w4/qat_adaptive_seed1/checkpoint.pt",
+      "checkpoint_sha256": "b7da642fab78c3c459fa07cf0b70e34eb888fd18f1d6bad808c95a086e875115"
+    },
+    {
+      "task": "reach",
+      "seed": 2,
+      "bits": 3,
+      "method": "qat_adaptive",
+      "checkpoint": "runs/distillation_v1/reach_seed2/w3/qat_adaptive_seed2/checkpoint.pt",
+      "checkpoint_sha256": "56ca9793690b9b321e17fd82d7a81bd17c675482ccf07557f653a3aa918d4b6e"
+    },
+    {
+      "task": "reach",
+      "seed": 2,
+      "bits": 4,
+      "method": "qat_adaptive",
+      "checkpoint": "runs/distillation_v1/reach_seed2/w4/qat_adaptive_seed2/checkpoint.pt",
+      "checkpoint_sha256": "60f99712ff193756e259e60367518d00dc35f1944f0cb75253fead9bf0ac4343"
+    },
+    {
+      "task": "push",
+      "seed": 0,
+      "bits": 4,
+      "method": "qat_adaptive",
+      "checkpoint": "runs/distillation_v1/push_seed0/w4/qat_adaptive_seed0/checkpoint.pt",
+      "checkpoint_sha256": "a990a169523ad637712fca4505411218f23159ad2f1fe92c1f2445e4ce907377"
+    },
+    {
+      "task": "push",
+      "seed": 0,
+      "bits": 5,
+      "method": "qat_adaptive",
+      "checkpoint": "runs/distillation_v1/push_seed0/w5/qat_adaptive_seed0/checkpoint.pt",
+      "checkpoint_sha256": "76e6e91831750ec86eb6e6c8aa909da72eeb07d7f5673f24bcdc7ed9a9ea4abd"
+    },
+    {
+      "task": "push",
+      "seed": 1,
+      "bits": 4,
+      "method": "qat_adaptive",
+      "checkpoint": "runs/distillation_v1/push_seed1/w4/qat_adaptive_seed1/checkpoint.pt",
+      "checkpoint_sha256": "ed50406fea716a3a1d9e4ca6b6c0f21b36fcccb6794272d4b09360e14b900c9e"
+    },
+    {
+      "task": "push",
+      "seed": 1,
+      "bits": 5,
+      "method": "qat_adaptive",
+      "checkpoint": "runs/distillation_v1/push_seed1/w5/qat_adaptive_seed1/checkpoint.pt",
+      "checkpoint_sha256": "9017fe8b2eda7587137da01c5b44389a8e1a472c72d7114a7661de0b19d0bae4"
+    },
+    {
+      "task": "push",
+      "seed": 2,
+      "bits": 4,
+      "method": "qat_adaptive",
+      "checkpoint": "runs/distillation_v1/push_seed2/w4/qat_adaptive_seed2/checkpoint.pt",
+      "checkpoint_sha256": "090195f727dedddf802fd3ae05bce91cefd57aaf3451046e6bf262207ee4d685"
+    },
+    {
+      "task": "push",
+      "seed": 2,
+      "bits": 5,
+      "method": "qat_adaptive",
+      "checkpoint": "runs/distillation_v1/push_seed2/w5/qat_adaptive_seed2/checkpoint.pt",
+      "checkpoint_sha256": "c85a969d2a14b7e525fa88d0be1d9dc00f7fe4d15f369a67e01cdebfbb4252e5"
+    }
+  ],
+  "episode_seeds": [
+    10000000,
+    10000001,
+    10000002,
+    10000003,
+    10000004,
+    10000005,
+    10000006,
+    10000007,
+    10000008,
+    10000009,
+    10000010,
+    10000011,
+    10000012,
+    10000013,
+    10000014,
+    10000015,
+    10000016,
+    10000017,
+    10000018,
+    10000019,
+    10000020,
+    10000021,
+    10000022,
+    10000023,
+    10000024,
+    10000025,
+    10000026,
+    10000027,
+    10000028,
+    10000029,
+    10000030,
+    10000031,
+    10000032,
+    10000033,
+    10000034,
+    10000035,
+    10000036,
+    10000037,
+    10000038,
+    10000039,
+    10000040,
+    10000041,
+    10000042,
+    10000043,
+    10000044,
+    10000045,
+    10000046,
+    10000047,
+    10000048,
+    10000049,
+    10000050,
+    10000051,
+    10000052,
+    10000053,
+    10000054,
+    10000055,
+    10000056,
+    10000057,
+    10000058,
+    10000059,
+    10000060,
+    10000061,
+    10000062,
+    10000063,
+    10000064,
+    10000065,
+    10000066,
+    10000067,
+    10000068,
+    10000069,
+    10000070,
+    10000071,
+    10000072,
+    10000073,
+    10000074,
+    10000075,
+    10000076,
+    10000077,
+    10000078,
+    10000079,
+    10000080,
+    10000081,
+    10000082,
+    10000083,
+    10000084,
+    10000085,
+    10000086,
+    10000087,
+    10000088,
+    10000089,
+    10000090,
+    10000091,
+    10000092,
+    10000093,
+    10000094,
+    10000095,
+    10000096,
+    10000097,
+    10000098,
+    10000099
+  ],
+  "rule": "All fixed final policies; no checkpoint or hyperparameter selection"
+}

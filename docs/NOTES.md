@@ -282,3 +282,7 @@ held-out tuning, or integer hardware acceleration were used.
 Final fixed-policy comparisons are in `results/distillation_v1/heldout/`. All 78
 policies were hashed before the one-time 100-episode-per-policy held-out evaluation.
 No primary policy was retrained after this freeze. Historical budgets remain labeled.
+
+The 24 corrected unsigned-grid historical actors in `runs/v2/` add 2,400 held-out
+context episodes. Top-level signed-grid actor results remain explicitly labeled
+legacy context. The primary KD/PTQ/adaptive-QAT manifest is unchanged.

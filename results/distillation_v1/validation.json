@@ -1,0 +1,21 @@
+{
+  "pytest": {
+    "passed": 341,
+    "skipped": 12,
+    "failed": 0,
+    "seconds": 79.46,
+    "access": "macOS rendering and MPS outside sandbox"
+  },
+  "ruff_check": "passed",
+  "ruff_format_check": "passed (104 files)",
+  "mypy": "passed (91 files)",
+  "initial_sandbox_failure": "Existing macOS render subprocess timed out; unchanged test passed outside sandbox. Baseline 315 passed, 23 skipped, 1 sandbox rendering timeout.",
+  "html_script_filter_check": "passed: 90 development and 102 held-out rows; task/precision filters executed without network dependencies",
+  "original_checkpoints_unchanged": 158,
+  "actual_artifact_contracts": "12/12 passed",
+  "v2_summary_csv_correspondence": "72/72 matched",
+  "heldout_policies": 102,
+  "heldout_episodes": 10200,
+  "primary_manifest_unchanged": true,
+  "original_checkpoint_preservation": "158/158 hashes unchanged"
+}

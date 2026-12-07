@@ -1,0 +1,41 @@
+{
+  "distillation": {
+    "teacher_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5",
+    "train_sha256": "512a9dbcf1176df52ba7c290e17505c2b3d75ecfce7345153904193be4f6e031",
+    "validation_sha256": "595d394135217666124dbd8d378c25065109f064f6d169268033d1eca468f77d",
+    "quant": {
+      "method": "qat_finetune",
+      "weight_bits": 3,
+      "activation_bits": 3,
+      "per_channel_weights": true,
+      "activation_ema_momentum": 0.99,
+      "quantize_critics": false,
+      "relu_activation_grid": "unsigned"
+    },
+    "bc": {
+      "batch_size": 32,
+      "learning_rate": 0.0001,
+      "kl_weight": 0.0,
+      "seed": 0,
+      "device": "cpu",
+      "checkpoint_interval": 100
+    }
+  },
+  "teacher_steps": 30000,
+  "bc_steps": 5,
+  "collection_transitions": 100,
+  "validation_transitions": 100,
+  "history": [
+    {
+      "step": 0,
+      "action_mse": 0.3779759109020233,
+      "gaussian_kl": 218.97413635253906
+    },
+    {
+      "step": 5,
+      "action_mse": 0.2700035274028778,
+      "gaussian_kl": 403.0020446777344
+    }
+  ],
+  "rl_initialization": "exact_quantized_actor_teacher_critics_fresh_actor_adam"
+}

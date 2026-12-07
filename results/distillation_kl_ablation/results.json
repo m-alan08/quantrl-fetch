@@ -1,0 +1,2426 @@
+[
+  {
+    "task": "reach",
+    "seed": 0,
+    "bits": 32,
+    "method": "fp32",
+    "evaluation_split": "development",
+    "checkpoint": "runs/fetch_reach_fp32_seed0/checkpoint.pt",
+    "checkpoint_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5",
+    "teacher_steps": 30000,
+    "teacher_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5",
+    "bc_updates": 0,
+    "rl_steps": 0,
+    "collection_steps": 0,
+    "episodes": 20,
+    "success_rate": 1.0,
+    "success_ci_low": 1.0,
+    "success_ci_high": 1.0,
+    "mean_return": -1.8,
+    "return_ci_low": -2.05,
+    "return_ci_high": -1.55,
+    "mean_final_distance": 0.034011347071024545,
+    "validation_action_mse": 1.568345029312381e-14,
+    "validation_gaussian_kl": -1.260638260447422e-08,
+    "outcomes": [
+      {
+        "seed": 9000000,
+        "success": 1.0,
+        "episode_return": -2.0,
+        "final_distance": 0.03123705973731592
+      },
+      {
+        "seed": 9000001,
+        "success": 1.0,
+        "episode_return": -1.0,
+        "final_distance": 0.03603700379965008
+      },
+      {
+        "seed": 9000002,
+        "success": 1.0,
+        "episode_return": -2.0,
+        "final_distance": 0.03508961727705832
+      },
+      {
+        "seed": 9000003,
+        "success": 1.0,
+        "episode_return": -2.0,
+        "final_distance": 0.036641064596485334
+      },
+      {
+        "seed": 9000004,
+        "success": 1.0,
+        "episode_return": -2.0,
+        "final_distance": 0.030688547622681295
+      },
+      {
+        "seed": 9000005,
+        "success": 1.0,
+        "episode_return": -2.0,
+        "final_distance": 0.030637640572943606
+      },
+      {
+        "seed": 9000006,
+        "success": 1.0,
+        "episode_return": -2.0,
+        "final_distance": 0.03281895977756124
+      },
+      {
+        "seed": 9000007,
+        "success": 1.0,
+        "episode_return": -1.0,
+        "final_distance": 0.036056900019871156
+      },
+      {
+        "seed": 9000008,
+        "success": 1.0,
+        "episode_return": -2.0,
+        "final_distance": 0.03124682874054824
+      },
+      {
+        "seed": 9000009,
+        "success": 1.0,
+        "episode_return": -2.0,
+        "final_distance": 0.03206759987874658
+      },
+      {
+        "seed": 9000010,
+        "success": 1.0,
+        "episode_return": -1.0,
+        "final_distance": 0.035750803447288544
+      },
+      {
+        "seed": 9000011,
+        "success": 1.0,
+        "episode_return": -1.0,
+        "final_distance": 0.03695651196614677
+      },
+      {
+        "seed": 9000012,
+        "success": 1.0,
+        "episode_return": -3.0,
+        "final_distance": 0.03596403589755915
+      },
+      {
+        "seed": 9000013,
+        "success": 1.0,
+        "episode_return": -1.0,
+        "final_distance": 0.0349248355609551
+      },
+      {
+        "seed": 9000014,
+        "success": 1.0,
+        "episode_return": -3.0,
+        "final_distance": 0.036593474734719904
+      },
+      {
+        "seed": 9000015,
+        "success": 1.0,
+        "episode_return": -1.0,
+        "final_distance": 0.033327200523896525
+      },
+      {
+        "seed": 9000016,
+        "success": 1.0,
+        "episode_return": -2.0,
+        "final_distance": 0.03578775576208508
+      },
+      {
+        "seed": 9000017,
+        "success": 1.0,
+        "episode_return": -2.0,
+        "final_distance": 0.030177813138130477
+      },
+      {
+        "seed": 9000018,
+        "success": 1.0,
+        "episode_return": -2.0,
+        "final_distance": 0.035589663867529146
+      },
+      {
+        "seed": 9000019,
+        "success": 1.0,
+        "episode_return": -2.0,
+        "final_distance": 0.03263362449931842
+      }
+    ],
+    "teacher_normalized_action_mse": 1.568345029312381e-14,
+    "teacher_normalized_gaussian_kl": -1.260638260447422e-08,
+    "agreement_inputs": "policy_normalizer(raw_observations, raw_goals)",
+    "total_training_interactions": 30000,
+    "validation_collection_steps": 1000
+  },
+  {
+    "task": "reach",
+    "seed": 0,
+    "bits": 3,
+    "method": "ptq",
+    "evaluation_split": "development",
+    "checkpoint": "runs/distillation_kl_ablation/reach_seed0/w3/ptq.pt",
+    "checkpoint_sha256": "f1a7222e8e4a20e351cabf3d7093690292778e8d6c61930ce3b5aa62178b4fb1",
+    "teacher_steps": 30000,
+    "teacher_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5",
+    "bc_updates": 0,
+    "rl_steps": 0,
+    "collection_steps": 1000,
+    "episodes": 20,
+    "success_rate": 0.4,
+    "success_ci_low": 0.2,
+    "success_ci_high": 0.6,
+    "mean_return": -25.75,
+    "return_ci_low": -31.651249999999997,
+    "return_ci_high": -19.547500000000014,
+    "mean_final_distance": 0.05511970109315891,
+    "validation_action_mse": 0.3040274381637573,
+    "validation_gaussian_kl": 1467.7723388671875,
+    "outcomes": [
+      {
+        "seed": 9000000,
+        "success": 0.0,
+        "episode_return": -42.0,
+        "final_distance": 0.06170154043438176
+      },
+      {
+        "seed": 9000001,
+        "success": 0.0,
+        "episode_return": -32.0,
+        "final_distance": 0.05828314832970612
+      },
+      {
+        "seed": 9000002,
+        "success": 1.0,
+        "episode_return": -5.0,
+        "final_distance": 0.03365423003947062
+      },
+      {
+        "seed": 9000003,
+        "success": 0.0,
+        "episode_return": -36.0,
+        "final_distance": 0.06623460745687927
+      },
+      {
+        "seed": 9000004,
+        "success": 1.0,
+        "episode_return": -10.0,
+        "final_distance": 0.0314140175510054
+      },
+      {
+        "seed": 9000005,
+        "success": 0.0,
+        "episode_return": -47.0,
+        "final_distance": 0.10747129348026799
+      },
+      {
+        "seed": 9000006,
+        "success": 0.0,
+        "episode_return": -29.0,
+        "final_distance": 0.06635816917311119
+      },
+      {
+        "seed": 9000007,
+        "success": 1.0,
+        "episode_return": -26.0,
+        "final_distance": 0.03440631003422673
+      },
+      {
+        "seed": 9000008,
+        "success": 1.0,
+        "episode_return": -11.0,
+        "final_distance": 0.01704083993048307
+      },
+      {
+        "seed": 9000009,
+        "success": 1.0,
+        "episode_return": -20.0,
+        "final_distance": 0.047933524804305315
+      },
+      {
+        "seed": 9000010,
+        "success": 0.0,
+        "episode_return": -28.0,
+        "final_distance": 0.05999039557690209
+      },
+      {
+        "seed": 9000011,
+        "success": 1.0,
+        "episode_return": -5.0,
+        "final_distance": 0.028973193416396297
+      },
+      {
+        "seed": 9000012,
+        "success": 0.0,
+        "episode_return": -47.0,
+        "final_distance": 0.08546855600842683
+      },
+      {
+        "seed": 9000013,
+        "success": 1.0,
+        "episode_return": -7.0,
+        "final_distance": 0.04268769713609139
+      },
+      {
+        "seed": 9000014,
+        "success": 0.0,
+        "episode_return": -18.0,
+        "final_distance": 0.054655741058921056
+      },
+      {
+        "seed": 9000015,
+        "success": 0.0,
+        "episode_return": -24.0,
+        "final_distance": 0.07576905066626433
+      },
+      {
+        "seed": 9000016,
+        "success": 0.0,
+        "episode_return": -34.0,
+        "final_distance": 0.05498961861537249
+      },
+      {
+        "seed": 9000017,
+        "success": 1.0,
+        "episode_return": -12.0,
+        "final_distance": 0.04053314755064409
+      },
+      {
+        "seed": 9000018,
+        "success": 0.0,
+        "episode_return": -33.0,
+        "final_distance": 0.07106312218770705
+      },
+      {
+        "seed": 9000019,
+        "success": 0.0,
+        "episode_return": -49.0,
+        "final_distance": 0.06376581841261506
+      }
+    ],
+    "teacher_normalized_action_mse": 0.3040274381637573,
+    "teacher_normalized_gaussian_kl": 1467.7723388671875,
+    "agreement_inputs": "policy_normalizer(raw_observations, raw_goals)",
+    "total_training_interactions": 31000,
+    "validation_collection_steps": 1000
+  },
+  {
+    "task": "reach",
+    "seed": 0,
+    "bits": 3,
+    "method": "qat_scratch_historical",
+    "evaluation_split": "development",
+    "checkpoint": "runs/fetch_reach_fp32_qat_scratch_w3a3_seed0/checkpoint.pt",
+    "checkpoint_sha256": "a632e2f1277edc14a78279e27b6eabaf77373ef3f123d9fc29e1676d041ef502",
+    "teacher_steps": 0,
+    "teacher_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5",
+    "bc_updates": 0,
+    "rl_steps": 30000,
+    "collection_steps": 0,
+    "episodes": 20,
+    "success_rate": 0.2,
+    "success_ci_low": 0.05,
+    "success_ci_high": 0.4,
+    "mean_return": -34.2,
+    "return_ci_low": -39.65,
+    "return_ci_high": -28.898750000000007,
+    "mean_final_distance": 0.06847812299860725,
+    "validation_action_mse": 0.4288126826286316,
+    "validation_gaussian_kl": 53.567344665527344,
+    "outcomes": [
+      {
+        "seed": 9000000,
+        "success": 0.0,
+        "episode_return": -48.0,
+        "final_distance": 0.13087733473094218
+      },
+      {
+        "seed": 9000001,
+        "success": 0.0,
+        "episode_return": -30.0,
+        "final_distance": 0.07305699604293707
+      },
+      {
+        "seed": 9000002,
+        "success": 0.0,
+        "episode_return": -33.0,
+        "final_distance": 0.0747262322332901
+      },
+      {
+        "seed": 9000003,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.07212530664290324
+      },
+      {
+        "seed": 9000004,
+        "success": 0.0,
+        "episode_return": -30.0,
+        "final_distance": 0.05462438929619495
+      },
+      {
+        "seed": 9000005,
+        "success": 0.0,
+        "episode_return": -49.0,
+        "final_distance": 0.09311936167050781
+      },
+      {
+        "seed": 9000006,
+        "success": 0.0,
+        "episode_return": -47.0,
+        "final_distance": 0.07370416262220823
+      },
+      {
+        "seed": 9000007,
+        "success": 0.0,
+        "episode_return": -28.0,
+        "final_distance": 0.054780285363962886
+      },
+      {
+        "seed": 9000008,
+        "success": 1.0,
+        "episode_return": -12.0,
+        "final_distance": 0.043825560657731605
+      },
+      {
+        "seed": 9000009,
+        "success": 0.0,
+        "episode_return": -36.0,
+        "final_distance": 0.09312477169565368
+      },
+      {
+        "seed": 9000010,
+        "success": 0.0,
+        "episode_return": -24.0,
+        "final_distance": 0.06216517745160116
+      },
+      {
+        "seed": 9000011,
+        "success": 1.0,
+        "episode_return": -21.0,
+        "final_distance": 0.03482651978857089
+      },
+      {
+        "seed": 9000012,
+        "success": 0.0,
+        "episode_return": -27.0,
+        "final_distance": 0.05912051403854551
+      },
+      {
+        "seed": 9000013,
+        "success": 0.0,
+        "episode_return": -32.0,
+        "final_distance": 0.055830183868208656
+      },
+      {
+        "seed": 9000014,
+        "success": 1.0,
+        "episode_return": -12.0,
+        "final_distance": 0.03983950114868325
+      },
+      {
+        "seed": 9000015,
+        "success": 0.0,
+        "episode_return": -45.0,
+        "final_distance": 0.06837945762943226
+      },
+      {
+        "seed": 9000016,
+        "success": 0.0,
+        "episode_return": -48.0,
+        "final_distance": 0.09627557776947152
+      },
+      {
+        "seed": 9000017,
+        "success": 1.0,
+        "episode_return": -22.0,
+        "final_distance": 0.04242873058161702
+      },
+      {
+        "seed": 9000018,
+        "success": 0.0,
+        "episode_return": -41.0,
+        "final_distance": 0.0810432212119394
+      },
+      {
+        "seed": 9000019,
+        "success": 0.0,
+        "episode_return": -49.0,
+        "final_distance": 0.06568917552774371
+      }
+    ],
+    "teacher_normalized_action_mse": 0.4422762393951416,
+    "teacher_normalized_gaussian_kl": 54.8416633605957,
+    "agreement_inputs": "policy_normalizer(raw_observations, raw_goals)",
+    "total_training_interactions": 30000,
+    "validation_collection_steps": 1000
+  },
+  {
+    "task": "reach",
+    "seed": 0,
+    "bits": 3,
+    "method": "qat_finetune_historical",
+    "evaluation_split": "development",
+    "checkpoint": "runs/fetch_reach_fp32_qat_finetune_w3a3_seed0/checkpoint.pt",
+    "checkpoint_sha256": "a99b99b2bd5389f2bb05cb6d7ed204b42bbe8d27084c97fe6d306190942c8a93",
+    "teacher_steps": 30000,
+    "teacher_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5",
+    "bc_updates": 0,
+    "rl_steps": 10000,
+    "collection_steps": 0,
+    "episodes": 20,
+    "success_rate": 0.7,
+    "success_ci_low": 0.5,
+    "success_ci_high": 0.9,
+    "mean_return": -21.65,
+    "return_ci_low": -27.25,
+    "return_ci_high": -16.198750000000008,
+    "mean_final_distance": 0.042526685862865246,
+    "validation_action_mse": 0.39098137617111206,
+    "validation_gaussian_kl": 115480.9609375,
+    "outcomes": [
+      {
+        "seed": 9000000,
+        "success": 1.0,
+        "episode_return": -16.0,
+        "final_distance": 0.016784346994017093
+      },
+      {
+        "seed": 9000001,
+        "success": 1.0,
+        "episode_return": -38.0,
+        "final_distance": 0.041868223346447894
+      },
+      {
+        "seed": 9000002,
+        "success": 0.0,
+        "episode_return": -37.0,
+        "final_distance": 0.07135045371353477
+      },
+      {
+        "seed": 9000003,
+        "success": 1.0,
+        "episode_return": -26.0,
+        "final_distance": 0.014549974432827044
+      },
+      {
+        "seed": 9000004,
+        "success": 1.0,
+        "episode_return": -2.0,
+        "final_distance": 0.03337592960975852
+      },
+      {
+        "seed": 9000005,
+        "success": 1.0,
+        "episode_return": -5.0,
+        "final_distance": 0.033323558473447805
+      },
+      {
+        "seed": 9000006,
+        "success": 0.0,
+        "episode_return": -35.0,
+        "final_distance": 0.07347038481510516
+      },
+      {
+        "seed": 9000007,
+        "success": 1.0,
+        "episode_return": -4.0,
+        "final_distance": 0.02296664381672624
+      },
+      {
+        "seed": 9000008,
+        "success": 1.0,
+        "episode_return": -14.0,
+        "final_distance": 0.03296156611371514
+      },
+      {
+        "seed": 9000009,
+        "success": 1.0,
+        "episode_return": -18.0,
+        "final_distance": 0.030325212948228642
+      },
+      {
+        "seed": 9000010,
+        "success": 1.0,
+        "episode_return": -22.0,
+        "final_distance": 0.03349242824791143
+      },
+      {
+        "seed": 9000011,
+        "success": 0.0,
+        "episode_return": -48.0,
+        "final_distance": 0.07492606380312272
+      },
+      {
+        "seed": 9000012,
+        "success": 1.0,
+        "episode_return": -9.0,
+        "final_distance": 0.024836718297325103
+      },
+      {
+        "seed": 9000013,
+        "success": 0.0,
+        "episode_return": -23.0,
+        "final_distance": 0.05366462444097089
+      },
+      {
+        "seed": 9000014,
+        "success": 0.0,
+        "episode_return": -38.0,
+        "final_distance": 0.06921515794780925
+      },
+      {
+        "seed": 9000015,
+        "success": 1.0,
+        "episode_return": -23.0,
+        "final_distance": 0.036096933935846905
+      },
+      {
+        "seed": 9000016,
+        "success": 1.0,
+        "episode_return": -2.0,
+        "final_distance": 0.035517269742939526
+      },
+      {
+        "seed": 9000017,
+        "success": 1.0,
+        "episode_return": -27.0,
+        "final_distance": 0.037435703637029596
+      },
+      {
+        "seed": 9000018,
+        "success": 1.0,
+        "episode_return": -22.0,
+        "final_distance": 0.04997983576412989
+      },
+      {
+        "seed": 9000019,
+        "success": 0.0,
+        "episode_return": -24.0,
+        "final_distance": 0.06439268717641126
+      }
+    ],
+    "teacher_normalized_action_mse": 0.4052988588809967,
+    "teacher_normalized_gaussian_kl": 97895.5234375,
+    "agreement_inputs": "policy_normalizer(raw_observations, raw_goals)",
+    "total_training_interactions": 40000,
+    "validation_collection_steps": 1000
+  },
+  {
+    "task": "reach",
+    "seed": 0,
+    "bits": 3,
+    "method": "kd",
+    "evaluation_split": "development",
+    "checkpoint": "runs/distillation_kl_ablation/reach_seed0/w3/bc/checkpoint.pt",
+    "checkpoint_sha256": "be58fa8323e51e5408bd75d6a73ec00455cbbb38439105db6e17ec388b6f75b2",
+    "teacher_steps": 30000,
+    "teacher_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5",
+    "bc_updates": 500,
+    "rl_steps": 0,
+    "collection_steps": 1000,
+    "stage_wall_seconds": 1.1347346669062972,
+    "episodes": 20,
+    "success_rate": 0.5,
+    "success_ci_low": 0.3,
+    "success_ci_high": 0.7,
+    "mean_return": -25.5,
+    "return_ci_low": -33.1,
+    "return_ci_high": -17.79875000000001,
+    "mean_final_distance": 0.09932999256097233,
+    "validation_action_mse": 0.20065388083457947,
+    "validation_gaussian_kl": 20.1227970123291,
+    "outcomes": [
+      {
+        "seed": 9000000,
+        "success": 1.0,
+        "episode_return": -36.0,
+        "final_distance": 0.04880456768802032
+      },
+      {
+        "seed": 9000001,
+        "success": 0.0,
+        "episode_return": -41.0,
+        "final_distance": 0.06960345790623305
+      },
+      {
+        "seed": 9000002,
+        "success": 0.0,
+        "episode_return": -42.0,
+        "final_distance": 0.05399386588122291
+      },
+      {
+        "seed": 9000003,
+        "success": 0.0,
+        "episode_return": -33.0,
+        "final_distance": 0.057537035711050996
+      },
+      {
+        "seed": 9000004,
+        "success": 1.0,
+        "episode_return": -7.0,
+        "final_distance": 0.03854606245371315
+      },
+      {
+        "seed": 9000005,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 1.064048248677016
+      },
+      {
+        "seed": 9000006,
+        "success": 1.0,
+        "episode_return": -5.0,
+        "final_distance": 0.01855692446509291
+      },
+      {
+        "seed": 9000007,
+        "success": 1.0,
+        "episode_return": -5.0,
+        "final_distance": 0.04310377679732624
+      },
+      {
+        "seed": 9000008,
+        "success": 1.0,
+        "episode_return": -4.0,
+        "final_distance": 0.0176491065276188
+      },
+      {
+        "seed": 9000009,
+        "success": 0.0,
+        "episode_return": -47.0,
+        "final_distance": 0.053481014251529325
+      },
+      {
+        "seed": 9000010,
+        "success": 0.0,
+        "episode_return": -27.0,
+        "final_distance": 0.05682396117381641
+      },
+      {
+        "seed": 9000011,
+        "success": 1.0,
+        "episode_return": -14.0,
+        "final_distance": 0.03885743435120106
+      },
+      {
+        "seed": 9000012,
+        "success": 0.0,
+        "episode_return": -44.0,
+        "final_distance": 0.06745338766739412
+      },
+      {
+        "seed": 9000013,
+        "success": 1.0,
+        "episode_return": -1.0,
+        "final_distance": 0.023989515455462067
+      },
+      {
+        "seed": 9000014,
+        "success": 1.0,
+        "episode_return": -20.0,
+        "final_distance": 0.03163520382716826
+      },
+      {
+        "seed": 9000015,
+        "success": 1.0,
+        "episode_return": -5.0,
+        "final_distance": 0.03238169395423451
+      },
+      {
+        "seed": 9000016,
+        "success": 0.0,
+        "episode_return": -10.0,
+        "final_distance": 0.06097856430925432
+      },
+      {
+        "seed": 9000017,
+        "success": 1.0,
+        "episode_return": -23.0,
+        "final_distance": 0.0497140688801351
+      },
+      {
+        "seed": 9000018,
+        "success": 0.0,
+        "episode_return": -48.0,
+        "final_distance": 0.061609364888601484
+      },
+      {
+        "seed": 9000019,
+        "success": 0.0,
+        "episode_return": -48.0,
+        "final_distance": 0.0978325963533555
+      }
+    ],
+    "teacher_normalized_action_mse": 0.20065388083457947,
+    "teacher_normalized_gaussian_kl": 20.1227970123291,
+    "agreement_inputs": "policy_normalizer(raw_observations, raw_goals)",
+    "total_training_interactions": 31000,
+    "validation_collection_steps": 1000
+  },
+  {
+    "task": "reach",
+    "seed": 0,
+    "bits": 3,
+    "method": "qat_matched",
+    "evaluation_split": "development",
+    "checkpoint": "runs/distillation_kl_ablation/reach_seed0/w3/qat_matched_seed0/checkpoint.pt",
+    "checkpoint_sha256": "95dd5b234f1cc72575d1d14d34264dcaabab877478da0de352cd96e8f0d5407a",
+    "teacher_steps": 30000,
+    "teacher_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5",
+    "bc_updates": 0,
+    "rl_steps": 1000,
+    "collection_steps": 1000,
+    "stage_wall_seconds": 6.0,
+    "episodes": 20,
+    "success_rate": 0.45,
+    "success_ci_low": 0.25,
+    "success_ci_high": 0.65,
+    "mean_return": -28.6,
+    "return_ci_low": -34.85,
+    "return_ci_high": -21.7,
+    "mean_final_distance": 0.054818342141338516,
+    "validation_action_mse": 0.2806980013847351,
+    "validation_gaussian_kl": 737.9004516601562,
+    "outcomes": [
+      {
+        "seed": 9000000,
+        "success": 0.0,
+        "episode_return": -41.0,
+        "final_distance": 0.07630335829387057
+      },
+      {
+        "seed": 9000001,
+        "success": 0.0,
+        "episode_return": -33.0,
+        "final_distance": 0.06535052862915532
+      },
+      {
+        "seed": 9000002,
+        "success": 0.0,
+        "episode_return": -40.0,
+        "final_distance": 0.07827569875638145
+      },
+      {
+        "seed": 9000003,
+        "success": 0.0,
+        "episode_return": -31.0,
+        "final_distance": 0.06798327734550799
+      },
+      {
+        "seed": 9000004,
+        "success": 1.0,
+        "episode_return": -2.0,
+        "final_distance": 0.026964928159346997
+      },
+      {
+        "seed": 9000005,
+        "success": 1.0,
+        "episode_return": -37.0,
+        "final_distance": 0.04257628409030634
+      },
+      {
+        "seed": 9000006,
+        "success": 0.0,
+        "episode_return": -26.0,
+        "final_distance": 0.06618432290114254
+      },
+      {
+        "seed": 9000007,
+        "success": 1.0,
+        "episode_return": -18.0,
+        "final_distance": 0.03618593404109946
+      },
+      {
+        "seed": 9000008,
+        "success": 0.0,
+        "episode_return": -8.0,
+        "final_distance": 0.05923534623174892
+      },
+      {
+        "seed": 9000009,
+        "success": 0.0,
+        "episode_return": -46.0,
+        "final_distance": 0.07812978118332617
+      },
+      {
+        "seed": 9000010,
+        "success": 1.0,
+        "episode_return": -34.0,
+        "final_distance": 0.04927560716336821
+      },
+      {
+        "seed": 9000011,
+        "success": 0.0,
+        "episode_return": -33.0,
+        "final_distance": 0.06333414782965292
+      },
+      {
+        "seed": 9000012,
+        "success": 1.0,
+        "episode_return": -22.0,
+        "final_distance": 0.026589603342539722
+      },
+      {
+        "seed": 9000013,
+        "success": 1.0,
+        "episode_return": -2.0,
+        "final_distance": 0.0406774887202743
+      },
+      {
+        "seed": 9000014,
+        "success": 0.0,
+        "episode_return": -41.0,
+        "final_distance": 0.06199808016669566
+      },
+      {
+        "seed": 9000015,
+        "success": 1.0,
+        "episode_return": -1.0,
+        "final_distance": 0.01809098134075733
+      },
+      {
+        "seed": 9000016,
+        "success": 1.0,
+        "episode_return": -38.0,
+        "final_distance": 0.037469320449379784
+      },
+      {
+        "seed": 9000017,
+        "success": 1.0,
+        "episode_return": -23.0,
+        "final_distance": 0.04083448205551653
+      },
+      {
+        "seed": 9000018,
+        "success": 0.0,
+        "episode_return": -47.0,
+        "final_distance": 0.0575471496588574
+      },
+      {
+        "seed": 9000019,
+        "success": 0.0,
+        "episode_return": -49.0,
+        "final_distance": 0.10336052246784266
+      }
+    ],
+    "teacher_normalized_action_mse": 0.27939605712890625,
+    "teacher_normalized_gaussian_kl": 736.5286865234375,
+    "agreement_inputs": "policy_normalizer(raw_observations, raw_goals)",
+    "total_training_interactions": 32000,
+    "validation_collection_steps": 1000
+  },
+  {
+    "task": "reach",
+    "seed": 0,
+    "bits": 3,
+    "method": "qat_adaptive",
+    "evaluation_split": "development",
+    "checkpoint": "runs/distillation_kl_ablation/reach_seed0/w3/qat_adaptive_seed0/checkpoint.pt",
+    "checkpoint_sha256": "0ae46fc8a52418981cfdab5a1e3c58cecd65c3fc961ed3b9caed07f35a384276",
+    "teacher_steps": 30000,
+    "teacher_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5",
+    "bc_updates": 0,
+    "rl_steps": 1000,
+    "collection_steps": 1000,
+    "stage_wall_seconds": 7.63,
+    "episodes": 20,
+    "success_rate": 0.65,
+    "success_ci_low": 0.45,
+    "success_ci_high": 0.85,
+    "mean_return": -29.8,
+    "return_ci_low": -36.00125,
+    "return_ci_high": -23.698750000000008,
+    "mean_final_distance": 0.05050817826767658,
+    "validation_action_mse": 0.28561070561408997,
+    "validation_gaussian_kl": 1724.8873291015625,
+    "outcomes": [
+      {
+        "seed": 9000000,
+        "success": 1.0,
+        "episode_return": -43.0,
+        "final_distance": 0.047155099680353765
+      },
+      {
+        "seed": 9000001,
+        "success": 1.0,
+        "episode_return": -25.0,
+        "final_distance": 0.04859248855972818
+      },
+      {
+        "seed": 9000002,
+        "success": 0.0,
+        "episode_return": -44.0,
+        "final_distance": 0.06729392508759917
+      },
+      {
+        "seed": 9000003,
+        "success": 1.0,
+        "episode_return": -25.0,
+        "final_distance": 0.04806537129149767
+      },
+      {
+        "seed": 9000004,
+        "success": 1.0,
+        "episode_return": -34.0,
+        "final_distance": 0.049930321203311596
+      },
+      {
+        "seed": 9000005,
+        "success": 1.0,
+        "episode_return": -8.0,
+        "final_distance": 0.012887322074790769
+      },
+      {
+        "seed": 9000006,
+        "success": 0.0,
+        "episode_return": -35.0,
+        "final_distance": 0.0727373007746001
+      },
+      {
+        "seed": 9000007,
+        "success": 1.0,
+        "episode_return": -11.0,
+        "final_distance": 0.017987708351856733
+      },
+      {
+        "seed": 9000008,
+        "success": 1.0,
+        "episode_return": -26.0,
+        "final_distance": 0.037687849481813744
+      },
+      {
+        "seed": 9000009,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.06792996491606836
+      },
+      {
+        "seed": 9000010,
+        "success": 1.0,
+        "episode_return": -16.0,
+        "final_distance": 0.03892820425418975
+      },
+      {
+        "seed": 9000011,
+        "success": 1.0,
+        "episode_return": -28.0,
+        "final_distance": 0.04571627562355014
+      },
+      {
+        "seed": 9000012,
+        "success": 0.0,
+        "episode_return": -40.0,
+        "final_distance": 0.05551270761583502
+      },
+      {
+        "seed": 9000013,
+        "success": 0.0,
+        "episode_return": -46.0,
+        "final_distance": 0.07580225315273223
+      },
+      {
+        "seed": 9000014,
+        "success": 1.0,
+        "episode_return": -19.0,
+        "final_distance": 0.029276379118376224
+      },
+      {
+        "seed": 9000015,
+        "success": 1.0,
+        "episode_return": -21.0,
+        "final_distance": 0.04757125022374794
+      },
+      {
+        "seed": 9000016,
+        "success": 1.0,
+        "episode_return": -22.0,
+        "final_distance": 0.04817842908249197
+      },
+      {
+        "seed": 9000017,
+        "success": 1.0,
+        "episode_return": -3.0,
+        "final_distance": 0.02190938404061289
+      },
+      {
+        "seed": 9000018,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.09572428583433076
+      },
+      {
+        "seed": 9000019,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.08127704498604471
+      }
+    ],
+    "teacher_normalized_action_mse": 0.2831821143627167,
+    "teacher_normalized_gaussian_kl": 1771.322265625,
+    "agreement_inputs": "policy_normalizer(raw_observations, raw_goals)",
+    "total_training_interactions": 32000,
+    "validation_collection_steps": 1000
+  },
+  {
+    "task": "reach",
+    "seed": 0,
+    "bits": 3,
+    "method": "kd_rl",
+    "evaluation_split": "development",
+    "checkpoint": "runs/distillation_kl_ablation/reach_seed0/w3/kd_rl_seed0/checkpoint.pt",
+    "checkpoint_sha256": "321f671dff63d7c293757c598393571486b2dd77e312f1f7133af74bcc7a6d6b",
+    "teacher_steps": 30000,
+    "teacher_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5",
+    "bc_updates": 500,
+    "rl_steps": 1000,
+    "collection_steps": 1000,
+    "stage_wall_seconds": 6.92,
+    "episodes": 20,
+    "success_rate": 0.4,
+    "success_ci_low": 0.2,
+    "success_ci_high": 0.6,
+    "mean_return": -30.9,
+    "return_ci_low": -37.4,
+    "return_ci_high": -23.8,
+    "mean_final_distance": 0.056107943317753886,
+    "validation_action_mse": 0.23498494923114777,
+    "validation_gaussian_kl": 66.56777954101562,
+    "outcomes": [
+      {
+        "seed": 9000000,
+        "success": 0.0,
+        "episode_return": -39.0,
+        "final_distance": 0.06468676184398135
+      },
+      {
+        "seed": 9000001,
+        "success": 0.0,
+        "episode_return": -48.0,
+        "final_distance": 0.06131021484299759
+      },
+      {
+        "seed": 9000002,
+        "success": 0.0,
+        "episode_return": -45.0,
+        "final_distance": 0.07952496592388719
+      },
+      {
+        "seed": 9000003,
+        "success": 1.0,
+        "episode_return": -6.0,
+        "final_distance": 0.020672538727293386
+      },
+      {
+        "seed": 9000004,
+        "success": 0.0,
+        "episode_return": -47.0,
+        "final_distance": 0.08798010078318261
+      },
+      {
+        "seed": 9000005,
+        "success": 0.0,
+        "episode_return": -47.0,
+        "final_distance": 0.0557957304570113
+      },
+      {
+        "seed": 9000006,
+        "success": 0.0,
+        "episode_return": -31.0,
+        "final_distance": 0.052681771387143625
+      },
+      {
+        "seed": 9000007,
+        "success": 1.0,
+        "episode_return": -36.0,
+        "final_distance": 0.039099759642491023
+      },
+      {
+        "seed": 9000008,
+        "success": 0.0,
+        "episode_return": -26.0,
+        "final_distance": 0.05151011723830882
+      },
+      {
+        "seed": 9000009,
+        "success": 0.0,
+        "episode_return": -41.0,
+        "final_distance": 0.058780201316761205
+      },
+      {
+        "seed": 9000010,
+        "success": 0.0,
+        "episode_return": -48.0,
+        "final_distance": 0.058513264252508225
+      },
+      {
+        "seed": 9000011,
+        "success": 0.0,
+        "episode_return": -27.0,
+        "final_distance": 0.06974454808912062
+      },
+      {
+        "seed": 9000012,
+        "success": 0.0,
+        "episode_return": -46.0,
+        "final_distance": 0.08814292651893008
+      },
+      {
+        "seed": 9000013,
+        "success": 1.0,
+        "episode_return": -29.0,
+        "final_distance": 0.04837636531182824
+      },
+      {
+        "seed": 9000014,
+        "success": 1.0,
+        "episode_return": -24.0,
+        "final_distance": 0.03822883023020653
+      },
+      {
+        "seed": 9000015,
+        "success": 1.0,
+        "episode_return": -5.0,
+        "final_distance": 0.025888364216854684
+      },
+      {
+        "seed": 9000016,
+        "success": 1.0,
+        "episode_return": -13.0,
+        "final_distance": 0.03673899737944811
+      },
+      {
+        "seed": 9000017,
+        "success": 1.0,
+        "episode_return": -2.0,
+        "final_distance": 0.039406187544074454
+      },
+      {
+        "seed": 9000018,
+        "success": 0.0,
+        "episode_return": -48.0,
+        "final_distance": 0.10598218277801438
+      },
+      {
+        "seed": 9000019,
+        "success": 1.0,
+        "episode_return": -10.0,
+        "final_distance": 0.03909503787103432
+      }
+    ],
+    "teacher_normalized_action_mse": 0.23472990095615387,
+    "teacher_normalized_gaussian_kl": 66.91275024414062,
+    "agreement_inputs": "policy_normalizer(raw_observations, raw_goals)",
+    "total_training_interactions": 32000,
+    "validation_collection_steps": 1000
+  },
+  {
+    "task": "push",
+    "seed": 0,
+    "bits": 32,
+    "method": "fp32",
+    "evaluation_split": "development",
+    "checkpoint": "runs/fetch_push_fp32_seed0/checkpoint.pt",
+    "checkpoint_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9",
+    "teacher_steps": 1000000,
+    "teacher_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9",
+    "bc_updates": 0,
+    "rl_steps": 0,
+    "collection_steps": 0,
+    "episodes": 20,
+    "success_rate": 1.0,
+    "success_ci_low": 1.0,
+    "success_ci_high": 1.0,
+    "mean_return": -8.1,
+    "return_ci_low": -10.0,
+    "return_ci_high": -6.2,
+    "mean_final_distance": 0.022130643492094496,
+    "validation_action_mse": 4.846817391879199e-13,
+    "validation_gaussian_kl": -9.506941012205061e-09,
+    "outcomes": [
+      {
+        "seed": 9000000,
+        "success": 1.0,
+        "episode_return": -9.0,
+        "final_distance": 0.00587133329276001
+      },
+      {
+        "seed": 9000001,
+        "success": 1.0,
+        "episode_return": -8.0,
+        "final_distance": 0.02233153998454426
+      },
+      {
+        "seed": 9000002,
+        "success": 1.0,
+        "episode_return": -12.0,
+        "final_distance": 0.03390326859139281
+      },
+      {
+        "seed": 9000003,
+        "success": 1.0,
+        "episode_return": -8.0,
+        "final_distance": 0.02961338354116741
+      },
+      {
+        "seed": 9000004,
+        "success": 1.0,
+        "episode_return": -7.0,
+        "final_distance": 0.00762489018522047
+      },
+      {
+        "seed": 9000005,
+        "success": 1.0,
+        "episode_return": -7.0,
+        "final_distance": 0.01294496526130167
+      },
+      {
+        "seed": 9000006,
+        "success": 1.0,
+        "episode_return": -14.0,
+        "final_distance": 0.018807715131402475
+      },
+      {
+        "seed": 9000007,
+        "success": 1.0,
+        "episode_return": -19.0,
+        "final_distance": 0.027534283529390496
+      },
+      {
+        "seed": 9000008,
+        "success": 1.0,
+        "episode_return": -6.0,
+        "final_distance": 0.024171844642751506
+      },
+      {
+        "seed": 9000009,
+        "success": 1.0,
+        "episode_return": -4.0,
+        "final_distance": 0.031548383940625625
+      },
+      {
+        "seed": 9000010,
+        "success": 1.0,
+        "episode_return": -5.0,
+        "final_distance": 0.024125679652171984
+      },
+      {
+        "seed": 9000011,
+        "success": 1.0,
+        "episode_return": -5.0,
+        "final_distance": 0.02444120699053544
+      },
+      {
+        "seed": 9000012,
+        "success": 1.0,
+        "episode_return": -6.0,
+        "final_distance": 0.009467125069789133
+      },
+      {
+        "seed": 9000013,
+        "success": 1.0,
+        "episode_return": -4.0,
+        "final_distance": 0.032632840257412116
+      },
+      {
+        "seed": 9000014,
+        "success": 1.0,
+        "episode_return": 0.0,
+        "final_distance": 0.027433490856655078
+      },
+      {
+        "seed": 9000015,
+        "success": 1.0,
+        "episode_return": -10.0,
+        "final_distance": 0.01475745224969725
+      },
+      {
+        "seed": 9000016,
+        "success": 1.0,
+        "episode_return": -17.0,
+        "final_distance": 0.03733522642259255
+      },
+      {
+        "seed": 9000017,
+        "success": 1.0,
+        "episode_return": -7.0,
+        "final_distance": 0.01920132324948504
+      },
+      {
+        "seed": 9000018,
+        "success": 1.0,
+        "episode_return": -7.0,
+        "final_distance": 0.018256177029338724
+      },
+      {
+        "seed": 9000019,
+        "success": 1.0,
+        "episode_return": -7.0,
+        "final_distance": 0.020610739963655877
+      }
+    ],
+    "teacher_normalized_action_mse": 4.846817391879199e-13,
+    "teacher_normalized_gaussian_kl": -9.506941012205061e-09,
+    "agreement_inputs": "policy_normalizer(raw_observations, raw_goals)",
+    "total_training_interactions": 1000000,
+    "validation_collection_steps": 1000
+  },
+  {
+    "task": "push",
+    "seed": 0,
+    "bits": 4,
+    "method": "ptq",
+    "evaluation_split": "development",
+    "checkpoint": "runs/distillation_kl_ablation/push_seed0/w4/ptq.pt",
+    "checkpoint_sha256": "19312a3b3e4faa3091f5d81c5e00b162562ee59205c8f42680ce502a8645f1d7",
+    "teacher_steps": 1000000,
+    "teacher_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9",
+    "bc_updates": 0,
+    "rl_steps": 0,
+    "collection_steps": 1000,
+    "episodes": 20,
+    "success_rate": 0.3,
+    "success_ci_low": 0.1,
+    "success_ci_high": 0.5,
+    "mean_return": -40.55,
+    "return_ci_low": -46.25,
+    "return_ci_high": -33.99875000000001,
+    "mean_final_distance": 0.1617380937110377,
+    "validation_action_mse": 0.7588388323783875,
+    "validation_gaussian_kl": 3309.514404296875,
+    "outcomes": [
+      {
+        "seed": 9000000,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.11956272189693376
+      },
+      {
+        "seed": 9000001,
+        "success": 1.0,
+        "episode_return": -33.0,
+        "final_distance": 0.03821564351924011
+      },
+      {
+        "seed": 9000002,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.097325052204618
+      },
+      {
+        "seed": 9000003,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.09434185588894163
+      },
+      {
+        "seed": 9000004,
+        "success": 1.0,
+        "episode_return": -32.0,
+        "final_distance": 0.019792092559582343
+      },
+      {
+        "seed": 9000005,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.09744878875841118
+      },
+      {
+        "seed": 9000006,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.39347339528078756
+      },
+      {
+        "seed": 9000007,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.26323981708976874
+      },
+      {
+        "seed": 9000008,
+        "success": 1.0,
+        "episode_return": -36.0,
+        "final_distance": 0.045157466376853105
+      },
+      {
+        "seed": 9000009,
+        "success": 0.0,
+        "episode_return": -43.0,
+        "final_distance": 0.05710493655358657
+      },
+      {
+        "seed": 9000010,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.11548728154280968
+      },
+      {
+        "seed": 9000011,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.06464833592705047
+      },
+      {
+        "seed": 9000012,
+        "success": 1.0,
+        "episode_return": -23.0,
+        "final_distance": 0.04385604081138813
+      },
+      {
+        "seed": 9000013,
+        "success": 0.0,
+        "episode_return": -49.0,
+        "final_distance": 0.5517927299832875
+      },
+      {
+        "seed": 9000014,
+        "success": 1.0,
+        "episode_return": 0.0,
+        "final_distance": 0.03895237884970901
+      },
+      {
+        "seed": 9000015,
+        "success": 1.0,
+        "episode_return": -10.0,
+        "final_distance": 0.041541475451265554
+      },
+      {
+        "seed": 9000016,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.2403207398285896
+      },
+      {
+        "seed": 9000017,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.18175840847899785
+      },
+      {
+        "seed": 9000018,
+        "success": 0.0,
+        "episode_return": -35.0,
+        "final_distance": 0.5380678298614937
+      },
+      {
+        "seed": 9000019,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.19267488335743926
+      }
+    ],
+    "teacher_normalized_action_mse": 0.7588388323783875,
+    "teacher_normalized_gaussian_kl": 3309.514404296875,
+    "agreement_inputs": "policy_normalizer(raw_observations, raw_goals)",
+    "total_training_interactions": 1001000,
+    "validation_collection_steps": 1000
+  },
+  {
+    "task": "push",
+    "seed": 0,
+    "bits": 4,
+    "method": "qat_scratch_historical",
+    "evaluation_split": "development",
+    "checkpoint": "runs/fetch_push_fp32_qat_scratch_w4a4_seed0/checkpoint.pt",
+    "checkpoint_sha256": "a53edbafa7d5d93cc2a95fcc4082cd8666c0b17d155508ae346c2774b1c27356",
+    "teacher_steps": 0,
+    "teacher_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9",
+    "bc_updates": 0,
+    "rl_steps": 1000000,
+    "collection_steps": 0,
+    "episodes": 20,
+    "success_rate": 0.3,
+    "success_ci_low": 0.1,
+    "success_ci_high": 0.5,
+    "mean_return": -38.75,
+    "return_ci_low": -46.15,
+    "return_ci_high": -30.198750000000008,
+    "mean_final_distance": 0.12186579235453017,
+    "validation_action_mse": 0.617434024810791,
+    "validation_gaussian_kl": 47.13845443725586,
+    "outcomes": [
+      {
+        "seed": 9000000,
+        "success": 1.0,
+        "episode_return": -10.0,
+        "final_distance": 0.02369540226461716
+      },
+      {
+        "seed": 9000001,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.1414435945411688
+      },
+      {
+        "seed": 9000002,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.08893299456236967
+      },
+      {
+        "seed": 9000003,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.06380244730688897
+      },
+      {
+        "seed": 9000004,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.1807758493346731
+      },
+      {
+        "seed": 9000005,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.1593981479990851
+      },
+      {
+        "seed": 9000006,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.08609523911200745
+      },
+      {
+        "seed": 9000007,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.23873575132097183
+      },
+      {
+        "seed": 9000008,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.13129791277647768
+      },
+      {
+        "seed": 9000009,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.05125250400799574
+      },
+      {
+        "seed": 9000010,
+        "success": 0.0,
+        "episode_return": -49.0,
+        "final_distance": 0.24734293259511292
+      },
+      {
+        "seed": 9000011,
+        "success": 1.0,
+        "episode_return": -21.0,
+        "final_distance": 0.04652455800460558
+      },
+      {
+        "seed": 9000012,
+        "success": 1.0,
+        "episode_return": -11.0,
+        "final_distance": 0.04839191861744851
+      },
+      {
+        "seed": 9000013,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.10539188094113233
+      },
+      {
+        "seed": 9000014,
+        "success": 1.0,
+        "episode_return": 0.0,
+        "final_distance": 0.021029082341435117
+      },
+      {
+        "seed": 9000015,
+        "success": 1.0,
+        "episode_return": -22.0,
+        "final_distance": 0.04852795950691312
+      },
+      {
+        "seed": 9000016,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.5828699446963188
+      },
+      {
+        "seed": 9000017,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.05961861388589815
+      },
+      {
+        "seed": 9000018,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.0705534413464109
+      },
+      {
+        "seed": 9000019,
+        "success": 1.0,
+        "episode_return": -12.0,
+        "final_distance": 0.041635671929072714
+      }
+    ],
+    "teacher_normalized_action_mse": 0.617063581943512,
+    "teacher_normalized_gaussian_kl": 104.134033203125,
+    "agreement_inputs": "policy_normalizer(raw_observations, raw_goals)",
+    "total_training_interactions": 1000000,
+    "validation_collection_steps": 1000
+  },
+  {
+    "task": "push",
+    "seed": 0,
+    "bits": 4,
+    "method": "qat_finetune_historical",
+    "evaluation_split": "development",
+    "checkpoint": "runs/fetch_push_fp32_qat_finetune_w4a4_seed0/checkpoint.pt",
+    "checkpoint_sha256": "96124b3e8a68f5187e144ae1809d143ec203f0c1811d393639e94c9204e48122",
+    "teacher_steps": 1000000,
+    "teacher_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9",
+    "bc_updates": 0,
+    "rl_steps": 100000,
+    "collection_steps": 0,
+    "episodes": 20,
+    "success_rate": 0.2,
+    "success_ci_low": 0.05,
+    "success_ci_high": 0.4,
+    "mean_return": -41.7,
+    "return_ci_low": -48.15,
+    "return_ci_high": -33.55,
+    "mean_final_distance": 0.12863901468083241,
+    "validation_action_mse": 1.2290964126586914,
+    "validation_gaussian_kl": 3522771288064.0,
+    "outcomes": [
+      {
+        "seed": 9000000,
+        "success": 1.0,
+        "episode_return": -13.0,
+        "final_distance": 0.042082223791732376
+      },
+      {
+        "seed": 9000001,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.1419706989858629
+      },
+      {
+        "seed": 9000002,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.057531073957337635
+      },
+      {
+        "seed": 9000003,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.18922308490285067
+      },
+      {
+        "seed": 9000004,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.09698001712874324
+      },
+      {
+        "seed": 9000005,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.07990430418668638
+      },
+      {
+        "seed": 9000006,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.11142029120007944
+      },
+      {
+        "seed": 9000007,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.17339682198687537
+      },
+      {
+        "seed": 9000008,
+        "success": 1.0,
+        "episode_return": -25.0,
+        "final_distance": 0.04621859833786076
+      },
+      {
+        "seed": 9000009,
+        "success": 1.0,
+        "episode_return": -4.0,
+        "final_distance": 0.03212504231144568
+      },
+      {
+        "seed": 9000010,
+        "success": 0.0,
+        "episode_return": -42.0,
+        "final_distance": 0.08790841587771892
+      },
+      {
+        "seed": 9000011,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.09734372020203973
+      },
+      {
+        "seed": 9000012,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.09575094652775427
+      },
+      {
+        "seed": 9000013,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.4298273925247591
+      },
+      {
+        "seed": 9000014,
+        "success": 1.0,
+        "episode_return": 0.0,
+        "final_distance": 0.03895237884970901
+      },
+      {
+        "seed": 9000015,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.10700369877234381
+      },
+      {
+        "seed": 9000016,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.34587195644535945
+      },
+      {
+        "seed": 9000017,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.1774190667412397
+      },
+      {
+        "seed": 9000018,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.07734970971479506
+      },
+      {
+        "seed": 9000019,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.14450085117145442
+      }
+    ],
+    "teacher_normalized_action_mse": 1.1995463371276855,
+    "teacher_normalized_gaussian_kl": 582716489728.0,
+    "agreement_inputs": "policy_normalizer(raw_observations, raw_goals)",
+    "total_training_interactions": 1100000,
+    "validation_collection_steps": 1000
+  },
+  {
+    "task": "push",
+    "seed": 0,
+    "bits": 4,
+    "method": "kd",
+    "evaluation_split": "development",
+    "checkpoint": "runs/distillation_kl_ablation/push_seed0/w4/bc/checkpoint.pt",
+    "checkpoint_sha256": "8bad8f738d6d3d0fd3c909f7bd98d99671b15722b58e214dc9c521e0b802a009",
+    "teacher_steps": 1000000,
+    "teacher_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9",
+    "bc_updates": 500,
+    "rl_steps": 0,
+    "collection_steps": 1000,
+    "stage_wall_seconds": 1.5565909575670958,
+    "episodes": 20,
+    "success_rate": 0.3,
+    "success_ci_low": 0.1,
+    "success_ci_high": 0.5,
+    "mean_return": -40.55,
+    "return_ci_low": -46.35,
+    "return_ci_high": -33.6,
+    "mean_final_distance": 0.1452784051480268,
+    "validation_action_mse": 0.5598884224891663,
+    "validation_gaussian_kl": 130.00714111328125,
+    "outcomes": [
+      {
+        "seed": 9000000,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.11956272189693376
+      },
+      {
+        "seed": 9000001,
+        "success": 1.0,
+        "episode_return": -30.0,
+        "final_distance": 0.03478490137110587
+      },
+      {
+        "seed": 9000002,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.23557978260959767
+      },
+      {
+        "seed": 9000003,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.5376480561663654
+      },
+      {
+        "seed": 9000004,
+        "success": 1.0,
+        "episode_return": -20.0,
+        "final_distance": 0.04245364089725139
+      },
+      {
+        "seed": 9000005,
+        "success": 0.0,
+        "episode_return": -45.0,
+        "final_distance": 0.07140209490312023
+      },
+      {
+        "seed": 9000006,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.28703561748453105
+      },
+      {
+        "seed": 9000007,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.30319507663667156
+      },
+      {
+        "seed": 9000008,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.11609190131518497
+      },
+      {
+        "seed": 9000009,
+        "success": 0.0,
+        "episode_return": -49.0,
+        "final_distance": 0.13197201561297642
+      },
+      {
+        "seed": 9000010,
+        "success": 1.0,
+        "episode_return": -15.0,
+        "final_distance": 0.028433819073149603
+      },
+      {
+        "seed": 9000011,
+        "success": 1.0,
+        "episode_return": -15.0,
+        "final_distance": 0.03123413041860505
+      },
+      {
+        "seed": 9000012,
+        "success": 1.0,
+        "episode_return": -44.0,
+        "final_distance": 0.01883085761200949
+      },
+      {
+        "seed": 9000013,
+        "success": 0.0,
+        "episode_return": -45.0,
+        "final_distance": 0.09330592585656604
+      },
+      {
+        "seed": 9000014,
+        "success": 0.0,
+        "episode_return": -44.0,
+        "final_distance": 0.06391039913458824
+      },
+      {
+        "seed": 9000015,
+        "success": 0.0,
+        "episode_return": -48.0,
+        "final_distance": 0.10178840259305362
+      },
+      {
+        "seed": 9000016,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.29501315619710555
+      },
+      {
+        "seed": 9000017,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.1837816742337901
+      },
+      {
+        "seed": 9000018,
+        "success": 1.0,
+        "episode_return": -6.0,
+        "final_distance": 0.03623087373856819
+      },
+      {
+        "seed": 9000019,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.1733130552093624
+      }
+    ],
+    "teacher_normalized_action_mse": 0.5598884224891663,
+    "teacher_normalized_gaussian_kl": 130.00714111328125,
+    "agreement_inputs": "policy_normalizer(raw_observations, raw_goals)",
+    "total_training_interactions": 1001000,
+    "validation_collection_steps": 1000
+  },
+  {
+    "task": "push",
+    "seed": 0,
+    "bits": 4,
+    "method": "qat_matched",
+    "evaluation_split": "development",
+    "checkpoint": "runs/distillation_kl_ablation/push_seed0/w4/qat_matched_seed0/checkpoint.pt",
+    "checkpoint_sha256": "584b206701b26218075d1ea46cef6261a0e59f88c34847c04eb581cb6918ad96",
+    "teacher_steps": 1000000,
+    "teacher_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9",
+    "bc_updates": 0,
+    "rl_steps": 1000,
+    "collection_steps": 1000,
+    "stage_wall_seconds": 8.13,
+    "episodes": 20,
+    "success_rate": 0.4,
+    "success_ci_low": 0.2,
+    "success_ci_high": 0.6,
+    "mean_return": -41.75,
+    "return_ci_low": -47.0,
+    "return_ci_high": -35.2,
+    "mean_final_distance": 0.11534581248871786,
+    "validation_action_mse": 0.7167815566062927,
+    "validation_gaussian_kl": 2556.064697265625,
+    "outcomes": [
+      {
+        "seed": 9000000,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.11956272189693376
+      },
+      {
+        "seed": 9000001,
+        "success": 1.0,
+        "episode_return": -34.0,
+        "final_distance": 0.01777255304425378
+      },
+      {
+        "seed": 9000002,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.23557978260959767
+      },
+      {
+        "seed": 9000003,
+        "success": 1.0,
+        "episode_return": -42.0,
+        "final_distance": 0.02825810431221008
+      },
+      {
+        "seed": 9000004,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.08999401856375584
+      },
+      {
+        "seed": 9000005,
+        "success": 1.0,
+        "episode_return": -10.0,
+        "final_distance": 0.020575428662628608
+      },
+      {
+        "seed": 9000006,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.3458234555562218
+      },
+      {
+        "seed": 9000007,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.25573422497439424
+      },
+      {
+        "seed": 9000008,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.19417281884135745
+      },
+      {
+        "seed": 9000009,
+        "success": 1.0,
+        "episode_return": -42.0,
+        "final_distance": 0.0132587727623041
+      },
+      {
+        "seed": 9000010,
+        "success": 1.0,
+        "episode_return": -37.0,
+        "final_distance": 0.02655999077839147
+      },
+      {
+        "seed": 9000011,
+        "success": 1.0,
+        "episode_return": -46.0,
+        "final_distance": 0.03539796419449911
+      },
+      {
+        "seed": 9000012,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.08158155624281546
+      },
+      {
+        "seed": 9000013,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.06845492614883623
+      },
+      {
+        "seed": 9000014,
+        "success": 1.0,
+        "episode_return": 0.0,
+        "final_distance": 0.03895237884970901
+      },
+      {
+        "seed": 9000015,
+        "success": 1.0,
+        "episode_return": -32.0,
+        "final_distance": 0.032119959431270044
+      },
+      {
+        "seed": 9000016,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.29501315619710555
+      },
+      {
+        "seed": 9000017,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.060633909084932124
+      },
+      {
+        "seed": 9000018,
+        "success": 0.0,
+        "episode_return": -42.0,
+        "final_distance": 0.16988004204427548
+      },
+      {
+        "seed": 9000019,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.17759048557886553
+      }
+    ],
+    "teacher_normalized_action_mse": 0.7167443633079529,
+    "teacher_normalized_gaussian_kl": 2559.68505859375,
+    "agreement_inputs": "policy_normalizer(raw_observations, raw_goals)",
+    "total_training_interactions": 1002000,
+    "validation_collection_steps": 1000
+  },
+  {
+    "task": "push",
+    "seed": 0,
+    "bits": 4,
+    "method": "qat_adaptive",
+    "evaluation_split": "development",
+    "checkpoint": "runs/distillation_kl_ablation/push_seed0/w4/qat_adaptive_seed0/checkpoint.pt",
+    "checkpoint_sha256": "823651a787d3b759b98ceb0fb4317e60e63eb68fa33a5cfa1900b9b17e6d55cb",
+    "teacher_steps": 1000000,
+    "teacher_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9",
+    "bc_updates": 0,
+    "rl_steps": 1000,
+    "collection_steps": 1000,
+    "stage_wall_seconds": 8.04,
+    "episodes": 20,
+    "success_rate": 0.15,
+    "success_ci_low": 0.0,
+    "success_ci_high": 0.3,
+    "mean_return": -46.5,
+    "return_ci_low": -50.0,
+    "return_ci_high": -41.1,
+    "mean_final_distance": 0.13977149984372375,
+    "validation_action_mse": 1.094305396080017,
+    "validation_gaussian_kl": 427180.125,
+    "outcomes": [
+      {
+        "seed": 9000000,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.08652154252047814
+      },
+      {
+        "seed": 9000001,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.1419706989858629
+      },
+      {
+        "seed": 9000002,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.22894262474329086
+      },
+      {
+        "seed": 9000003,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.19460362628336045
+      },
+      {
+        "seed": 9000004,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.09463366151016336
+      },
+      {
+        "seed": 9000005,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.09554982399207468
+      },
+      {
+        "seed": 9000006,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.4550018314131506
+      },
+      {
+        "seed": 9000007,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.09372768666770478
+      },
+      {
+        "seed": 9000008,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.12882445951841692
+      },
+      {
+        "seed": 9000009,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.18549374897559706
+      },
+      {
+        "seed": 9000010,
+        "success": 1.0,
+        "episode_return": -42.0,
+        "final_distance": 0.03452789596559136
+      },
+      {
+        "seed": 9000011,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.09734372020203973
+      },
+      {
+        "seed": 9000012,
+        "success": 1.0,
+        "episode_return": -38.0,
+        "final_distance": 0.045680528820591905
+      },
+      {
+        "seed": 9000013,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.09523576682569972
+      },
+      {
+        "seed": 9000014,
+        "success": 1.0,
+        "episode_return": 0.0,
+        "final_distance": 0.03895237884970901
+      },
+      {
+        "seed": 9000015,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.10700369877234381
+      },
+      {
+        "seed": 9000016,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.29501315619710555
+      },
+      {
+        "seed": 9000017,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.16421437987459034
+      },
+      {
+        "seed": 9000018,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.09115655926755811
+      },
+      {
+        "seed": 9000019,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.12103220748914537
+      }
+    ],
+    "teacher_normalized_action_mse": 1.095462441444397,
+    "teacher_normalized_gaussian_kl": 427180.0625,
+    "agreement_inputs": "policy_normalizer(raw_observations, raw_goals)",
+    "total_training_interactions": 1002000,
+    "validation_collection_steps": 1000
+  },
+  {
+    "task": "push",
+    "seed": 0,
+    "bits": 4,
+    "method": "kd_rl",
+    "evaluation_split": "development",
+    "checkpoint": "runs/distillation_kl_ablation/push_seed0/w4/kd_rl_seed0/checkpoint.pt",
+    "checkpoint_sha256": "789d9c135452753b06d02d2ce930b6356c6c75bb332e4bd849e3ee8edf77e316",
+    "teacher_steps": 1000000,
+    "teacher_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9",
+    "bc_updates": 500,
+    "rl_steps": 1000,
+    "collection_steps": 1000,
+    "stage_wall_seconds": 7.99,
+    "episodes": 20,
+    "success_rate": 0.2,
+    "success_ci_low": 0.05,
+    "success_ci_high": 0.4,
+    "mean_return": -43.65,
+    "return_ci_low": -48.85125,
+    "return_ci_high": -37.048750000000005,
+    "mean_final_distance": 0.11529552662447258,
+    "validation_action_mse": 0.9317752718925476,
+    "validation_gaussian_kl": 4903.80419921875,
+    "outcomes": [
+      {
+        "seed": 9000000,
+        "success": 0.0,
+        "episode_return": -48.0,
+        "final_distance": 0.0653826487068249
+      },
+      {
+        "seed": 9000001,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.1419706989858629
+      },
+      {
+        "seed": 9000002,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.15510314367088032
+      },
+      {
+        "seed": 9000003,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.1811115515748044
+      },
+      {
+        "seed": 9000004,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.13951197284677122
+      },
+      {
+        "seed": 9000005,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.10780372049005649
+      },
+      {
+        "seed": 9000006,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.2685617896877297
+      },
+      {
+        "seed": 9000007,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.20209228467497664
+      },
+      {
+        "seed": 9000008,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.11543301136011051
+      },
+      {
+        "seed": 9000009,
+        "success": 1.0,
+        "episode_return": -28.0,
+        "final_distance": 0.0460829127744626
+      },
+      {
+        "seed": 9000010,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.08298800921478258
+      },
+      {
+        "seed": 9000011,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.10089434051275031
+      },
+      {
+        "seed": 9000012,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.09601034395713227
+      },
+      {
+        "seed": 9000013,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.11239707574134275
+      },
+      {
+        "seed": 9000014,
+        "success": 1.0,
+        "episode_return": 0.0,
+        "final_distance": 0.03895237884970901
+      },
+      {
+        "seed": 9000015,
+        "success": 1.0,
+        "episode_return": -33.0,
+        "final_distance": 0.03169797517873183
+      },
+      {
+        "seed": 9000016,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.12609325779270922
+      },
+      {
+        "seed": 9000017,
+        "success": 1.0,
+        "episode_return": -14.0,
+        "final_distance": 0.034219811864817394
+      },
+      {
+        "seed": 9000018,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.08629054939563381
+      },
+      {
+        "seed": 9000019,
+        "success": 0.0,
+        "episode_return": -50.0,
+        "final_distance": 0.1733130552093624
+      }
+    ],
+    "teacher_normalized_action_mse": 0.9331600666046143,
+    "teacher_normalized_gaussian_kl": 4899.8876953125,
+    "agreement_inputs": "policy_normalizer(raw_observations, raw_goals)",
+    "total_training_interactions": 1002000,
+    "validation_collection_steps": 1000
+  }
+]

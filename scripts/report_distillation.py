@@ -299,6 +299,8 @@ def main():
 ## Finding
 
 This is a bounded-budget study. Final policy evaluation split: **{split_label}**.
+This report contains {len(rows)} policy evaluations and
+{sum(r["episodes"] for r in rows):,} episode rollouts, including labeled historical context.
 Compare KD + RL with adaptive-range QAT at the same additional online budget.
 The data do not justify a general claim that distillation followed by RL
 outperforms conventional QAT.
@@ -382,6 +384,8 @@ and original checkpoints were preserved.
 - The primary pilot uses action MSE. Gaussian KL is implemented and measured;
   its nonzero-weight ablation is a separate seed-0 development diagnostic in
   `results/distillation_kl_ablation/`; it cannot establish a general advantage.
+- Agreement metrics include all four action outputs; Fetch blocks the gripper,
+  so discrepancy in its fourth output does not directly measure control error.
 - Teacher critics may be inconsistent with a low-bit student. This experiment
   does not test fresh critics or alternate entropy schedules.
 - Three teacher seeds and {plan["eval_episodes"]} rollout episodes per seed limit precision. Short

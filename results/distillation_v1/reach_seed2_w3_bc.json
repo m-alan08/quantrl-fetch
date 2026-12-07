@@ -1,0 +1,61 @@
+{
+  "distillation": {
+    "teacher_sha256": "79c2d8b3c1ac59017ea59f3239049e0ac7ad6600ae29ba3d803285a9f7aa3e87",
+    "train_sha256": "9307bfaf9284033342fbad05a39479af2827f0db3468d37a319ffbeaa44b020e",
+    "validation_sha256": "140a9b89479a39d243b81d8343502222f1fb96023c797690feb379b403f2baf4",
+    "quant": {
+      "method": "qat_finetune",
+      "weight_bits": 3,
+      "activation_bits": 3,
+      "per_channel_weights": true,
+      "activation_ema_momentum": 0.99,
+      "quantize_critics": false,
+      "relu_activation_grid": "unsigned"
+    },
+    "bc": {
+      "batch_size": 256,
+      "learning_rate": 0.0001,
+      "kl_weight": 0.0,
+      "seed": 2,
+      "device": "cpu",
+      "checkpoint_interval": 100
+    }
+  },
+  "teacher_steps": 30000,
+  "bc_steps": 500,
+  "collection_transitions": 1000,
+  "validation_transitions": 1000,
+  "history": [
+    {
+      "step": 0,
+      "action_mse": 0.4492396414279938,
+      "gaussian_kl": 820.9955444335938
+    },
+    {
+      "step": 100,
+      "action_mse": 0.32115232944488525,
+      "gaussian_kl": 351.5033264160156
+    },
+    {
+      "step": 200,
+      "action_mse": 0.2781570255756378,
+      "gaussian_kl": 215.3685760498047
+    },
+    {
+      "step": 300,
+      "action_mse": 0.24482958018779755,
+      "gaussian_kl": 129.43887329101562
+    },
+    {
+      "step": 400,
+      "action_mse": 0.19123797118663788,
+      "gaussian_kl": 65.71984100341797
+    },
+    {
+      "step": 500,
+      "action_mse": 0.18938186764717102,
+      "gaussian_kl": 68.80716705322266
+    }
+  ],
+  "rl_initialization": "exact_quantized_actor_teacher_critics_fresh_actor_adam"
+}

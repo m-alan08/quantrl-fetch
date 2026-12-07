@@ -2,7 +2,7 @@
 
 How few bits does a robot arm policy actually need? This project trains reinforcement learning policies for a simulated Fetch robot arm (MuJoCo, via Gymnasium Robotics) and then studies the policy's robustness to simulated low-bit precision using fake quantization: 8 bits, then 6, 5, 4, 3, and 2. It compares three ways of getting a low-bit actor (quantize after training, fine-tune with quantization in the loop, or train with quantization from the start) and later asks whether a post-training stage, behavior cloning followed by online post-training, can win back the performance that quantization costs. The motivation is deployment: a policy that runs on a microcontroller or a small accelerator has to live with low-precision arithmetic, and it is worth knowing where that starts to break a closed-loop controller and what it takes to repair it.
 
-**Status:** Phases 0 to 4 are done: setup, SAC and HER at fp32 on FetchReach and FetchPush, the quantizer, and the comparison of PTQ, QAT fine-tuning, and QAT from scratch on both tasks. Phase 5 now has a reproducible distillation + SAC/HER continuation pipeline a three-seed development pilot, and a frozen 7,800-episode held-out evaluation; final review and release remain open. See [ROADMAP.md](ROADMAP.md).
+**Status:** Phases 0 to 4 are done: setup, SAC and HER at fp32 on FetchReach and FetchPush, the quantizer, and the comparison of PTQ, QAT fine-tuning, and QAT from scratch on both tasks. Phase 5 now has a reproducible distillation + SAC/HER continuation pipeline a three-seed development pilot, and a frozen held-out evaluation (7,800 initial episodes plus 2,400 corrected-QAT context episodes); final review and release remain open. See [ROADMAP.md](ROADMAP.md).
 
 ## Key results
 
