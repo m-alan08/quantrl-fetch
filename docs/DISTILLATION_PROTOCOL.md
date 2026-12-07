@@ -93,3 +93,18 @@ Agreement-metric correction: online normalization changes the effective policy.
 For every checkpoint, normalize validation raw observations/goals with that policy's
 own normalizer before comparing to the immutable teacher labels. Preserve earlier
 teacher-normalized metrics as diagnostic columns, not the effective-policy metric.
+
+## Historical checkpoint location correction (after primary holdout)
+
+The top-level historical QAT checkpoints omit `relu_activation_grid`, so the loader
+correctly treats them as legacy **signed-grid** policies. The unsigned-grid rerun
+actors are under `runs/v2/`; their corrected CSVs had already replaced the saved
+Phase 4 summaries. Arithmetic checks of those CSVs did not establish checkpoint
+correspondence. Preserve all 78 primary/context evaluations and the immutable
+primary manifest. Relabel top-level QAT in reports as legacy signed-grid context.
+Freeze a separate manifest for the 24 relevant `runs/v2/` QAT actors and evaluate
+them on the exact same held-out episode list as corrected-grid historical context.
+No primary policy, loss, budget, configuration or checkpoint selection changes.
+This is an artifact-provenance correction, not hyperparameter tuning. Report both
+legacy and corrected evaluations; do not compare signed and unsigned grids as if
+matched. All original v2 checkpoint hashes are preserved separately.

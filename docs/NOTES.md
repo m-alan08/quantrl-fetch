@@ -278,3 +278,7 @@ adapts ranges; original frozen-range control results remain as an ablation.
 Reports and portable structured results are in `results/distillation_v1/`;
 checkpoints and datasets are under `runs/distillation_v1/`. No paid services,
 held-out tuning, or integer hardware acceleration were used.
+
+Final fixed-policy comparisons are in `results/distillation_v1/heldout/`. All 78
+policies were hashed before the one-time 100-episode-per-policy held-out evaluation.
+No primary policy was retrained after this freeze. Historical budgets remain labeled.

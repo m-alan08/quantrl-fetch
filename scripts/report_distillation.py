@@ -25,8 +25,10 @@ LABELS = {
     "kd": "KD",
     "kd_rl": "KD + RL",
     "qat_matched": "QAT continuation (frozen ranges)",
-    "qat_scratch_historical": "QAT scratch (historical budget)",
-    "qat_finetune_historical": "QAT fine-tune (historical budget)",
+    "qat_scratch_historical": "Legacy signed QAT scratch (historical budget)",
+    "qat_finetune_historical": "Legacy signed QAT fine-tune (historical budget)",
+    "qat_scratch_v2": "QAT scratch (unsigned; historical budget)",
+    "qat_finetune_v2": "QAT fine-tune (unsigned; historical budget)",
     "fp32": "FP32",
 }
 COLORS = ["#62696e", "#c9822c", "#347c86", "#242e52"]
@@ -149,10 +151,13 @@ def main():
         save(fig, name)
 
     fig, axes = plt.subplots(1, len(plan["tasks"]), figsize=(10, 4.5), squeeze=False)
+    context_methods = (
+        ["qat_scratch_v2", "qat_finetune_v2"]
+        if "qat_scratch_v2" in set(frame.method)
+        else ["qat_scratch_historical", "qat_finetune_historical"]
+    )
     for ax, (task, widths) in zip(axes[0], plan["tasks"].items(), strict=True):
-        for index, method in enumerate(
-            [*METHODS, "qat_scratch_historical", "qat_finetune_historical"]
-        ):
+        for index, method in enumerate([*METHODS, *context_methods]):
             selected = summary[(summary.task == task) & (summary.method == method)]
             ax.plot(
                 selected.bits,
@@ -341,7 +346,10 @@ is mixed into RL. This is SAC + HER continuation, not residual RL or RLPD.
 
 `results/distillation_v1/audit.json` contains the branch history, checksums, configs,
 and checkpoint inventory.
-86 top-level research checkpoints loaded successfully. All 38 Phase 4 success means
+86 top-level research checkpoints loaded successfully. A subsequent location audit
+found 72 corrected-grid QAT checkpoints under `runs/v2/`; their full inventory
+and hashes are recorded in `results/distillation_v1/v2_checkpoint_audit.json`.
+All 38 Phase 4 success means
 recomputed from saved per-seed rows matched their summary files. The corrected unsigned
 sweep reports Reach 4-bit PTQ 88%, QAT fine-tuning 100%, QAT scratch 99%; Push 5-bit
 QAT scratch 98.7%. Earlier signed-grid references (approximately 82%, 96%, 96.3%)
@@ -349,6 +357,15 @@ belong to different experiments. Reach FP32's original three seeds each have 100
 saved evaluation episodes and 100% success. Re-evaluations of existing QAT actors
 use the new paired {split_label} seeds, with original training budgets.
 Their results are contextual and cannot be called equal-cost comparisons.
+The top-level QAT actors omit the grid field and are **legacy signed-grid**
+checkpoints; they do not correspond to the corrected unsigned-grid sweep CSVs.
+Their re-evaluations are retained with explicit legacy labels. Corrected unsigned
+actors under `runs/v2/` were frozen separately and evaluated on the same held-out
+seeds after discovering this location mismatch. The primary KD/PTQ/adaptive-QAT
+policies and their frozen manifest did not change. The corrected historical QAT
+actors still have much larger training budgets, so they are context, not equal-cost
+comparisons. All 158 original research checkpoints were preserved. Arithmetic
+agreement of CSVs alone does not prove checkpoint correspondence.
 Checkpoint hashes establish which artifacts were used; arithmetic verification alone
 is not a full rerun of every historical experiment. Existing detector/disturbance work
 and original checkpoints were preserved.
@@ -376,7 +393,7 @@ and original checkpoints were preserved.
 - Fake quantization runs with floating-point tensors. No integer-hardware latency,
   energy, or deployment-memory benefit was measured or claimed.
 
-Peak process RSS: {resources["peak_rss_bytes"] / 2**20:.1f} MiB.
+Training invocation peak process RSS: {resources["peak_rss_bytes"] / 2**20:.1f} MiB.
 Generated run artifacts: {resources["artifact_bytes"] / 2**20:.1f} MiB.
 Resource accounting is process high-water RSS and artifact bytes, not a whole-machine
 memory trace. Invocation time is recorded per invocation and does not aggregate restarts.
@@ -388,6 +405,7 @@ memory trace. Invocation time is recorded per invocation and does not aggregate 
 .venv/bin/python scripts/run_distillation.py --plan configs/distillation/smoke.json
 .venv/bin/python scripts/run_distillation.py --plan configs/distillation/pilot.json
 .venv/bin/python scripts/evaluate_distillation_holdout.py
+.venv/bin/python scripts/evaluate_corrected_qat.py
 .venv/bin/python scripts/report_distillation.py --results {root}
 .venv/bin/pytest -q
 .venv/bin/ruff check .
@@ -431,7 +449,7 @@ backend independently. No general superiority or V1 release approval is claimed 
     document = (
         """<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quantized distillation — development research report</title>
+<title>Quantized distillation research report</title>
 <style>body{font:16px/1.55 system-ui,sans-serif;
 color:#26313c;
 background:#fafaf8;
@@ -541,6 +559,16 @@ render();
 
 </script></html>"""
     )
+    if not heldout and (root / "heldout/evaluation_cost.json").exists():
+        document = document.replace(
+            "DEVELOPMENT PILOT · HELD-OUT EVALUATION PENDING",
+            "DEVELOPMENT RESULTS · FINAL HELD-OUT EVALUATION AVAILABLE",
+        )
+        document = document.replace(
+            "<h1>Can distillation recover low-bit robot control?</h1>",
+            "<h1>Can distillation recover low-bit robot control?</h1>"
+            '<p><a href="heldout/REPORT.html">Open final held-out report</a></p>',
+        )
     if heldout:
         document = document.replace(
             "DEVELOPMENT PILOT · HELD-OUT EVALUATION PENDING",
