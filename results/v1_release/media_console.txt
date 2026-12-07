@@ -1,0 +1,58 @@
+AdroitHandRelocateDense-v1, AdroitHandHammerDense-v1, AdroitHandDoorDense-v1 environment's reward functions were updated in v1.2.1 without an environment version update. Therefore, use gymnasium-robotics==1.2.0 for v1 reproducibility or use v2 in gymnasium-robotics>=1.4.3. See https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/220 for more details
+Torch version 2.14.1 has not been tested with coremltools. You may run into unexpected errors. Torch 2.7.0 is the most recent version that has been tested.
+[
+  {
+    "file": "assets/v1/reach_distillation.mp4",
+    "seed": 10000000,
+    "selection_rule": "First distillation held-out seed, selected before rendering.",
+    "actors": [
+      {
+        "label": "FP32 teacher",
+        "path": "runs/fetch_reach_fp32_seed0/checkpoint.pt",
+        "success_illustration_only": true
+      },
+      {
+        "label": "Teacher-initialized KD W4A4",
+        "path": "runs/distillation_v1/reach_seed0/w4/bc/checkpoint.pt",
+        "success_illustration_only": true
+      }
+    ],
+    "purpose": "Fixed visual illustration; excluded from reported evaluation counts and performance estimates."
+  },
+  {
+    "file": "assets/v1/push_integer_export.mp4",
+    "seed": 12000000,
+    "selection_rule": "First deployment held-out seed, selected before rendering.",
+    "actors": [
+      {
+        "label": "QAT4 reference",
+        "path": "runs/v2/fetch_push_fp32_qat_scratch_w4a4_seed0/checkpoint.pt",
+        "success_illustration_only": false
+      },
+      {
+        "label": "ONNX packed W4 / FP32 compute",
+        "path": "runs/deployment_ort4/push_qat4/ort_packed4",
+        "success_illustration_only": false
+      }
+    ],
+    "purpose": "Fixed visual illustration; excluded from reported evaluation counts and performance estimates."
+  },
+  {
+    "file": "assets/v1/push_compression_failure.mp4",
+    "seed": 12000009,
+    "selection_rule": "Lowest saved held-out seed with Core ML W4 failure; deliberately labeled failure illustration, not a random sample.",
+    "actors": [
+      {
+        "label": "FP32 teacher",
+        "path": "runs/fetch_push_fp32_seed0/checkpoint.pt",
+        "success_illustration_only": true
+      },
+      {
+        "label": "Core ML W4 new PTQ",
+        "path": "runs/deployment_m5/push_fp32/coreml_w4",
+        "success_illustration_only": false
+      }
+    ],
+    "purpose": "Fixed visual illustration; excluded from reported evaluation counts and performance estimates."
+  }
+]

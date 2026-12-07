@@ -1,0 +1,1 @@
+PASS: actual embedded JavaScript, family/task/precision/method filters, 69 deployment rows, 11 figures, 5 embedded videos; no external runtime dependency

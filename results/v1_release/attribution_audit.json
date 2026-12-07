@@ -1,0 +1,74 @@
+{
+  "scanned_head": "a6268dc67537b8464cdec57cf3abd09bc925c24c",
+  "reachable_commits_scanned": 63,
+  "reachable_blobs_scanned": 995,
+  "signed_commits_preserved": [
+    "d9fcb67897adca48b1367e837ffcb0f381bc77df",
+    "f745561088620a3bb1352b3de1c219d014ba9b48",
+    "95e961118411a4f9f088e96529ab3fa8f83c5880",
+    "fabf5df1d81306c92bef4724e6006f35acb81408",
+    "611f99cb342f7c89107982adabff7075ab7b2750"
+  ],
+  "signature_note": "Signature bytes and original commit IDs preserved; no rewrite. Cryptographic verification unavailable locally (gpg absent).",
+  "history_metadata_hits": [],
+  "human_and_platform_identities_preserved": [
+    "author Alan Mozhoor <alanmozhoor@gmail.com>",
+    "author m-alan08 <alanmozhoor@gmail.com>",
+    "committer GitHub <noreply@github.com>",
+    "committer m-alan08 <alanmozhoor@gmail.com>"
+  ],
+  "current_text_files_scanned": 782,
+  "current_attribution_hits": [
+    {
+      "path": "results/distillation_v1/audit.json",
+      "line": 3,
+      "classification": "immutable original provenance"
+    }
+  ],
+  "historical_content_hits": [
+    {
+      "object": "ee3e4c5e6fd3e157445a4659b722a688a10e03e6",
+      "path": "README.md",
+      "classification": "historical provenance, audit rules or superseded branch-reference text; not author attribution"
+    },
+    {
+      "object": "74e0cb46ddbdc438bfc57ca16dfb50c8e7eb412a",
+      "path": "ROADMAP.md",
+      "classification": "historical provenance, audit rules or superseded branch-reference text; not author attribution"
+    },
+    {
+      "object": "560fcd7e757be21112681a5464e8333d461b9c7c",
+      "path": "docs/DEPLOYMENT_HANDOFF.md",
+      "classification": "historical provenance, audit rules or superseded branch-reference text; not author attribution"
+    },
+    {
+      "object": "96e29ea4fa56e691e847303de3e36e4c9e386587",
+      "path": "results/distillation_v1/audit.json",
+      "classification": "historical provenance, audit rules or superseded branch-reference text; not author attribution"
+    },
+    {
+      "object": "bb3db859286f806df3edbc98358d45155fc0475d",
+      "path": "README.md",
+      "classification": "historical provenance, audit rules or superseded branch-reference text; not author attribution"
+    },
+    {
+      "object": "098b586f40a824105fe93b181614aac62151fea5",
+      "path": "ROADMAP.md",
+      "classification": "historical provenance, audit rules or superseded branch-reference text; not author attribution"
+    },
+    {
+      "object": "aa6805c33bacf3d610d37a449fd75bf71a73b5fb",
+      "path": "ROADMAP.md",
+      "classification": "historical provenance, audit rules or superseded branch-reference text; not author attribution"
+    },
+    {
+      "object": "ef11bffc44d855c6ecd7940da41255bf7033082e",
+      "path": "ROADMAP.md",
+      "classification": "historical provenance, audit rules or superseded branch-reference text; not author attribution"
+    }
+  ],
+  "secret_pattern_hits": [],
+  "secret_scan_scope": "Common credential/private-key patterns in current tracked/proposed text; not a universal secret-detection guarantee.",
+  "history_rewrite": "Not required: no unwanted automated author/committer attribution or commit-message trailers found.",
+  "local_hook": "Untracked .git/hooks/commit-msg; two automated trailer rejections and two legitimate-message acceptance fixtures passed."
+}

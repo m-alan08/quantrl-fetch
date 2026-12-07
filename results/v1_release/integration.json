@@ -1,0 +1,17 @@
+{
+  "integration_branch": "release/v1-integration",
+  "original_tips": {
+    "distillation": "6a13740d057be0d1bfd6147c52bce67ca5dce4b1",
+    "deployment": "a6268dc67537b8464cdec57cf3abd09bc925c24c"
+  },
+  "merge_base": "6a13740d057be0d1bfd6147c52bce67ca5dce4b1",
+  "distillation_is_deployment_ancestor": true,
+  "overlap_resolution": "Deployment already contains the exact completed distillation tip; no divergent merge, cherry-pick or conflict resolution needed.",
+  "original_research_refs_preserved": true,
+  "main_unchanged": "d9fcb67897adca48b1367e837ffcb0f381bc77df",
+  "worktree_count": 1,
+  "backup": "Complete external local recovery copy and all-refs bundle; exact path supplied in private handoff.",
+  "history_rewrite": false,
+  "published": false,
+  "artifact_files": 2677
+}

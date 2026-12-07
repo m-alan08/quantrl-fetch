@@ -1,0 +1,13 @@
+{
+  "commits": 63,
+  "blobs": 995,
+  "metadata_hits": 0,
+  "current_hits": [
+    {
+      "path": "results/distillation_v1/audit.json",
+      "line": 3,
+      "classification": "immutable original provenance"
+    }
+  ],
+  "secret_hits": []
+}
