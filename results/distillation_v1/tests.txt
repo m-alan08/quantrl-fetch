@@ -1,0 +1,15 @@
+....................................................................s..s [ 20%]
+..s..s..s..s..s..s..s..s................................................ [ 40%]
+........................................................................ [ 61%]
+........................................................................ [ 81%]
+......ss.........................................................        [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_devices.py:58: cuda is not available on this machine
+SKIPPED [4] tests/test_devices.py:63: cuda is not available on this machine
+SKIPPED [1] tests/test_devices.py:85: cuda is not available on this machine
+SKIPPED [1] tests/test_devices.py:99: cuda is not available on this machine
+SKIPPED [1] tests/test_devices.py:112: cuda is not available on this machine
+SKIPPED [1] tests/test_devices.py:126: cuda is not available on this machine
+SKIPPED [1] tests/test_devices.py:146: cuda is not available on this machine
+SKIPPED [2] tests/test_rendering.py:123: EGL and OSMesa only exist on Linux
+341 passed, 12 skipped in 79.46s (0:01:19)

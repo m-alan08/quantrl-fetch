@@ -1,0 +1,48 @@
+{
+  "artifact": "runs/deployment_m5/reach_fp32/ort_fp32",
+  "backend": "ort_fp32",
+  "rep": 0,
+  "stage": "profile",
+  "runtime_load_ms": 17.964625,
+  "first_action_ms": 0.113792,
+  "process_start_to_first_action_ms": 52.030625,
+  "rss_before_load_bytes": 34996224,
+  "rss_after_first_action_bytes": 61849600,
+  "rss_delta_bytes": 26853376,
+  "loaded_array_bytes": 281616,
+  "timestamp_unix": 1796634232.352173,
+  "kernel_events": [
+    {
+      "name": "fused mm0/MatMulAddFusion_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "FusedGemm"
+    },
+    {
+      "name": "fused mm1/MatMulAddFusion_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "FusedGemm"
+    },
+    {
+      "name": "fused mm2/MatMulAddFusion_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "FusedGemm"
+    }
+  ],
+  "optimized_ops": [
+    "FusedGemm",
+    "FusedGemm",
+    "FusedGemm"
+  ],
+  "initializer_bytes": 281616,
+  "initializer_types": [
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT"
+  ],
+  "peak_rss_bytes": 78872576,
+  "rss_at_end_bytes": 78872576,
+  "parent_process_launch_to_exit_ms": 99.79966655373573
+}

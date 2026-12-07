@@ -1,0 +1,33 @@
+{
+  "output_dir": "runs/distillation_v1",
+  "results_dir": "results/distillation_v1",
+  "tasks": {
+    "reach": [
+      3,
+      4
+    ],
+    "push": [
+      4,
+      5
+    ]
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "collection_episodes": 20,
+  "validation_episodes": 20,
+  "eval_episodes": 20,
+  "bc_steps": 500,
+  "batch_size": 256,
+  "bc_lr": 0.0001,
+  "kl_weight": 0.0,
+  "rl_steps": 1000,
+  "rl_lr": 0.0001,
+  "updates_per_step": 0.2,
+  "collection_offset": 7000000,
+  "validation_offset": 8000000,
+  "development_offset": 9000000,
+  "heldout_offset": 10000000
+}

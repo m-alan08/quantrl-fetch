@@ -1,0 +1,44 @@
+........................................................ss.ss..........s [ 18%]
+..s...........................s..s..s..s..s..s..s..s..s..s.............. [ 36%]
+........................................................................ [ 55%]
+........................................................................ [ 73%]
+........................................ss.............................. [ 92%]
+...............................                                          [100%]
+=============================== warnings summary ===============================
+tests/test_deployment.py::test_export_parity_normalization_and_source_preservation[32-torchscript_fp32]
+tests/test_deployment.py::test_export_parity_normalization_and_source_preservation[4-torchscript_fp32]
+tests/test_deployment.py::test_export_parity_normalization_and_source_preservation[8-torchscript_fp32]
+  /Users/alanmozhoor/Documents/quantrl-fetch/.venv/lib/python3.12/site-packages/torch/jit/_trace.py:1006: FutureWarning: `torch.jit.trace` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+tests/test_deployment.py::test_export_parity_normalization_and_source_preservation[32-torchscript_fp32]
+tests/test_deployment.py::test_export_parity_normalization_and_source_preservation[4-torchscript_fp32]
+tests/test_deployment.py::test_export_parity_normalization_and_source_preservation[8-torchscript_fp32]
+  /Users/alanmozhoor/Documents/quantrl-fetch/.venv/lib/python3.12/site-packages/torch/jit/_trace.py:1145: FutureWarning: `torch.jit.trace_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+tests/test_deployment.py::test_export_parity_normalization_and_source_preservation[32-torchscript_fp32]
+tests/test_deployment.py::test_export_parity_normalization_and_source_preservation[4-torchscript_fp32]
+tests/test_deployment.py::test_export_parity_normalization_and_source_preservation[8-torchscript_fp32]
+  /Users/alanmozhoor/Documents/quantrl-fetch/.venv/lib/python3.12/site-packages/torch/jit/_freeze.py:106: FutureWarning: `torch.jit.freeze` is deprecated. Please use `torch.compile` instead.
+    warnings.warn(
+
+tests/test_deployment.py::test_export_parity_normalization_and_source_preservation[32-torchscript_fp32]
+tests/test_deployment.py::test_export_parity_normalization_and_source_preservation[4-torchscript_fp32]
+tests/test_deployment.py::test_export_parity_normalization_and_source_preservation[8-torchscript_fp32]
+  /Users/alanmozhoor/Documents/quantrl-fetch/.venv/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [2] tests/test_deployment.py:77: No implicit FP32 quantization
+SKIPPED [4] tests/test_deployment.py:79: Packed nibble export requires 4-bit grid
+SKIPPED [1] tests/test_devices.py:58: cuda is not available on this machine
+SKIPPED [4] tests/test_devices.py:63: cuda is not available on this machine
+SKIPPED [1] tests/test_devices.py:85: cuda is not available on this machine
+SKIPPED [1] tests/test_devices.py:99: cuda is not available on this machine
+SKIPPED [1] tests/test_devices.py:112: cuda is not available on this machine
+SKIPPED [1] tests/test_devices.py:126: cuda is not available on this machine
+SKIPPED [1] tests/test_devices.py:146: cuda is not available on this machine
+SKIPPED [2] tests/test_rendering.py:123: EGL and OSMesa only exist on Linux
+373 passed, 18 skipped, 12 warnings in 69.29s (0:01:09)

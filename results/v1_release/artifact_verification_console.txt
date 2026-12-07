@@ -1,0 +1,45 @@
+{
+  "integrity_files": 2677,
+  "status": "PASS",
+  "policy_execution": true,
+  "smoke": [
+    {
+      "checkpoint": "runs/fetch_reach_fp32_seed0/checkpoint.pt",
+      "finite_bounded_actions": true
+    },
+    {
+      "checkpoint": "runs/distillation_v1/reach_seed0/w4/bc/checkpoint.pt",
+      "finite_bounded_actions": true
+    },
+    {
+      "checkpoint": "runs/distillation_v1/reach_seed0/w4/kd_rl_seed0/checkpoint.pt",
+      "finite_bounded_actions": true
+    },
+    {
+      "export": "runs/deployment_ort4/reach_qat4/ort_packed4",
+      "inputs": 32,
+      "max_abs_error": 1.1920928955078125e-07,
+      "tolerance": 0.0001
+    },
+    {
+      "checkpoint": "runs/fetch_push_fp32_seed0/checkpoint.pt",
+      "finite_bounded_actions": true
+    },
+    {
+      "checkpoint": "runs/distillation_v1/push_seed0/w4/bc/checkpoint.pt",
+      "finite_bounded_actions": true
+    },
+    {
+      "checkpoint": "runs/distillation_v1/push_seed0/w4/kd_rl_seed0/checkpoint.pt",
+      "finite_bounded_actions": true
+    },
+    {
+      "export": "runs/deployment_ort4/push_qat4/ort_packed4",
+      "inputs": 32,
+      "max_abs_error": 1.1920928955078125e-07,
+      "tolerance": 0.0001
+    }
+  ],
+  "scope": "Load/action/parity smoke only; no retraining or closed-loop success estimate."
+}
+

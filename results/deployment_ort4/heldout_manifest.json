@@ -1,0 +1,50 @@
+[
+  {
+    "artifact": "runs/deployment_ort4/reach_qat4/ort_fp32",
+    "files": {
+      "manifest.json": "eb31f810ac5203cf1d05ab7f1cec28e1d11119233d3a5821dd8a69e4c8c3eab8",
+      "actor.onnx": "9b5af79e40ed33de994707df347acc9f64ef81992afd89debf314dc16217a605"
+    },
+    "checkpoint_sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71"
+  },
+  {
+    "artifact": "runs/deployment_ort4/reach_qat4/ort_int8",
+    "files": {
+      "manifest.json": "0e1e8107b28f1d7383671c0a5686a2a6867c41e0229a2bb2e93f71e92f0cbc7d",
+      "actor.onnx": "386c4ad5308f0da31c7d4bb33e085d81691013fcd9c884fdc936275bd61f1930"
+    },
+    "checkpoint_sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71"
+  },
+  {
+    "artifact": "runs/deployment_ort4/reach_qat4/ort_packed4",
+    "files": {
+      "manifest.json": "8cdc92579a54cfad456d2d1a9dc5557e9d5255dde557e61eeb022e29c4ed5acd",
+      "actor.onnx": "87f2837bf566b96f0a16c948cb12f34a07f0f06fca9a834390dc646ca2affa5a"
+    },
+    "checkpoint_sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71"
+  },
+  {
+    "artifact": "runs/deployment_ort4/push_qat4/ort_fp32",
+    "files": {
+      "manifest.json": "33a5022cdc49c77162a1fed54fc18f82a8ec4b8564e9558de7df20976be869f7",
+      "actor.onnx": "c899d8dfd23f5df3afe02182b2e0185385f29742b54758aebf87abe96d19e5f0"
+    },
+    "checkpoint_sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5"
+  },
+  {
+    "artifact": "runs/deployment_ort4/push_qat4/ort_int8",
+    "files": {
+      "manifest.json": "b11970a18a1f2ef5d736fb10a1a3dfa3da42e91922f3984862e898b07f764901",
+      "actor.onnx": "2b4cf503b598b32f0a66a4ad9a91847a75c4d433ffcd51fda00df56d829714f5"
+    },
+    "checkpoint_sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5"
+  },
+  {
+    "artifact": "runs/deployment_ort4/push_qat4/ort_packed4",
+    "files": {
+      "manifest.json": "e908c3c440950a4e0d6bc951c448c6133b4612dd45d99682f0d66e198b5bce2f",
+      "actor.onnx": "35e738e8613f48da1e0074d366d576891fb2c3acb74026044b8fb7c0a6ab8000"
+    },
+    "checkpoint_sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5"
+  }
+]

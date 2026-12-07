@@ -1,6 +1,8 @@
 # Roadmap
 
-Each phase lands on main through its own pull requests. A box is checked only after the work is merged and, where it involves numbers, after those numbers come from a real run.
+V1 scientific scope and local integration are complete on `release/v1-integration`.
+Checked items indicate implemented and validated work, not remote publication or a
+merge into main. Public integration, tagging and publication require approval.
 
 ## Phase 0: setup
 
@@ -42,17 +44,51 @@ Each phase lands on main through its own pull requests. A box is checked only af
 - [x] QAT from scratch
 - [x] Sweep over bit width and method, tidy CSV in results/ (FetchReach)
 - [x] PTQ grid on FetchPush
-- [x] QAT sweep on FetchPush (QAT from scratch keeps 96 percent at 5 bits)
+- [x] QAT sweep on FetchPush (corrected-grid QAT scratch averages 98.7 percent at 5 bits)
 - [x] Success rate versus bit width plot with one line per method and shaded intervals
 - [x] Side-by-side video of an fp32 policy and a low-bit policy
 
 ## Phase 5: post-training
 
-- [ ] Expert dataset from the fp32 policy
-- [ ] Behavior cloning student with a quantized actor
-- [ ] Choose and document an online post-training method here before implementing it (residual RL first, RLPD if time allows)
-- [ ] Measure whether post-training recovers low-bit performance
+- [x] Expert dataset from the fp32 policy
+- [x] Behavior cloning student with a quantized actor
+- [x] Registered SAC/HER continuation protocol (supersedes the earlier residual-RL suggestion)
+- [x] Measure whether post-training recovers low-bit performance
 
 ## Phase 6: final write-up
 
-- [ ] README with results table, charts, embedded clips, reproduction steps, limitations, and citations
+- [x] README with results table, charts, embedded clips, reproduction steps, limitations, and citations
+
+
+### Phase 5 local research branch progress
+
+The completed distillation study implements teacher dataset
+collection, quantized behavioral distillation, exact checkpoint/resume, and SAC +
+HER continuation (chosen in response to the V1 experiment request, superseding the
+earlier residual-RL suggestion). Three-seed development pilots target Reach 3/4
+bits and Push 4/5 bits. See `docs/DISTILLATION_PROTOCOL.md` and
+`results/distillation_v1/REPORT.md`. This work is included in the local V1 integration.
+The frozen evaluation completed 7,800 initial held-out episodes plus 2,400
+corrected-grid historical QAT context episodes; see
+`results/distillation_v1/heldout/REPORT.md`. Longer-budget convergence is not established. Public merge/release approval remains pending.
+
+
+### Local deployment execution study
+
+The completed deployment study exports existing actors without retraining and tests
+actual INT8 matrix products, FP16 graphs, packed 4-bit ONNX/MLX kernels, and Core ML
+compression. The study records batch-1/8/64 timings, cold process costs, footprints,
+parity, and 6,900 held-out closed-loop episodes. See
+`results/deployment_report/REPORT.md`. Low-bit storage helps; a consistent batch-1
+latency benefit over optimized FP32 CPU inference is not established. Local validation and handoff are complete; publication approval remains pending; physical robot deployment remains a separate V2 objective.
+
+## V1 release preparation
+
+- [x] Verified recovery copy and artifact checksums
+- [x] Completed research ancestry integrated without divergent changes
+- [x] Scientific arithmetic, provenance, precision and independence audited
+- [x] Consolidated reports, figures, media and reproducibility package
+- [x] Integrated tests, attribution scan and local-only trailer safeguard
+- [ ] User approval for publication, artifact hosting and public integration
+
+See `docs/v1/RELEASE_CHECKLIST.md`. No V2 work has begun.

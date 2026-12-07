@@ -1,0 +1,5798 @@
+[
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_finetune_w2a2_seed0/checkpoint.pt",
+    "sha256": "8f1a741d5450a01ff0962d33eb99cdb3f62ec7ef582242315f3fcea5e4d01194",
+    "config": {
+      "name": "fetch_push_fp32_qat_finetune_w2a2",
+      "seed": 0,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 2,
+        "activation_bits": 2,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 100000,
+        "random_steps": 0,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 10000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_push_fp32_seed0/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_finetune_w2a2_seed1/checkpoint.pt",
+    "sha256": "0555ce29d0ed00f778372626cdac6b3313f474d8071cd8d916b84b9cedb3c882",
+    "config": {
+      "name": "fetch_push_fp32_qat_finetune_w2a2",
+      "seed": 1,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 2,
+        "activation_bits": 2,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 100000,
+        "random_steps": 0,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 10000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_push_fp32_seed1/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_finetune_w2a2_seed2/checkpoint.pt",
+    "sha256": "3db3e2b6c4778712231d1d4a71e5f2a425453a4982c6111335eba1b123446743",
+    "config": {
+      "name": "fetch_push_fp32_qat_finetune_w2a2",
+      "seed": 2,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 2,
+        "activation_bits": 2,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 100000,
+        "random_steps": 0,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 10000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_push_fp32_seed2/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_finetune_w3a3_seed0/checkpoint.pt",
+    "sha256": "33985361bdd0dc217111330f16b5a1e1d51518fcd0df3a5f9612157b9f8ea72f",
+    "config": {
+      "name": "fetch_push_fp32_qat_finetune_w3a3",
+      "seed": 0,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 3,
+        "activation_bits": 3,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 100000,
+        "random_steps": 0,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 10000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_push_fp32_seed0/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_finetune_w3a3_seed1/checkpoint.pt",
+    "sha256": "4e7b3346d3d841ebf7e083f6540ac4e214c2d8cf9c712c397b5f1f78999bfb0f",
+    "config": {
+      "name": "fetch_push_fp32_qat_finetune_w3a3",
+      "seed": 1,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 3,
+        "activation_bits": 3,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 100000,
+        "random_steps": 0,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 10000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_push_fp32_seed1/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_finetune_w3a3_seed2/checkpoint.pt",
+    "sha256": "a757c4a30cc93783f97bef9d4b44cc7fbed49de1415c5839804927720e966421",
+    "config": {
+      "name": "fetch_push_fp32_qat_finetune_w3a3",
+      "seed": 2,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 3,
+        "activation_bits": 3,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 100000,
+        "random_steps": 0,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 10000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_push_fp32_seed2/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_finetune_w4a4_seed0/checkpoint.pt",
+    "sha256": "b7e1ba3a42c2030bea93f8397609e574ec1f7aba634938229d7c21575f7ac516",
+    "config": {
+      "name": "fetch_push_fp32_qat_finetune_w4a4",
+      "seed": 0,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 4,
+        "activation_bits": 4,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 100000,
+        "random_steps": 0,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 10000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_push_fp32_seed0/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_finetune_w4a4_seed1/checkpoint.pt",
+    "sha256": "635aaee88deb01d06135e0b85a587049fe6296b599c8b875992c95d858353d7b",
+    "config": {
+      "name": "fetch_push_fp32_qat_finetune_w4a4",
+      "seed": 1,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 4,
+        "activation_bits": 4,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 100000,
+        "random_steps": 0,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 10000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_push_fp32_seed1/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_finetune_w4a4_seed2/checkpoint.pt",
+    "sha256": "156ea39ea141748df22a60abb01bfa99864b14041339059e6bebf2fac99c6ad4",
+    "config": {
+      "name": "fetch_push_fp32_qat_finetune_w4a4",
+      "seed": 2,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 4,
+        "activation_bits": 4,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 100000,
+        "random_steps": 0,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 10000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_push_fp32_seed2/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_finetune_w5a5_seed0/checkpoint.pt",
+    "sha256": "f8f3db73d55c82eb22bbc1a4b3b1ceb66ed8bd412cc331842354c4ba0a00bf3a",
+    "config": {
+      "name": "fetch_push_fp32_qat_finetune_w5a5",
+      "seed": 0,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 5,
+        "activation_bits": 5,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 100000,
+        "random_steps": 0,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 10000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_push_fp32_seed0/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_finetune_w5a5_seed1/checkpoint.pt",
+    "sha256": "5ac98293d04ef56b4ff5bf01c455bf66a451f3585c96dda7e9a0be0dd5a156c4",
+    "config": {
+      "name": "fetch_push_fp32_qat_finetune_w5a5",
+      "seed": 1,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 5,
+        "activation_bits": 5,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 100000,
+        "random_steps": 0,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 10000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_push_fp32_seed1/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_finetune_w5a5_seed2/checkpoint.pt",
+    "sha256": "8f91f095e66aae0665b850bc0cd59445f155370e289577f97b080ff03fd9743c",
+    "config": {
+      "name": "fetch_push_fp32_qat_finetune_w5a5",
+      "seed": 2,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 5,
+        "activation_bits": 5,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 100000,
+        "random_steps": 0,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 10000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_push_fp32_seed2/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_finetune_w6a6_seed0/checkpoint.pt",
+    "sha256": "ce94f1b712f5f55a9c5c557dcce0778c1b4deeab167cd6f10ee63685dfd85186",
+    "config": {
+      "name": "fetch_push_fp32_qat_finetune_w6a6",
+      "seed": 0,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 6,
+        "activation_bits": 6,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 100000,
+        "random_steps": 0,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 10000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_push_fp32_seed0/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_finetune_w6a6_seed1/checkpoint.pt",
+    "sha256": "36538c17f25a5f251e99adee27d237fe948573b9099627dc7d96a12fac981d54",
+    "config": {
+      "name": "fetch_push_fp32_qat_finetune_w6a6",
+      "seed": 1,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 6,
+        "activation_bits": 6,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 100000,
+        "random_steps": 0,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 10000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_push_fp32_seed1/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_finetune_w6a6_seed2/checkpoint.pt",
+    "sha256": "0cd57f49d83ae4d6814ce3edd663151337d7849ea1a11295b54da15d5d727681",
+    "config": {
+      "name": "fetch_push_fp32_qat_finetune_w6a6",
+      "seed": 2,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 6,
+        "activation_bits": 6,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 100000,
+        "random_steps": 0,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 10000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_push_fp32_seed2/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_finetune_w8a8_seed0/checkpoint.pt",
+    "sha256": "a5cd0e89e087546bfea60a20f1284a90bffab3778cb251f830f49c6c192b3b00",
+    "config": {
+      "name": "fetch_push_fp32_qat_finetune_w8a8",
+      "seed": 0,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 8,
+        "activation_bits": 8,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 100000,
+        "random_steps": 0,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 10000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_push_fp32_seed0/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_finetune_w8a8_seed1/checkpoint.pt",
+    "sha256": "2d1ab150917224cf50fcab3ff2b74ca95223131d2b37033ce2b05ab72a39d1c6",
+    "config": {
+      "name": "fetch_push_fp32_qat_finetune_w8a8",
+      "seed": 1,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 8,
+        "activation_bits": 8,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 100000,
+        "random_steps": 0,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 10000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_push_fp32_seed1/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_finetune_w8a8_seed2/checkpoint.pt",
+    "sha256": "587db78e6f0060c3f5db8bb8db8158eda070779f06f1f76fdcd1d8461b67d478",
+    "config": {
+      "name": "fetch_push_fp32_qat_finetune_w8a8",
+      "seed": 2,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 8,
+        "activation_bits": 8,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 100000,
+        "random_steps": 0,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 10000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_push_fp32_seed2/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_scratch_w2a2_seed0/checkpoint.pt",
+    "sha256": "523b4e0b18d11233fa058f4dbdf50bc93f0d6cda266c3fc94046d5d591ebc4fc",
+    "config": {
+      "name": "fetch_push_fp32_qat_scratch_w2a2",
+      "seed": 0,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 2,
+        "activation_bits": 2,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 1000000,
+        "random_steps": 10000,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 20000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_scratch_w2a2_seed1/checkpoint.pt",
+    "sha256": "95118b90f32dd1d141f2377b2b7cacbb5701b4ca32039f7e756eb1c54cb4d915",
+    "config": {
+      "name": "fetch_push_fp32_qat_scratch_w2a2",
+      "seed": 1,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 2,
+        "activation_bits": 2,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 1000000,
+        "random_steps": 10000,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 20000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_scratch_w2a2_seed2/checkpoint.pt",
+    "sha256": "af709b53fcb92d3a561fc0e341efb4a2ef59f9b4d8b6333b0999ef41cc600b7e",
+    "config": {
+      "name": "fetch_push_fp32_qat_scratch_w2a2",
+      "seed": 2,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 2,
+        "activation_bits": 2,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 1000000,
+        "random_steps": 10000,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 20000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_scratch_w3a3_seed0/checkpoint.pt",
+    "sha256": "29a4bbcdb9fe5d84c57e0daac20dd103ba481a01a2090041f11fd4b3f69e33f9",
+    "config": {
+      "name": "fetch_push_fp32_qat_scratch_w3a3",
+      "seed": 0,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 3,
+        "activation_bits": 3,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 1000000,
+        "random_steps": 10000,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 20000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_scratch_w3a3_seed1/checkpoint.pt",
+    "sha256": "2a4429043a1e87ec4708431daa4922d01e6bcba2490dfed08f1e8e1fa0af1242",
+    "config": {
+      "name": "fetch_push_fp32_qat_scratch_w3a3",
+      "seed": 1,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 3,
+        "activation_bits": 3,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 1000000,
+        "random_steps": 10000,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 20000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_scratch_w3a3_seed2/checkpoint.pt",
+    "sha256": "953e932515e79957b7de326a7a9a5ed121dbe1edd046223fafd07994932a8fc1",
+    "config": {
+      "name": "fetch_push_fp32_qat_scratch_w3a3",
+      "seed": 2,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 3,
+        "activation_bits": 3,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 1000000,
+        "random_steps": 10000,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 20000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_scratch_w4a4_seed0/checkpoint.pt",
+    "sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5",
+    "config": {
+      "name": "fetch_push_fp32_qat_scratch_w4a4",
+      "seed": 0,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 4,
+        "activation_bits": 4,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 1000000,
+        "random_steps": 10000,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 20000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_scratch_w4a4_seed1/checkpoint.pt",
+    "sha256": "65a35bb052abbfc6e8794aae56df3a4bb9ba4cb7639b44bb3be7c84a9ff134f2",
+    "config": {
+      "name": "fetch_push_fp32_qat_scratch_w4a4",
+      "seed": 1,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 4,
+        "activation_bits": 4,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 1000000,
+        "random_steps": 10000,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 20000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_scratch_w4a4_seed2/checkpoint.pt",
+    "sha256": "b72e2832991e7f5132c2a37eef476eedcff78f5402d4028e1f7d61f1ed4b63c0",
+    "config": {
+      "name": "fetch_push_fp32_qat_scratch_w4a4",
+      "seed": 2,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 4,
+        "activation_bits": 4,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 1000000,
+        "random_steps": 10000,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 20000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_scratch_w5a5_seed0/checkpoint.pt",
+    "sha256": "480fe1926cae69e5183cad7d1093af01ef760b7399b620ef65aa71f0829f2b15",
+    "config": {
+      "name": "fetch_push_fp32_qat_scratch_w5a5",
+      "seed": 0,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 5,
+        "activation_bits": 5,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 1000000,
+        "random_steps": 10000,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 20000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_scratch_w5a5_seed1/checkpoint.pt",
+    "sha256": "37a57a788e1601b17a4c90f584b5c7ecfd297cab8599abac1a11b447c5304ff5",
+    "config": {
+      "name": "fetch_push_fp32_qat_scratch_w5a5",
+      "seed": 1,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 5,
+        "activation_bits": 5,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 1000000,
+        "random_steps": 10000,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 20000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_scratch_w5a5_seed2/checkpoint.pt",
+    "sha256": "bb3d786dac3975512a50d9ea961de8c8d5d62cc46a6ea8ac0fe17fffee101f52",
+    "config": {
+      "name": "fetch_push_fp32_qat_scratch_w5a5",
+      "seed": 2,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 5,
+        "activation_bits": 5,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 1000000,
+        "random_steps": 10000,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 20000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_scratch_w6a6_seed0/checkpoint.pt",
+    "sha256": "0c5688b36b5c668fac9eab9110dddf50b6cff2ea4321b710d8dcafbb033df6ac",
+    "config": {
+      "name": "fetch_push_fp32_qat_scratch_w6a6",
+      "seed": 0,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 6,
+        "activation_bits": 6,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 1000000,
+        "random_steps": 10000,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 20000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_scratch_w6a6_seed1/checkpoint.pt",
+    "sha256": "5c4e1de9bc8c65a9528f8aab7e46482b7833ff5e612d64fd5fadbed28b51a5b6",
+    "config": {
+      "name": "fetch_push_fp32_qat_scratch_w6a6",
+      "seed": 1,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 6,
+        "activation_bits": 6,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 1000000,
+        "random_steps": 10000,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 20000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_scratch_w6a6_seed2/checkpoint.pt",
+    "sha256": "dddcb0a53a4bf23f342981c628f0f8d43b92c364b533c962169e4ee534e5ad2b",
+    "config": {
+      "name": "fetch_push_fp32_qat_scratch_w6a6",
+      "seed": 2,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 6,
+        "activation_bits": 6,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 1000000,
+        "random_steps": 10000,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 20000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_scratch_w8a8_seed0/checkpoint.pt",
+    "sha256": "2128025f022275b5516a3d772032a049272a3e792fa69ea667018bbc62233a74",
+    "config": {
+      "name": "fetch_push_fp32_qat_scratch_w8a8",
+      "seed": 0,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 8,
+        "activation_bits": 8,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 1000000,
+        "random_steps": 10000,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 20000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_scratch_w8a8_seed1/checkpoint.pt",
+    "sha256": "ac978623fa0493321d5efb54acebd4f672b2f94eeaed1d9f2258d1278497578e",
+    "config": {
+      "name": "fetch_push_fp32_qat_scratch_w8a8",
+      "seed": 1,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 8,
+        "activation_bits": 8,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 1000000,
+        "random_steps": 10000,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 20000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_push_fp32_qat_scratch_w8a8_seed2/checkpoint.pt",
+    "sha256": "3b8f764e8aaa116b04a042bedf04489d24c76ef29944a9bf4a70dcb02f44b19c",
+    "config": {
+      "name": "fetch_push_fp32_qat_scratch_w8a8",
+      "seed": 2,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchPush-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 512,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 8,
+        "activation_bits": 8,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 1000000,
+        "random_steps": 10000,
+        "update_after": 10000,
+        "updates_per_step": 0.5,
+        "eval_interval": 20000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 25,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_finetune_w2a2_seed0/checkpoint.pt",
+    "sha256": "74095b5815ce219f133f96cc261be5834c8bbb946e3ce4c63ec30138cc4eddc2",
+    "config": {
+      "name": "fetch_reach_fp32_qat_finetune_w2a2",
+      "seed": 0,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 2,
+        "activation_bits": 2,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 10000,
+        "random_steps": 0,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_reach_fp32_seed0/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_finetune_w2a2_seed1/checkpoint.pt",
+    "sha256": "f1882dde47727ca131bfeda27afa184a38adcb3c4cdaac9db56b8ce3338d656b",
+    "config": {
+      "name": "fetch_reach_fp32_qat_finetune_w2a2",
+      "seed": 1,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 2,
+        "activation_bits": 2,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 10000,
+        "random_steps": 0,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_reach_fp32_seed1/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_finetune_w2a2_seed2/checkpoint.pt",
+    "sha256": "b8284aa824a04234976492bf314dac1dc94e74d0a0a5de11599ee6f4c2cb86ab",
+    "config": {
+      "name": "fetch_reach_fp32_qat_finetune_w2a2",
+      "seed": 2,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 2,
+        "activation_bits": 2,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 10000,
+        "random_steps": 0,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_reach_fp32_seed2/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_finetune_w3a3_seed0/checkpoint.pt",
+    "sha256": "0fd361efd31e2d5791edbf1fa6dfdac8d2f6f7baef025fa20b52deda16c3696e",
+    "config": {
+      "name": "fetch_reach_fp32_qat_finetune_w3a3",
+      "seed": 0,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 3,
+        "activation_bits": 3,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 10000,
+        "random_steps": 0,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_reach_fp32_seed0/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_finetune_w3a3_seed1/checkpoint.pt",
+    "sha256": "5f39f20645bf612df1e0849ba5c96aef1c30437dbadf15e0452863323dfc76d2",
+    "config": {
+      "name": "fetch_reach_fp32_qat_finetune_w3a3",
+      "seed": 1,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 3,
+        "activation_bits": 3,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 10000,
+        "random_steps": 0,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_reach_fp32_seed1/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_finetune_w3a3_seed2/checkpoint.pt",
+    "sha256": "8a1a57abb0339d573145bfb28b6be9f903ecf024d4e1a716e3a9bc16781586de",
+    "config": {
+      "name": "fetch_reach_fp32_qat_finetune_w3a3",
+      "seed": 2,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 3,
+        "activation_bits": 3,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 10000,
+        "random_steps": 0,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_reach_fp32_seed2/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_finetune_w4a4_seed0/checkpoint.pt",
+    "sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71",
+    "config": {
+      "name": "fetch_reach_fp32_qat_finetune_w4a4",
+      "seed": 0,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 4,
+        "activation_bits": 4,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 10000,
+        "random_steps": 0,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_reach_fp32_seed0/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_finetune_w4a4_seed1/checkpoint.pt",
+    "sha256": "f5c920390921ffe93204145ba608f65dcfb7fd6e3c6e614c680e897a58639191",
+    "config": {
+      "name": "fetch_reach_fp32_qat_finetune_w4a4",
+      "seed": 1,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 4,
+        "activation_bits": 4,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 10000,
+        "random_steps": 0,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_reach_fp32_seed1/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_finetune_w4a4_seed2/checkpoint.pt",
+    "sha256": "a867bad6bda683b0069fc627fa41735ce5c73caad7eb15c4f4f74113c6ebb009",
+    "config": {
+      "name": "fetch_reach_fp32_qat_finetune_w4a4",
+      "seed": 2,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 4,
+        "activation_bits": 4,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 10000,
+        "random_steps": 0,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_reach_fp32_seed2/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_finetune_w5a5_seed0/checkpoint.pt",
+    "sha256": "899d3c26cb0ac403e828ede48bed7a9a9d547df438dd1085d350d05f08c4eac8",
+    "config": {
+      "name": "fetch_reach_fp32_qat_finetune_w5a5",
+      "seed": 0,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 5,
+        "activation_bits": 5,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 10000,
+        "random_steps": 0,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_reach_fp32_seed0/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_finetune_w5a5_seed1/checkpoint.pt",
+    "sha256": "1740612b3dde2810d60c44f7c2a84db99f450c0f26248e1836f485ab87fbbd13",
+    "config": {
+      "name": "fetch_reach_fp32_qat_finetune_w5a5",
+      "seed": 1,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 5,
+        "activation_bits": 5,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 10000,
+        "random_steps": 0,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_reach_fp32_seed1/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_finetune_w5a5_seed2/checkpoint.pt",
+    "sha256": "139a0046e297276da653c7370e5f5e1e3f510908f6ac2477e985f811ca07821f",
+    "config": {
+      "name": "fetch_reach_fp32_qat_finetune_w5a5",
+      "seed": 2,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 5,
+        "activation_bits": 5,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 10000,
+        "random_steps": 0,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_reach_fp32_seed2/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_finetune_w6a6_seed0/checkpoint.pt",
+    "sha256": "853471244093c3ddfc74736408c039af7c7567ccd1c32e3a17ea3470b7b98447",
+    "config": {
+      "name": "fetch_reach_fp32_qat_finetune_w6a6",
+      "seed": 0,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 6,
+        "activation_bits": 6,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 10000,
+        "random_steps": 0,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_reach_fp32_seed0/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_finetune_w6a6_seed1/checkpoint.pt",
+    "sha256": "f64d1c900de19b8255f3df489ebb9be2f375df20a1ec429da5783a2e9de29041",
+    "config": {
+      "name": "fetch_reach_fp32_qat_finetune_w6a6",
+      "seed": 1,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 6,
+        "activation_bits": 6,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 10000,
+        "random_steps": 0,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_reach_fp32_seed1/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_finetune_w6a6_seed2/checkpoint.pt",
+    "sha256": "df83bf2eb62337c351bbcfc235f0d1b972ea17e825ed915259a5a9c80d3f7f70",
+    "config": {
+      "name": "fetch_reach_fp32_qat_finetune_w6a6",
+      "seed": 2,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 6,
+        "activation_bits": 6,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 10000,
+        "random_steps": 0,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_reach_fp32_seed2/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_finetune_w8a8_seed0/checkpoint.pt",
+    "sha256": "ea7635e4a459e275b79403a1248bd847e970966d6e48972dcafd96addd734c58",
+    "config": {
+      "name": "fetch_reach_fp32_qat_finetune_w8a8",
+      "seed": 0,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 8,
+        "activation_bits": 8,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 10000,
+        "random_steps": 0,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_reach_fp32_seed0/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_finetune_w8a8_seed1/checkpoint.pt",
+    "sha256": "9ab51e6b8f61de4c1eac4815465791e35476873f4439aded7af169f533a49941",
+    "config": {
+      "name": "fetch_reach_fp32_qat_finetune_w8a8",
+      "seed": 1,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 8,
+        "activation_bits": 8,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 10000,
+        "random_steps": 0,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_reach_fp32_seed1/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_finetune_w8a8_seed2/checkpoint.pt",
+    "sha256": "8846c89d1c7fb3b703e97db90fec4225924f7cb06193937b7c6854bb3e795073",
+    "config": {
+      "name": "fetch_reach_fp32_qat_finetune_w8a8",
+      "seed": 2,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_finetune",
+        "weight_bits": 8,
+        "activation_bits": 8,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 10000,
+        "random_steps": 0,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": "runs/fetch_reach_fp32_seed2/checkpoint.pt",
+        "eval_at_start": true,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_scratch_w2a2_seed0/checkpoint.pt",
+    "sha256": "6173a9e770ae1d9f4fc540b65129aef0e610a37fc09c1d01171125a7f28a8e69",
+    "config": {
+      "name": "fetch_reach_fp32_qat_scratch_w2a2",
+      "seed": 0,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 2,
+        "activation_bits": 2,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 30000,
+        "random_steps": 1000,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_scratch_w2a2_seed1/checkpoint.pt",
+    "sha256": "81684a633717076342f0970e015af0537aafdd80904a1c47798f717d7ca2f28f",
+    "config": {
+      "name": "fetch_reach_fp32_qat_scratch_w2a2",
+      "seed": 1,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 2,
+        "activation_bits": 2,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 30000,
+        "random_steps": 1000,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_scratch_w2a2_seed2/checkpoint.pt",
+    "sha256": "df3d3a68bbc36f6e3e95bde6a7c89caf21594f96af6d3b30add753e6e526b8a8",
+    "config": {
+      "name": "fetch_reach_fp32_qat_scratch_w2a2",
+      "seed": 2,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 2,
+        "activation_bits": 2,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 30000,
+        "random_steps": 1000,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_scratch_w3a3_seed0/checkpoint.pt",
+    "sha256": "fc4b14981da073af892fa8f3d2275d510635de3c70cfc217fd0cb4fb8c9f79ea",
+    "config": {
+      "name": "fetch_reach_fp32_qat_scratch_w3a3",
+      "seed": 0,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 3,
+        "activation_bits": 3,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 30000,
+        "random_steps": 1000,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_scratch_w3a3_seed1/checkpoint.pt",
+    "sha256": "eb6daf8b49fe9b025b148072d5df88ad1b021da8379668a4a95d5c869ad61073",
+    "config": {
+      "name": "fetch_reach_fp32_qat_scratch_w3a3",
+      "seed": 1,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 3,
+        "activation_bits": 3,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 30000,
+        "random_steps": 1000,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_scratch_w3a3_seed2/checkpoint.pt",
+    "sha256": "fa93643dd69a682074e599a13d74958c050e6cb1b969b02c79c4e26b2af5b2f2",
+    "config": {
+      "name": "fetch_reach_fp32_qat_scratch_w3a3",
+      "seed": 2,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 3,
+        "activation_bits": 3,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 30000,
+        "random_steps": 1000,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_scratch_w4a4_seed0/checkpoint.pt",
+    "sha256": "10061a4a3c346df79fc91aa5a84a07d488eadeb89a42dd8ec42a60c62a14579d",
+    "config": {
+      "name": "fetch_reach_fp32_qat_scratch_w4a4",
+      "seed": 0,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 4,
+        "activation_bits": 4,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 30000,
+        "random_steps": 1000,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_scratch_w4a4_seed1/checkpoint.pt",
+    "sha256": "4f15d8e013cafec2ac7b29610f4fa0911324a2ec87a3a58aeb1bdffa5db2e883",
+    "config": {
+      "name": "fetch_reach_fp32_qat_scratch_w4a4",
+      "seed": 1,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 4,
+        "activation_bits": 4,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 30000,
+        "random_steps": 1000,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_scratch_w4a4_seed2/checkpoint.pt",
+    "sha256": "f93ea715c41f3e1898829ef06920532fef2a06d0a193bc933911a480586edc49",
+    "config": {
+      "name": "fetch_reach_fp32_qat_scratch_w4a4",
+      "seed": 2,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 4,
+        "activation_bits": 4,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 30000,
+        "random_steps": 1000,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_scratch_w5a5_seed0/checkpoint.pt",
+    "sha256": "b2174a82336619a14715b6589dfe23d9208356f2547b96c98de256a143c4f5a3",
+    "config": {
+      "name": "fetch_reach_fp32_qat_scratch_w5a5",
+      "seed": 0,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 5,
+        "activation_bits": 5,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 30000,
+        "random_steps": 1000,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_scratch_w5a5_seed1/checkpoint.pt",
+    "sha256": "d013f9863fa0162304e15d110955ff27196333a11acf3ff33e3892cb61cfe518",
+    "config": {
+      "name": "fetch_reach_fp32_qat_scratch_w5a5",
+      "seed": 1,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 5,
+        "activation_bits": 5,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 30000,
+        "random_steps": 1000,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_scratch_w5a5_seed2/checkpoint.pt",
+    "sha256": "e5c07f53b3779043994dbacde064207565309dbd6c60a6a07b99b5a4c1845266",
+    "config": {
+      "name": "fetch_reach_fp32_qat_scratch_w5a5",
+      "seed": 2,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 5,
+        "activation_bits": 5,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 30000,
+        "random_steps": 1000,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_scratch_w6a6_seed0/checkpoint.pt",
+    "sha256": "cd11d5ddeea6f1dca5b03eb83e7aa7a1ff7a26d212f06363612687a1b514b6bb",
+    "config": {
+      "name": "fetch_reach_fp32_qat_scratch_w6a6",
+      "seed": 0,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 6,
+        "activation_bits": 6,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 30000,
+        "random_steps": 1000,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_scratch_w6a6_seed1/checkpoint.pt",
+    "sha256": "e15b4f394e68cfe6efaaec028bfb59131d18bddd8fe775294ef2968238e3036d",
+    "config": {
+      "name": "fetch_reach_fp32_qat_scratch_w6a6",
+      "seed": 1,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 6,
+        "activation_bits": 6,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 30000,
+        "random_steps": 1000,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_scratch_w6a6_seed2/checkpoint.pt",
+    "sha256": "b79422df981a956555b22231f65b2bedb5fb9c5e4ef165600701e47c03772950",
+    "config": {
+      "name": "fetch_reach_fp32_qat_scratch_w6a6",
+      "seed": 2,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 6,
+        "activation_bits": 6,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 30000,
+        "random_steps": 1000,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_scratch_w8a8_seed0/checkpoint.pt",
+    "sha256": "f650961f64272800bb466a5136485c6057bce2c61f5f9765d81ba872c8bf1a70",
+    "config": {
+      "name": "fetch_reach_fp32_qat_scratch_w8a8",
+      "seed": 0,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 8,
+        "activation_bits": 8,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 30000,
+        "random_steps": 1000,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_scratch_w8a8_seed1/checkpoint.pt",
+    "sha256": "05d4c3daa2fcb8940620fc9237c7d1cea9a7aa67f121898060b5f0fafe5ca1e4",
+    "config": {
+      "name": "fetch_reach_fp32_qat_scratch_w8a8",
+      "seed": 1,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 8,
+        "activation_bits": 8,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 30000,
+        "random_steps": 1000,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  },
+  {
+    "path": "runs/v2/fetch_reach_fp32_qat_scratch_w8a8_seed2/checkpoint.pt",
+    "sha256": "ee8773eef213e6cee6c6e4198dcfdb7b6303022c38765527e8f5825d7c7ddabc",
+    "config": {
+      "name": "fetch_reach_fp32_qat_scratch_w8a8",
+      "seed": 2,
+      "device": "cpu",
+      "deterministic": true,
+      "torch_threads": 1,
+      "output_dir": "runs/v2",
+      "env": {
+        "env_id": "FetchReach-v4",
+        "max_episode_steps": null,
+        "obs_clip": 200.0,
+        "normalized_clip": 5.0,
+        "normalizer_eps": 0.01
+      },
+      "sac": {
+        "hidden_sizes": [
+          256,
+          256
+        ],
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "alpha_lr": 0.001,
+        "gamma": 0.98,
+        "tau": 0.005,
+        "batch_size": 256,
+        "initial_alpha": 1.0,
+        "target_entropy": null,
+        "log_std_min": -20.0,
+        "log_std_max": 2.0,
+        "clip_q_target": true
+      },
+      "her": {
+        "replay_k": 4,
+        "buffer_episodes": 20000
+      },
+      "quant": {
+        "method": "qat_scratch",
+        "weight_bits": 8,
+        "activation_bits": 8,
+        "per_channel_weights": true,
+        "activation_ema_momentum": 0.99,
+        "quantize_critics": false,
+        "relu_activation_grid": "unsigned"
+      },
+      "train": {
+        "total_steps": 30000,
+        "random_steps": 1000,
+        "update_after": 1000,
+        "updates_per_step": 1.0,
+        "eval_interval": 1000,
+        "eval_episodes": 50,
+        "checkpoint_interval": 0,
+        "init_checkpoint": null,
+        "eval_at_start": false,
+        "resume": false
+      },
+      "eval": {
+        "episodes": 100,
+        "seed_offset": 1000000,
+        "calibration_seed_offset": 2000000,
+        "calibration_episodes": 20,
+        "bootstrap_resamples": 10000,
+        "confidence": 0.95
+      },
+      "logging": {
+        "wandb": false,
+        "wandb_mode": "offline",
+        "wandb_project": "quantrl-fetch"
+      }
+    },
+    "dimensions": {
+      "observation_dim": 10,
+      "goal_dim": 3,
+      "action_dim": 4,
+      "episode_length": 50
+    }
+  }
+]

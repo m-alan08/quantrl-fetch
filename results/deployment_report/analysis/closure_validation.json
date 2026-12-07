@@ -1,0 +1,11 @@
+{
+  "stage": "complete",
+  "original_files_checked": 813,
+  "changed_original_files": [],
+  "experiments_during_closure": 0,
+  "analysis_tests": "3 passed",
+  "static_checks": "ruff check and format repository-wide; mypy 4 changed Python files",
+  "html_validation": "69 B1 rows, case/runtime/batch filters; standalone",
+  "prior_full_suite": "366 passed, 18 skipped; unchanged record, not rerun",
+  "checkpoints_preserved": 158
+}

@@ -1,0 +1,29 @@
+{
+  "artifact_dir": "runs/deployment_ort4",
+  "results_dir": "results/deployment_ort4",
+  "warmup": 100,
+  "iterations": 300,
+  "repetitions": 3,
+  "cases": [
+    {
+      "name": "reach_qat4",
+      "task": "reach",
+      "checkpoint": "runs/v2/fetch_reach_fp32_qat_finetune_w4a4_seed0/checkpoint.pt",
+      "backends": [
+        "ort_fp32",
+        "ort_int8",
+        "ort_packed4"
+      ]
+    },
+    {
+      "name": "push_qat4",
+      "task": "push",
+      "checkpoint": "runs/v2/fetch_push_fp32_qat_scratch_w4a4_seed0/checkpoint.pt",
+      "backends": [
+        "ort_fp32",
+        "ort_int8",
+        "ort_packed4"
+      ]
+    }
+  ]
+}

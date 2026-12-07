@@ -1,0 +1,29 @@
+{
+  "seed": 0,
+  "git": {
+    "commit": "99de8d2ce519607565e70da3d9dcbe75e78c61d3",
+    "dirty": true
+  },
+  "packages": {
+    "torch": "2.14.1",
+    "numpy": "2.5.4",
+    "mujoco": "3.11.0",
+    "gymnasium": "1.4.0",
+    "gymnasium-robotics": "1.4.2",
+    "imageio": "2.38.1",
+    "matplotlib": "3.11.2",
+    "pandas": "3.0.6"
+  },
+  "python": "3.12.14",
+  "platform": "macOS-26.5-arm64-arm-64bit",
+  "machine": "arm64",
+  "processor": "arm",
+  "started_at": "2026-12-07T08:26:33.365324+00:00",
+  "device": "cpu",
+  "torch": "2.14.1",
+  "torch_cuda_build": null,
+  "torch_rocm_build": null,
+  "available_devices": [
+    "cpu"
+  ]
+}

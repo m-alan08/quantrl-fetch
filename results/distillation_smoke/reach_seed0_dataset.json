@@ -1,0 +1,17 @@
+{
+  "teacher": "runs/fetch_reach_fp32_seed0/checkpoint.pt",
+  "teacher_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5",
+  "teacher_steps": 30000,
+  "train_seeds": [
+    7000000,
+    7000001
+  ],
+  "validation_seeds": [
+    8000000,
+    8000001
+  ],
+  "train_transitions": 100,
+  "validation_transitions": 100,
+  "train_file": "runs/distillation_smoke/reach_seed0/train.pt",
+  "validation_file": "runs/distillation_smoke/reach_seed0/validation.pt"
+}

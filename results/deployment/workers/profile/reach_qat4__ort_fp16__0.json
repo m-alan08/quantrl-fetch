@@ -1,0 +1,187 @@
+{
+  "artifact": "runs/deployment_m5/reach_qat4/ort_fp16",
+  "backend": "ort_fp16",
+  "rep": 0,
+  "stage": "profile",
+  "runtime_load_ms": 17.09225,
+  "first_action_ms": 0.149083,
+  "process_start_to_first_action_ms": 51.853583,
+  "rss_before_load_bytes": 35094528,
+  "rss_after_first_action_bytes": 62537728,
+  "rss_delta_bytes": 27443200,
+  "loaded_array_bytes": 281616,
+  "timestamp_unix": 1796634236.564616,
+  "kernel_events": [
+    {
+      "name": "InsertedPrecisionFreeCast_as0_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Cast"
+    },
+    {
+      "name": "div0_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Div"
+    },
+    {
+      "name": "InsertedPrecisionFreeCast_div0_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Cast"
+    },
+    {
+      "name": "round0_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Round"
+    },
+    {
+      "name": "clip0_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Clip"
+    },
+    {
+      "name": "InsertedPrecisionFreeCast_clip0_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Cast"
+    },
+    {
+      "name": "dequant0_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Mul"
+    },
+    {
+      "name": "fused mm0/MatMulAddFusion_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "FusedGemm"
+    },
+    {
+      "name": "InsertedPrecisionFreeCast_as1_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Cast"
+    },
+    {
+      "name": "div1_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Div"
+    },
+    {
+      "name": "InsertedPrecisionFreeCast_div1_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Cast"
+    },
+    {
+      "name": "round1_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Round"
+    },
+    {
+      "name": "clip1_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Clip"
+    },
+    {
+      "name": "InsertedPrecisionFreeCast_clip1_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Cast"
+    },
+    {
+      "name": "dequant1_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Mul"
+    },
+    {
+      "name": "fused mm1/MatMulAddFusion_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "FusedGemm"
+    },
+    {
+      "name": "InsertedPrecisionFreeCast_as2_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Cast"
+    },
+    {
+      "name": "div2_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Div"
+    },
+    {
+      "name": "InsertedPrecisionFreeCast_div2_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Cast"
+    },
+    {
+      "name": "round2_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Round"
+    },
+    {
+      "name": "clip2_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Clip"
+    },
+    {
+      "name": "InsertedPrecisionFreeCast_clip2_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Cast"
+    },
+    {
+      "name": "dequant2_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Mul"
+    },
+    {
+      "name": "fused mm2/MatMulAddFusion_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "FusedGemm"
+    },
+    {
+      "name": "actions_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Cast"
+    }
+  ],
+  "optimized_ops": [
+    "Cast",
+    "Div",
+    "Cast",
+    "Round",
+    "Clip",
+    "Cast",
+    "Mul",
+    "FusedGemm",
+    "Cast",
+    "Div",
+    "Cast",
+    "Round",
+    "Clip",
+    "Cast",
+    "Mul",
+    "FusedGemm",
+    "Cast",
+    "Div",
+    "Cast",
+    "Round",
+    "Clip",
+    "Cast",
+    "Mul",
+    "FusedGemm",
+    "Cast"
+  ],
+  "initializer_bytes": 281630,
+  "initializer_types": [
+    "FLOAT16",
+    "FLOAT16",
+    "FLOAT16",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT16",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT16",
+    "FLOAT16",
+    "FLOAT16"
+  ],
+  "peak_rss_bytes": 79822848,
+  "rss_at_end_bytes": 79822848,
+  "parent_process_launch_to_exit_ms": 101.53020732104778
+}

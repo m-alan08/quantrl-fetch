@@ -1,0 +1,49 @@
+AdroitHandRelocateDense-v1, AdroitHandHammerDense-v1, AdroitHandDoorDense-v1 environment's reward functions were updated in v1.2.1 without an environment version update. Therefore, use gymnasium-robotics==1.2.0 for v1 reproducibility or use v2 in gymnasium-robotics>=1.4.3. See https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/220 for more details
+[qat_adaptive seed 0] step       0 eval success 0.40 return  -25.75 alpha nan time 1s
+[qat_adaptive seed 0] step     500 eval success 0.30 return  -33.05 alpha 0.0007 time 3s
+[qat_adaptive seed 0] step    1000 eval success 0.65 return  -29.80 alpha 0.0007 time 6s
+reach seed=0 bits=3 qat_adaptive: success=0.650
+[qat_adaptive seed 0] step       0 eval success 0.75 return   -9.30 alpha nan time 1s
+[qat_adaptive seed 0] step     500 eval success 0.90 return   -4.35 alpha 0.0007 time 3s
+[qat_adaptive seed 0] step    1000 eval success 0.95 return   -3.80 alpha 0.0007 time 6s
+reach seed=0 bits=4 qat_adaptive: success=0.950
+[qat_adaptive seed 1] step       0 eval success 0.50 return  -30.35 alpha nan time 1s
+[qat_adaptive seed 1] step     500 eval success 0.35 return  -25.40 alpha 0.0004 time 3s
+[qat_adaptive seed 1] step    1000 eval success 0.40 return  -28.30 alpha 0.0004 time 6s
+reach seed=1 bits=3 qat_adaptive: success=0.400
+[qat_adaptive seed 1] step       0 eval success 1.00 return   -3.65 alpha nan time 1s
+[qat_adaptive seed 1] step     500 eval success 0.95 return   -4.25 alpha 0.0004 time 3s
+[qat_adaptive seed 1] step    1000 eval success 1.00 return   -2.70 alpha 0.0004 time 6s
+reach seed=1 bits=4 qat_adaptive: success=1.000
+[qat_adaptive seed 2] step       0 eval success 0.55 return  -25.45 alpha nan time 1s
+[qat_adaptive seed 2] step     500 eval success 0.40 return  -28.65 alpha 0.0007 time 4s
+[qat_adaptive seed 2] step    1000 eval success 0.55 return  -25.75 alpha 0.0007 time 6s
+reach seed=2 bits=3 qat_adaptive: success=0.550
+[qat_adaptive seed 2] step       0 eval success 0.95 return   -5.15 alpha nan time 1s
+[qat_adaptive seed 2] step     500 eval success 0.95 return   -3.35 alpha 0.0007 time 4s
+[qat_adaptive seed 2] step    1000 eval success 1.00 return   -2.55 alpha 0.0007 time 6s
+reach seed=2 bits=4 qat_adaptive: success=1.000
+[qat_adaptive seed 0] step       0 eval success 0.30 return  -40.55 alpha nan time 2s
+[qat_adaptive seed 0] step     500 eval success 0.05 return  -46.90 alpha 0.0013 time 5s
+[qat_adaptive seed 0] step    1000 eval success 0.15 return  -46.50 alpha 0.0013 time 9s
+push seed=0 bits=4 qat_adaptive: success=0.150
+[qat_adaptive seed 0] step       0 eval success 0.80 return  -26.35 alpha nan time 2s
+[qat_adaptive seed 0] step     500 eval success 0.75 return  -20.10 alpha 0.0013 time 6s
+[qat_adaptive seed 0] step    1000 eval success 0.95 return  -18.00 alpha 0.0013 time 9s
+push seed=0 bits=5 qat_adaptive: success=0.950
+[qat_adaptive seed 1] step       0 eval success 0.35 return  -38.70 alpha nan time 2s
+[qat_adaptive seed 1] step     500 eval success 0.20 return  -41.00 alpha 0.0011 time 5s
+[qat_adaptive seed 1] step    1000 eval success 0.40 return  -38.15 alpha 0.0011 time 8s
+push seed=1 bits=4 qat_adaptive: success=0.400
+[qat_adaptive seed 1] step       0 eval success 0.90 return  -13.65 alpha nan time 2s
+[qat_adaptive seed 1] step     500 eval success 0.90 return  -14.80 alpha 0.0011 time 5s
+[qat_adaptive seed 1] step    1000 eval success 0.95 return  -11.85 alpha 0.0011 time 8s
+push seed=1 bits=5 qat_adaptive: success=0.950
+[qat_adaptive seed 2] step       0 eval success 0.20 return  -44.55 alpha nan time 2s
+[qat_adaptive seed 2] step     500 eval success 0.05 return  -46.70 alpha 0.0017 time 5s
+[qat_adaptive seed 2] step    1000 eval success 0.05 return  -47.50 alpha 0.0017 time 8s
+push seed=2 bits=4 qat_adaptive: success=0.050
+[qat_adaptive seed 2] step       0 eval success 0.80 return  -24.85 alpha nan time 2s
+[qat_adaptive seed 2] step     500 eval success 0.90 return  -18.10 alpha 0.0017 time 5s
+[qat_adaptive seed 2] step    1000 eval success 0.90 return  -16.75 alpha 0.0017 time 8s
+push seed=2 bits=5 qat_adaptive: success=0.900

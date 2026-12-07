@@ -1,0 +1,7 @@
+{
+  "invocation_wall_seconds": 3.5423638746142387,
+  "peak_rss_bytes": 437420032,
+  "artifact_bytes": 18757439,
+  "device": "cpu",
+  "torch_threads": 1
+}

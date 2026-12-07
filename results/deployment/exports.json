@@ -1,0 +1,3199 @@
+[
+  {
+    "backend": "torch_reference",
+    "checkpoint": "runs/fetch_reach_fp32_seed0/checkpoint.pt",
+    "checkpoint_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5",
+    "input_dim": 13,
+    "source_weight_bits": 32,
+    "source_activation_bits": 32,
+    "compiled": false,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 32,
+    "activation_operands": "FP32",
+    "accumulation": "FP32",
+    "arithmetic": "Floating point",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 281616,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 3148533,
+    "serialized_bytes": 3148533,
+    "artifact_note": "Research reference loads full training checkpoint; compare against slim torch_fp32 baseline",
+    "files": {
+      "weights.npz": "1e8c90f919aa2ac981ddfd59d92f4f45a6c14a5a72734eacad24693f242b7fd7",
+      "manifest.json": "dddb1aa3af5d79280399c23ba9abac5c5c2a908de3b90f197912e4e73e88c70c"
+    },
+    "case": "reach_fp32",
+    "task": "reach",
+    "artifact": "runs/deployment_m5/reach_fp32/torch_reference",
+    "inputs": "runs/deployment_m5/reach_fp32/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.014537916518747807,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "torch_fp32",
+    "checkpoint": "runs/fetch_reach_fp32_seed0/checkpoint.pt",
+    "checkpoint_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5",
+    "input_dim": 13,
+    "source_weight_bits": 32,
+    "source_activation_bits": 32,
+    "compiled": false,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 32,
+    "activation_operands": "FP32",
+    "accumulation": "FP32",
+    "arithmetic": "Floating point",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 281616,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 3148533,
+    "serialized_bytes": 286407,
+    "files": {
+      "weights.npz": "1e8c90f919aa2ac981ddfd59d92f4f45a6c14a5a72734eacad24693f242b7fd7",
+      "manifest.json": "dddb1aa3af5d79280399c23ba9abac5c5c2a908de3b90f197912e4e73e88c70c"
+    },
+    "case": "reach_fp32",
+    "task": "reach",
+    "artifact": "runs/deployment_m5/reach_fp32/torch_fp32",
+    "inputs": "runs/deployment_m5/reach_fp32/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.004845459014177322,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "torch_fp16",
+    "checkpoint": "runs/fetch_reach_fp32_seed0/checkpoint.pt",
+    "checkpoint_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5",
+    "input_dim": 13,
+    "source_weight_bits": 32,
+    "source_activation_bits": 32,
+    "compiled": false,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 16,
+    "activation_operands": "FP16 (boundary FP32)",
+    "accumulation": "Backend dependent; not verified at ISA level",
+    "arithmetic": "FP16 operand graph; runtime may promote operations",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 140808,
+    "parity_class": "Approximate FP16 export",
+    "source_checkpoint_bytes": 3148533,
+    "serialized_bytes": 145599,
+    "files": {
+      "weights.npz": "58c51319c22902b3c00cb11d96278219b5afb589730cb25c309d9ddff876a8a5",
+      "manifest.json": "b0cf00b6f2084304befcc66bb80bff0777f876d9c86a79092fbdcbbc86435264"
+    },
+    "case": "reach_fp32",
+    "task": "reach",
+    "artifact": "runs/deployment_m5/reach_fp32/torch_fp16",
+    "inputs": "runs/deployment_m5/reach_fp32/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.004431024193763733,
+        "action_mse": 6.743088079019799e-07,
+        "p99_abs_error": 0.0027191361878067255,
+        "fraction_actions_above_1e4": 1.0
+      },
+      "random": {
+        "max_abs_error": 0.01148831844329834,
+        "action_mse": 1.479388174630003e-06,
+        "p99_abs_error": 0.004985848441720009,
+        "fraction_actions_above_1e4": 0.8203125
+      },
+      "boundaries": {
+        "max_abs_error": 0.00033517181873321533,
+        "action_mse": 3.338673337793807e-08,
+        "p99_abs_error": 0.00033517181873321533,
+        "fraction_actions_above_1e4": 1.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.008951292373239994,
+    "parity_threshold_pass": false
+  },
+  {
+    "backend": "torchscript_fp32",
+    "checkpoint": "runs/fetch_reach_fp32_seed0/checkpoint.pt",
+    "checkpoint_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5",
+    "input_dim": 13,
+    "source_weight_bits": 32,
+    "source_activation_bits": 32,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 32,
+    "activation_operands": "FP32",
+    "accumulation": "FP32",
+    "arithmetic": "Floating point",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 281616,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 3148533,
+    "serialized_bytes": 288982,
+    "files": {
+      "actor.ts": "93077807cc855954dfb71b190fe2d34a537e653cb8cb978f37252212f978cdd5",
+      "manifest.json": "dddb1aa3af5d79280399c23ba9abac5c5c2a908de3b90f197912e4e73e88c70c"
+    },
+    "case": "reach_fp32",
+    "task": "reach",
+    "artifact": "runs/deployment_m5/reach_fp32/torchscript_fp32",
+    "inputs": "runs/deployment_m5/reach_fp32/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.2879925826564431,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "ort_fp32",
+    "checkpoint": "runs/fetch_reach_fp32_seed0/checkpoint.pt",
+    "checkpoint_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5",
+    "input_dim": 13,
+    "source_weight_bits": 32,
+    "source_activation_bits": 32,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 32,
+    "activation_operands": "FP32",
+    "accumulation": "FP32",
+    "arithmetic": "Floating point",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 281616,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 3148533,
+    "serialized_bytes": 285444,
+    "files": {
+      "manifest.json": "dddb1aa3af5d79280399c23ba9abac5c5c2a908de3b90f197912e4e73e88c70c",
+      "actor.onnx": "f66d15e4818fff993dfb68d308d09d4975ecd7763b5472ffd77bef00295c7e53"
+    },
+    "case": "reach_fp32",
+    "task": "reach",
+    "artifact": "runs/deployment_m5/reach_fp32/ort_fp32",
+    "inputs": "runs/deployment_m5/reach_fp32/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 7.748603820800781e-07,
+        "action_mse": 1.267516450007217e-14,
+        "p99_abs_error": 3.420640268814168e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 2.652406692504883e-06,
+        "action_mse": 8.63535656284338e-14,
+        "p99_abs_error": 1.541525080028805e-06,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 1.1920928955078125e-07,
+        "action_mse": 6.328271240363392e-15,
+        "p99_abs_error": 1.1920928955078125e-07,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.13516687508672476,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "ort_fp16",
+    "checkpoint": "runs/fetch_reach_fp32_seed0/checkpoint.pt",
+    "checkpoint_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5",
+    "input_dim": 13,
+    "source_weight_bits": 32,
+    "source_activation_bits": 32,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 16,
+    "activation_operands": "FP16 (boundary FP32)",
+    "accumulation": "Backend dependent; not verified at ISA level",
+    "arithmetic": "FP16 operand graph; runtime may promote operations",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 281616,
+    "parity_class": "Approximate FP16 export",
+    "source_checkpoint_bytes": 3148533,
+    "serialized_bytes": 144755,
+    "files": {
+      "manifest.json": "dddb1aa3af5d79280399c23ba9abac5c5c2a908de3b90f197912e4e73e88c70c",
+      "actor.onnx": "b15a157565ba871c835d09408efedcb52a0c85938c2877f310089c2c535f339f"
+    },
+    "case": "reach_fp32",
+    "task": "reach",
+    "artifact": "runs/deployment_m5/reach_fp32/ort_fp16",
+    "inputs": "runs/deployment_m5/reach_fp32/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.004123285412788391,
+        "action_mse": 6.830025540693896e-07,
+        "p99_abs_error": 0.0027816968504339457,
+        "fraction_actions_above_1e4": 0.993
+      },
+      "random": {
+        "max_abs_error": 0.008789144456386566,
+        "action_mse": 1.187394673252129e-06,
+        "p99_abs_error": 0.005417513661086559,
+        "fraction_actions_above_1e4": 0.59375
+      },
+      "boundaries": {
+        "max_abs_error": 0.00027327239513397217,
+        "action_mse": 2.0002801193186315e-08,
+        "p99_abs_error": 0.00027327239513397217,
+        "fraction_actions_above_1e4": 1.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.007764166221022606,
+    "parity_threshold_pass": false
+  },
+  {
+    "backend": "mlx_fp32",
+    "checkpoint": "runs/fetch_reach_fp32_seed0/checkpoint.pt",
+    "checkpoint_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5",
+    "input_dim": 13,
+    "source_weight_bits": 32,
+    "source_activation_bits": 32,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 32,
+    "activation_operands": "FP32",
+    "accumulation": "FP32",
+    "arithmetic": "Floating point",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 281616,
+    "mlx_enable_tf32": 0,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 3148533,
+    "serialized_bytes": 286407,
+    "files": {
+      "weights.npz": "1e8c90f919aa2ac981ddfd59d92f4f45a6c14a5a72734eacad24693f242b7fd7",
+      "manifest.json": "dddb1aa3af5d79280399c23ba9abac5c5c2a908de3b90f197912e4e73e88c70c"
+    },
+    "case": "reach_fp32",
+    "task": "reach",
+    "artifact": "runs/deployment_m5/reach_fp32/mlx_fp32",
+    "inputs": "runs/deployment_m5/reach_fp32/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 7.450580596923828e-07,
+        "action_mse": 1.2500252196464157e-14,
+        "p99_abs_error": 3.385136437827896e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 3.993511199951172e-06,
+        "action_mse": 1.7626698711747935e-13,
+        "p99_abs_error": 2.208724708907539e-06,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 1.1920928955078125e-07,
+        "action_mse": 6.494804694057166e-15,
+        "p99_abs_error": 1.1920928955078125e-07,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.15019058343023062,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "mlx_fp16",
+    "checkpoint": "runs/fetch_reach_fp32_seed0/checkpoint.pt",
+    "checkpoint_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5",
+    "input_dim": 13,
+    "source_weight_bits": 32,
+    "source_activation_bits": 32,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 16,
+    "activation_operands": "FP16 (boundary FP32)",
+    "accumulation": "Backend dependent; not verified at ISA level",
+    "arithmetic": "FP16 operand graph; runtime may promote operations",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 140808,
+    "mlx_enable_tf32": 0,
+    "parity_class": "Approximate FP16 export",
+    "source_checkpoint_bytes": 3148533,
+    "serialized_bytes": 145599,
+    "files": {
+      "weights.npz": "58c51319c22902b3c00cb11d96278219b5afb589730cb25c309d9ddff876a8a5",
+      "manifest.json": "b0cf00b6f2084304befcc66bb80bff0777f876d9c86a79092fbdcbbc86435264"
+    },
+    "case": "reach_fp32",
+    "task": "reach",
+    "artifact": "runs/deployment_m5/reach_fp32/mlx_fp16",
+    "inputs": "runs/deployment_m5/reach_fp32/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.004095365758985281,
+        "action_mse": 7.043645950943755e-07,
+        "p99_abs_error": 0.002891631331294775,
+        "fraction_actions_above_1e4": 0.999
+      },
+      "random": {
+        "max_abs_error": 0.009472358971834183,
+        "action_mse": 1.4340350844577188e-06,
+        "p99_abs_error": 0.006488802842795849,
+        "fraction_actions_above_1e4": 0.8203125
+      },
+      "boundaries": {
+        "max_abs_error": 0.00033517181873321533,
+        "action_mse": 3.338673337793807e-08,
+        "p99_abs_error": 0.00033517181873321533,
+        "fraction_actions_above_1e4": 1.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.3375440426170826,
+    "parity_threshold_pass": false
+  },
+  {
+    "backend": "coreml_fp32",
+    "checkpoint": "runs/fetch_reach_fp32_seed0/checkpoint.pt",
+    "checkpoint_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5",
+    "input_dim": 13,
+    "source_weight_bits": 32,
+    "source_activation_bits": 32,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 32,
+    "activation_operands": "FP32",
+    "accumulation": "FP32",
+    "arithmetic": "Floating point",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 281616,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "compute_units": "CPU_ONLY; no claim about Neural Engine placement",
+    "source_checkpoint_bytes": 3148533,
+    "serialized_bytes": 287861,
+    "files": {
+      "manifest.json": "dddb1aa3af5d79280399c23ba9abac5c5c2a908de3b90f197912e4e73e88c70c",
+      "actor.mlpackage/Manifest.json": "5216e58c6e73e48e8775feab85f95a2f4b75d20ab76ff3e3db275c82ef8f0435",
+      "actor.mlpackage/Data/com.apple.CoreML/model.mlmodel": "6de576734c73f52554da0d83b553858da9724437c59c3f045b130cd9bb4f6214",
+      "actor.mlpackage/Data/com.apple.CoreML/weights/weight.bin": "526bccd77f814f0cdddc225598c9a6f360b8b84d286f5b013ba544be6e929c56"
+    },
+    "case": "reach_fp32",
+    "task": "reach",
+    "artifact": "runs/deployment_m5/reach_fp32/coreml_fp32",
+    "inputs": "runs/deployment_m5/reach_fp32/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 8.046627044677734e-07,
+        "action_mse": 1.284483366973668e-14,
+        "p99_abs_error": 3.427371950692759e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 2.644956111907959e-06,
+        "action_mse": 8.363189291484344e-14,
+        "p99_abs_error": 1.5664101056245272e-06,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 1.1920928955078125e-07,
+        "action_mse": 5.162537064506978e-15,
+        "p99_abs_error": 1.1920928955078125e-07,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.3803337085992098,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "coreml_fp16",
+    "checkpoint": "runs/fetch_reach_fp32_seed0/checkpoint.pt",
+    "checkpoint_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5",
+    "input_dim": 13,
+    "source_weight_bits": 32,
+    "source_activation_bits": 32,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 16,
+    "activation_operands": "FP16 (boundary FP32)",
+    "accumulation": "Backend dependent; not verified at ISA level",
+    "arithmetic": "FP16 operand graph; runtime may promote operations",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 281616,
+    "parity_class": "Approximate FP16 export",
+    "compute_units": "CPU_ONLY; no claim about Neural Engine placement",
+    "source_checkpoint_bytes": 3148533,
+    "serialized_bytes": 147397,
+    "files": {
+      "manifest.json": "dddb1aa3af5d79280399c23ba9abac5c5c2a908de3b90f197912e4e73e88c70c",
+      "actor.mlpackage/Manifest.json": "d09c8be3709b9388a70e3a2c8666f4f6a22900da06214625db0708295d0718f4",
+      "actor.mlpackage/Data/com.apple.CoreML/model.mlmodel": "0463ba1a5f90e64367e4dd8780bb87941aef33b47e41286bf9578f4fad9f6f7a",
+      "actor.mlpackage/Data/com.apple.CoreML/weights/weight.bin": "e4cf117324daa6be11c7dabe0f5fcb6f7ac147c5dfbc9b09f87e467292ffebf0"
+    },
+    "case": "reach_fp32",
+    "task": "reach",
+    "artifact": "runs/deployment_m5/reach_fp32/coreml_fp16",
+    "inputs": "runs/deployment_m5/reach_fp32/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.004217436071485281,
+        "action_mse": 1.0980442084473907e-06,
+        "p99_abs_error": 0.002901823492720723,
+        "fraction_actions_above_1e4": 1.0
+      },
+      "random": {
+        "max_abs_error": 0.04436647891998291,
+        "action_mse": 1.3409159691946115e-05,
+        "p99_abs_error": 0.016862381249666214,
+        "fraction_actions_above_1e4": 1.0
+      },
+      "boundaries": {
+        "max_abs_error": 0.0006132721900939941,
+        "action_mse": 2.2966298729443224e-07,
+        "p99_abs_error": 0.0006132721900939941,
+        "fraction_actions_above_1e4": 1.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.2698085829615593,
+    "parity_threshold_pass": false
+  },
+  {
+    "backend": "coreml_w4",
+    "checkpoint": "runs/fetch_reach_fp32_seed0/checkpoint.pt",
+    "checkpoint_sha256": "aba3ddaeb84fc50b31fdddefd7d9ede837cc352319ed2833162ae54306b90af5",
+    "input_dim": 13,
+    "source_weight_bits": 32,
+    "source_activation_bits": 32,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 4,
+    "activation_operands": "FP16 (boundary FP32)",
+    "accumulation": "Backend dependent; not verified at ISA level",
+    "arithmetic": "Core ML floating-point computation with compressed weights",
+    "dequantization": "Core ML constexpr weight decompression; not integer arithmetic",
+    "native_low_precision_claim": "None; compression does not establish integer execution",
+    "logical_array_bytes": 281616,
+    "parity_class": "Explicit new Core ML weight-only PTQ; does not preserve QAT grid",
+    "compute_units": "CPU_ONLY; no claim about Neural Engine placement",
+    "source_checkpoint_bytes": 3148533,
+    "serialized_bytes": 43865,
+    "files": {
+      "manifest.json": "dddb1aa3af5d79280399c23ba9abac5c5c2a908de3b90f197912e4e73e88c70c",
+      "actor.mlpackage/Manifest.json": "470bed515027648ea4b3da21081ac45f6ecd99d21f4f30f139bbec4a4c66994a",
+      "actor.mlpackage/Data/com.apple.CoreML/model.mlmodel": "769d269c928aa7d57b3ad95092c667908bb5cd7371e9f24381f3ebad40bf62bc",
+      "actor.mlpackage/Data/com.apple.CoreML/weights/weight.bin": "5308c5a12d1f5bb9290a3712076ea8ca8f616e4e7f304470591296246378254f"
+    },
+    "case": "reach_fp32",
+    "task": "reach",
+    "artifact": "runs/deployment_m5/reach_fp32/coreml_w4",
+    "inputs": "runs/deployment_m5/reach_fp32/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.992602527141571,
+        "action_mse": 0.026462825015187263,
+        "p99_abs_error": 0.32296445965766907,
+        "fraction_actions_above_1e4": 1.0
+      },
+      "random": {
+        "max_abs_error": 1.9259147644042969,
+        "action_mse": 0.16485850512981415,
+        "p99_abs_error": 1.7139726877212524,
+        "fraction_actions_above_1e4": 0.921875
+      },
+      "boundaries": {
+        "max_abs_error": 0.10956786572933197,
+        "action_mse": 0.004135763738304377,
+        "p99_abs_error": 0.10956786572933197,
+        "fraction_actions_above_1e4": 1.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.5116851655766368,
+    "parity_threshold_pass": false
+  },
+  {
+    "backend": "torch_reference",
+    "checkpoint": "runs/v2/fetch_reach_fp32_qat_finetune_w4a4_seed0/checkpoint.pt",
+    "checkpoint_sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71",
+    "input_dim": 13,
+    "source_weight_bits": 4,
+    "source_activation_bits": 4,
+    "compiled": false,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 32,
+    "activation_operands": "FP32",
+    "accumulation": "FP32",
+    "arithmetic": "Floating point",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 281616,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 3152053,
+    "serialized_bytes": 3152053,
+    "artifact_note": "Research reference loads full training checkpoint; compare against slim torch_fp32 baseline",
+    "files": {
+      "weights.npz": "83887594a8be4791d1a6fb2a7e7645596989b03a9eaf55f4b73e828cc7a2e538",
+      "manifest.json": "eb31f810ac5203cf1d05ab7f1cec28e1d11119233d3a5821dd8a69e4c8c3eab8"
+    },
+    "case": "reach_qat4",
+    "task": "reach",
+    "artifact": "runs/deployment_m5/reach_qat4/torch_reference",
+    "inputs": "runs/deployment_m5/reach_qat4/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.04073899984359741,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "torch_fp32",
+    "checkpoint": "runs/v2/fetch_reach_fp32_qat_finetune_w4a4_seed0/checkpoint.pt",
+    "checkpoint_sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71",
+    "input_dim": 13,
+    "source_weight_bits": 4,
+    "source_activation_bits": 4,
+    "compiled": false,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 32,
+    "activation_operands": "FP32",
+    "accumulation": "FP32",
+    "arithmetic": "Floating point",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 281616,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 3152053,
+    "serialized_bytes": 286465,
+    "files": {
+      "weights.npz": "83887594a8be4791d1a6fb2a7e7645596989b03a9eaf55f4b73e828cc7a2e538",
+      "manifest.json": "eb31f810ac5203cf1d05ab7f1cec28e1d11119233d3a5821dd8a69e4c8c3eab8"
+    },
+    "case": "reach_qat4",
+    "task": "reach",
+    "artifact": "runs/deployment_m5/reach_qat4/torch_fp32",
+    "inputs": "runs/deployment_m5/reach_qat4/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.011941666714847088,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "torch_fp16",
+    "checkpoint": "runs/v2/fetch_reach_fp32_qat_finetune_w4a4_seed0/checkpoint.pt",
+    "checkpoint_sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71",
+    "input_dim": 13,
+    "source_weight_bits": 4,
+    "source_activation_bits": 4,
+    "compiled": false,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 16,
+    "activation_operands": "FP16 (boundary FP32)",
+    "accumulation": "Backend dependent; not verified at ISA level",
+    "arithmetic": "FP16 operand graph; runtime may promote operations",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 140808,
+    "parity_class": "Approximate FP16 export",
+    "source_checkpoint_bytes": 3152053,
+    "serialized_bytes": 145657,
+    "files": {
+      "weights.npz": "3b121fd69206732bcd527dd35cce7f173d67a8266e3f796e712b8d69ad64bad6",
+      "manifest.json": "e3b6fc1eda7624cfeb9de9503bc9f111b082092efe99a959b6a90e15242aacfb"
+    },
+    "case": "reach_qat4",
+    "task": "reach",
+    "artifact": "runs/deployment_m5/reach_qat4/torch_fp16",
+    "inputs": "runs/deployment_m5/reach_qat4/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.6754478216171265,
+        "action_mse": 0.00031149692949838936,
+        "p99_abs_error": 0.10854636877775192,
+        "fraction_actions_above_1e4": 0.854
+      },
+      "random": {
+        "max_abs_error": 0.21402835845947266,
+        "action_mse": 0.00029544526478275657,
+        "p99_abs_error": 0.08374543488025665,
+        "fraction_actions_above_1e4": 0.9921875
+      },
+      "boundaries": {
+        "max_abs_error": 0.2699981927871704,
+        "action_mse": 0.005105567164719105,
+        "p99_abs_error": 0.2699981927871704,
+        "fraction_actions_above_1e4": 0.75
+      }
+    },
+    "export_and_parity_wall_seconds": 0.01858791708946228,
+    "parity_threshold_pass": false
+  },
+  {
+    "backend": "torchscript_fp32",
+    "checkpoint": "runs/v2/fetch_reach_fp32_qat_finetune_w4a4_seed0/checkpoint.pt",
+    "checkpoint_sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71",
+    "input_dim": 13,
+    "source_weight_bits": 4,
+    "source_activation_bits": 4,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 32,
+    "activation_operands": "FP32",
+    "accumulation": "FP32",
+    "arithmetic": "Floating point",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 281616,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 3152053,
+    "serialized_bytes": 290127,
+    "files": {
+      "actor.ts": "2d3e4b1782f49380d417adbf49e320a5d308e93de1b131db84f13b83ffb5a971",
+      "manifest.json": "eb31f810ac5203cf1d05ab7f1cec28e1d11119233d3a5821dd8a69e4c8c3eab8"
+    },
+    "case": "reach_qat4",
+    "task": "reach",
+    "artifact": "runs/deployment_m5/reach_qat4/torchscript_fp32",
+    "inputs": "runs/deployment_m5/reach_qat4/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.026995167136192322,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "torch_int8",
+    "checkpoint": "runs/v2/fetch_reach_fp32_qat_finetune_w4a4_seed0/checkpoint.pt",
+    "checkpoint_sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71",
+    "input_dim": 13,
+    "source_weight_bits": 4,
+    "source_activation_bits": 4,
+    "compiled": false,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 8,
+    "activation_operands": "INT8 containers; source low-bit grid preserved",
+    "accumulation": "INT32 dot products; FP32 bias/scale/tanh",
+    "arithmetic": "Integer matrix multiplication, floating point elementwise operations",
+    "dequantization": "INT32 dot product rescaled to FP32 after each linear",
+    "native_low_precision_claim": "CPU integer primitive; ISA instructions unverified",
+    "logical_array_bytes": 74016,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 3152053,
+    "serialized_bytes": 79574,
+    "files": {
+      "weights.npz": "606a0c1059a00a82389bfa6d7d0d95a2c3724b01dd2c1ba8a13d8d3b0ae5e2db",
+      "manifest.json": "0e1e8107b28f1d7383671c0a5686a2a6867c41e0229a2bb2e93f71e92f0cbc7d"
+    },
+    "case": "reach_qat4",
+    "task": "reach",
+    "artifact": "runs/deployment_m5/reach_qat4/torch_int8",
+    "inputs": "runs/deployment_m5/reach_qat4/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 1.4901161193847656e-07,
+        "action_mse": 6.856305544571974e-16,
+        "p99_abs_error": 5.960464477539063e-08,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 5.774199962615967e-07,
+        "action_mse": 5.520947621192847e-15,
+        "p99_abs_error": 3.5762786865234375e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 8.940696716308594e-08,
+        "action_mse": 3.0604316823834576e-16,
+        "p99_abs_error": 8.940696716308594e-08,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.03780316561460495,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "packed4_load_fp32",
+    "checkpoint": "runs/v2/fetch_reach_fp32_qat_finetune_w4a4_seed0/checkpoint.pt",
+    "checkpoint_sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71",
+    "input_dim": 13,
+    "source_weight_bits": 4,
+    "source_activation_bits": 4,
+    "compiled": false,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 4,
+    "activation_operands": "FP32 with preserved source activation grid",
+    "accumulation": "FP32",
+    "arithmetic": "FP32 matmul; storage-only control",
+    "dequantization": "All weights unpacked once to FP32 at load",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 39072,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 3152053,
+    "serialized_bytes": 44630,
+    "files": {
+      "weights.npz": "40b0d5f0bc777fad383a48eab41519047ca5e00fd29e82f6b80f155b7a9cffb2",
+      "manifest.json": "8cdc92579a54cfad456d2d1a9dc5557e9d5255dde557e61eeb022e29c4ed5acd"
+    },
+    "case": "reach_qat4",
+    "task": "reach",
+    "artifact": "runs/deployment_m5/reach_qat4/packed4_load_fp32",
+    "inputs": "runs/deployment_m5/reach_qat4/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.010422250255942345,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "ort_fp32",
+    "checkpoint": "runs/v2/fetch_reach_fp32_qat_finetune_w4a4_seed0/checkpoint.pt",
+    "checkpoint_sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71",
+    "input_dim": 13,
+    "source_weight_bits": 4,
+    "source_activation_bits": 4,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 32,
+    "activation_operands": "FP32",
+    "accumulation": "FP32",
+    "arithmetic": "Floating point",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 281616,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 3152053,
+    "serialized_bytes": 286069,
+    "files": {
+      "manifest.json": "eb31f810ac5203cf1d05ab7f1cec28e1d11119233d3a5821dd8a69e4c8c3eab8",
+      "actor.onnx": "9b5af79e40ed33de994707df347acc9f64ef81992afd89debf314dc16217a605"
+    },
+    "case": "reach_qat4",
+    "task": "reach",
+    "artifact": "runs/deployment_m5/reach_qat4/ort_fp32",
+    "inputs": "runs/deployment_m5/reach_qat4/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 1.7881393432617188e-07,
+        "action_mse": 1.2398460647302582e-15,
+        "p99_abs_error": 1.1920928955078125e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 4.3213367462158203e-07,
+        "action_mse": 4.218036036012125e-15,
+        "p99_abs_error": 1.7881393432617188e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 5.960464477539063e-08,
+        "action_mse": 9.961446272889474e-16,
+        "p99_abs_error": 5.960464477539063e-08,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.014405417256057262,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "ort_fp16",
+    "checkpoint": "runs/v2/fetch_reach_fp32_qat_finetune_w4a4_seed0/checkpoint.pt",
+    "checkpoint_sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71",
+    "input_dim": 13,
+    "source_weight_bits": 4,
+    "source_activation_bits": 4,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 16,
+    "activation_operands": "FP16 (boundary FP32)",
+    "accumulation": "Backend dependent; not verified at ISA level",
+    "arithmetic": "FP16 operand graph; runtime may promote operations",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 281616,
+    "parity_class": "Approximate FP16 export",
+    "source_checkpoint_bytes": 3152053,
+    "serialized_bytes": 145362,
+    "files": {
+      "manifest.json": "eb31f810ac5203cf1d05ab7f1cec28e1d11119233d3a5821dd8a69e4c8c3eab8",
+      "actor.onnx": "98600255f21a08ab0b26718e570d4572a2b38b316e930504d46107af602c5d7f"
+    },
+    "case": "reach_qat4",
+    "task": "reach",
+    "artifact": "runs/deployment_m5/reach_qat4/ort_fp16",
+    "inputs": "runs/deployment_m5/reach_qat4/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.6753535270690918,
+        "action_mse": 0.0001341274764854461,
+        "p99_abs_error": 0.00026744604110717773,
+        "fraction_actions_above_1e4": 0.778
+      },
+      "random": {
+        "max_abs_error": 0.21332386136054993,
+        "action_mse": 0.00017521969857625663,
+        "p99_abs_error": 0.049881260842084885,
+        "fraction_actions_above_1e4": 0.703125
+      },
+      "boundaries": {
+        "max_abs_error": 0.27006712555885315,
+        "action_mse": 0.005102628841996193,
+        "p99_abs_error": 0.27006712555885315,
+        "fraction_actions_above_1e4": 0.5
+      }
+    },
+    "export_and_parity_wall_seconds": 0.014180040918290615,
+    "parity_threshold_pass": false
+  },
+  {
+    "backend": "ort_int8",
+    "checkpoint": "runs/v2/fetch_reach_fp32_qat_finetune_w4a4_seed0/checkpoint.pt",
+    "checkpoint_sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71",
+    "input_dim": 13,
+    "source_weight_bits": 4,
+    "source_activation_bits": 4,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 8,
+    "activation_operands": "INT8 containers; source low-bit grid preserved",
+    "accumulation": "INT32 dot products; FP32 bias/scale/tanh",
+    "arithmetic": "Integer matrix multiplication, floating point elementwise operations",
+    "dequantization": "INT32 dot product rescaled to FP32 after each linear",
+    "native_low_precision_claim": "CPU integer primitive; ISA instructions unverified",
+    "logical_array_bytes": 74016,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 3152053,
+    "serialized_bytes": 78803,
+    "files": {
+      "manifest.json": "0e1e8107b28f1d7383671c0a5686a2a6867c41e0229a2bb2e93f71e92f0cbc7d",
+      "actor.onnx": "386c4ad5308f0da31c7d4bb33e085d81691013fcd9c884fdc936275bd61f1930"
+    },
+    "case": "reach_qat4",
+    "task": "reach",
+    "artifact": "runs/deployment_m5/reach_qat4/ort_int8",
+    "inputs": "runs/deployment_m5/reach_qat4/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 1.7881393432617188e-07,
+        "action_mse": 1.911461135586153e-15,
+        "p99_abs_error": 1.1920928955078125e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 5.811452865600586e-07,
+        "action_mse": 7.478069338350164e-15,
+        "p99_abs_error": 3.2454730103381735e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 5.960464477539063e-08,
+        "action_mse": 1.2796634953939068e-15,
+        "p99_abs_error": 5.960464477539063e-08,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.011211125180125237,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "mlx_fp32",
+    "checkpoint": "runs/v2/fetch_reach_fp32_qat_finetune_w4a4_seed0/checkpoint.pt",
+    "checkpoint_sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71",
+    "input_dim": 13,
+    "source_weight_bits": 4,
+    "source_activation_bits": 4,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 32,
+    "activation_operands": "FP32",
+    "accumulation": "FP32",
+    "arithmetic": "Floating point",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 281616,
+    "mlx_enable_tf32": 0,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 3152053,
+    "serialized_bytes": 286465,
+    "files": {
+      "weights.npz": "83887594a8be4791d1a6fb2a7e7645596989b03a9eaf55f4b73e828cc7a2e538",
+      "manifest.json": "eb31f810ac5203cf1d05ab7f1cec28e1d11119233d3a5821dd8a69e4c8c3eab8"
+    },
+    "case": "reach_qat4",
+    "task": "reach",
+    "artifact": "runs/deployment_m5/reach_qat4/mlx_fp32",
+    "inputs": "runs/deployment_m5/reach_qat4/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 1.7881393432617188e-07,
+        "action_mse": 8.821685091811192e-16,
+        "p99_abs_error": 1.1920928955078125e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 5.923211574554443e-07,
+        "action_mse": 5.904260523011519e-15,
+        "p99_abs_error": 2.649426562584267e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 5.960464477539063e-08,
+        "action_mse": 7.892856290422912e-16,
+        "p99_abs_error": 5.960464477539063e-08,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.03412212524563074,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "mlx_fp16",
+    "checkpoint": "runs/v2/fetch_reach_fp32_qat_finetune_w4a4_seed0/checkpoint.pt",
+    "checkpoint_sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71",
+    "input_dim": 13,
+    "source_weight_bits": 4,
+    "source_activation_bits": 4,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 16,
+    "activation_operands": "FP16 (boundary FP32)",
+    "accumulation": "Backend dependent; not verified at ISA level",
+    "arithmetic": "FP16 operand graph; runtime may promote operations",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 140808,
+    "mlx_enable_tf32": 0,
+    "parity_class": "Approximate FP16 export",
+    "source_checkpoint_bytes": 3152053,
+    "serialized_bytes": 145657,
+    "files": {
+      "weights.npz": "3b121fd69206732bcd527dd35cce7f173d67a8266e3f796e712b8d69ad64bad6",
+      "manifest.json": "e3b6fc1eda7624cfeb9de9503bc9f111b082092efe99a959b6a90e15242aacfb"
+    },
+    "case": "reach_qat4",
+    "task": "reach",
+    "artifact": "runs/deployment_m5/reach_qat4/mlx_fp16",
+    "inputs": "runs/deployment_m5/reach_qat4/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.6754478216171265,
+        "action_mse": 0.00030110307852737606,
+        "p99_abs_error": 0.10854636877775192,
+        "fraction_actions_above_1e4": 0.857
+      },
+      "random": {
+        "max_abs_error": 0.26548683643341064,
+        "action_mse": 0.000374119495972991,
+        "p99_abs_error": 0.0839788094162941,
+        "fraction_actions_above_1e4": 0.9765625
+      },
+      "boundaries": {
+        "max_abs_error": 0.2699981927871704,
+        "action_mse": 0.005102347582578659,
+        "p99_abs_error": 0.2699981927871704,
+        "fraction_actions_above_1e4": 0.75
+      }
+    },
+    "export_and_parity_wall_seconds": 0.022459959611296654,
+    "parity_threshold_pass": false
+  },
+  {
+    "backend": "mlx_packed4",
+    "checkpoint": "runs/v2/fetch_reach_fp32_qat_finetune_w4a4_seed0/checkpoint.pt",
+    "checkpoint_sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71",
+    "input_dim": 13,
+    "source_weight_bits": 4,
+    "source_activation_bits": 4,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 4,
+    "activation_operands": "FP32 with preserved source activation grid",
+    "accumulation": "FP32",
+    "arithmetic": "Mixed packed-weight/float-activation kernel; INT4 ALU not established",
+    "dequantization": "Packed uint32 weights consumed by MLX quantized_matmul",
+    "native_low_precision_claim": "Metal packed-weight kernel; INT4 ALU not established",
+    "logical_array_bytes": 53904,
+    "mlx_enable_tf32": 0,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 3152053,
+    "serialized_bytes": 60170,
+    "files": {
+      "mlx_weights.npz": "85c0c29ac2b9490f00bb461197afcd4031f09114792f6fec90982a8a638cc42f",
+      "manifest.json": "8cdc92579a54cfad456d2d1a9dc5557e9d5255dde557e61eeb022e29c4ed5acd"
+    },
+    "case": "reach_qat4",
+    "task": "reach",
+    "artifact": "runs/deployment_m5/reach_qat4/mlx_packed4",
+    "inputs": "runs/deployment_m5/reach_qat4/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 9.462237358093262e-07,
+        "action_mse": 1.6980976019309417e-14,
+        "p99_abs_error": 2.384185791015625e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 1.8924474716186523e-06,
+        "action_mse": 1.0430707269052861e-13,
+        "p99_abs_error": 1.1084973721153801e-06,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 2.980232238769531e-07,
+        "action_mse": 2.3673974564562827e-14,
+        "p99_abs_error": 2.980232238769531e-07,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.07235400006175041,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "coreml_fp32",
+    "checkpoint": "runs/v2/fetch_reach_fp32_qat_finetune_w4a4_seed0/checkpoint.pt",
+    "checkpoint_sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71",
+    "input_dim": 13,
+    "source_weight_bits": 4,
+    "source_activation_bits": 4,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 32,
+    "activation_operands": "FP32",
+    "accumulation": "FP32",
+    "arithmetic": "Floating point",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 281616,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "compute_units": "CPU_ONLY; no claim about Neural Engine placement",
+    "source_checkpoint_bytes": 3152053,
+    "serialized_bytes": 290428,
+    "files": {
+      "manifest.json": "eb31f810ac5203cf1d05ab7f1cec28e1d11119233d3a5821dd8a69e4c8c3eab8",
+      "actor.mlpackage/Manifest.json": "ebb2e842644f7db0be60ec6447878a24cd9e73e96bffd88cf8de7e1656776fac",
+      "actor.mlpackage/Data/com.apple.CoreML/model.mlmodel": "d848f055a7b4b8a590dd70e11ac13d8312bee1b149b31d48294cd6fddf13aab8",
+      "actor.mlpackage/Data/com.apple.CoreML/weights/weight.bin": "b353269f64e5369f75146ad2135abcc7dbff4bb6ec15caa3aacdf128a73192ca"
+    },
+    "case": "reach_qat4",
+    "task": "reach",
+    "artifact": "runs/deployment_m5/reach_qat4/coreml_fp32",
+    "inputs": "runs/deployment_m5/reach_qat4/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 1.4901161193847656e-07,
+        "action_mse": 6.086226069971319e-16,
+        "p99_abs_error": 5.960464477539063e-08,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 4.023313522338867e-07,
+        "action_mse": 2.356418977723625e-15,
+        "p99_abs_error": 1.9207597290460399e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 1.1920928955078125e-07,
+        "action_mse": 8.861794219446051e-16,
+        "p99_abs_error": 1.1920928955078125e-07,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.21309208311140537,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "coreml_fp16",
+    "checkpoint": "runs/v2/fetch_reach_fp32_qat_finetune_w4a4_seed0/checkpoint.pt",
+    "checkpoint_sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71",
+    "input_dim": 13,
+    "source_weight_bits": 4,
+    "source_activation_bits": 4,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 16,
+    "activation_operands": "FP16 (boundary FP32)",
+    "accumulation": "Backend dependent; not verified at ISA level",
+    "arithmetic": "FP16 operand graph; runtime may promote operations",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 281616,
+    "parity_class": "Approximate FP16 export",
+    "compute_units": "CPU_ONLY; no claim about Neural Engine placement",
+    "source_checkpoint_bytes": 3152053,
+    "serialized_bytes": 150592,
+    "files": {
+      "manifest.json": "eb31f810ac5203cf1d05ab7f1cec28e1d11119233d3a5821dd8a69e4c8c3eab8",
+      "actor.mlpackage/Manifest.json": "6cc7a7f63a5c0af4ce5e5af9f370f8752a8a7d3a207473afb08bcd83ee65bba3",
+      "actor.mlpackage/Data/com.apple.CoreML/model.mlmodel": "2235ce8bdac5103298c4a1b4134b62ad18254fd79a576eb262d3bc93c3bc23b8",
+      "actor.mlpackage/Data/com.apple.CoreML/weights/weight.bin": "c7ea8888f83d426692a801e2e56a3c58e6dc1f875c584fa404809685352e5884"
+    },
+    "case": "reach_qat4",
+    "task": "reach",
+    "artifact": "runs/deployment_m5/reach_qat4/coreml_fp16",
+    "inputs": "runs/deployment_m5/reach_qat4/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.6759361028671265,
+        "action_mse": 0.0005375206237658858,
+        "p99_abs_error": 0.10854636877775192,
+        "fraction_actions_above_1e4": 0.953
+      },
+      "random": {
+        "max_abs_error": 0.35670238733291626,
+        "action_mse": 0.0008388339192606509,
+        "p99_abs_error": 0.16065192222595215,
+        "fraction_actions_above_1e4": 0.9921875
+      },
+      "boundaries": {
+        "max_abs_error": 0.2699371576309204,
+        "action_mse": 0.005101105198264122,
+        "p99_abs_error": 0.2699371576309204,
+        "fraction_actions_above_1e4": 1.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.19700620975345373,
+    "parity_threshold_pass": false
+  },
+  {
+    "backend": "torch_reference",
+    "checkpoint": "runs/fetch_push_fp32_seed0/checkpoint.pt",
+    "checkpoint_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9",
+    "input_dim": 28,
+    "source_weight_bits": 32,
+    "source_activation_bits": 32,
+    "compiled": false,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 32,
+    "activation_operands": "FP32",
+    "accumulation": "FP32",
+    "arithmetic": "Floating point",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 560144,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 6221125,
+    "serialized_bytes": 6221125,
+    "artifact_note": "Research reference loads full training checkpoint; compare against slim torch_fp32 baseline",
+    "files": {
+      "weights.npz": "0d795e2ee4f2b9595990e6f7fadd3156683ffa8b2129916b800727200a75039d",
+      "manifest.json": "ce1a832680485bcd4be0ff8e1a5b7eaa9f0fcdc8ee70e9a446c88dde4ec263b7"
+    },
+    "case": "push_fp32",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_fp32/torch_reference",
+    "inputs": "runs/deployment_m5/push_fp32/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.008990250527858734,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "torch_fp32",
+    "checkpoint": "runs/fetch_push_fp32_seed0/checkpoint.pt",
+    "checkpoint_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9",
+    "input_dim": 28,
+    "source_weight_bits": 32,
+    "source_activation_bits": 32,
+    "compiled": false,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 32,
+    "activation_operands": "FP32",
+    "accumulation": "FP32",
+    "arithmetic": "Floating point",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 560144,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 6221125,
+    "serialized_bytes": 567298,
+    "files": {
+      "weights.npz": "0d795e2ee4f2b9595990e6f7fadd3156683ffa8b2129916b800727200a75039d",
+      "manifest.json": "ce1a832680485bcd4be0ff8e1a5b7eaa9f0fcdc8ee70e9a446c88dde4ec263b7"
+    },
+    "case": "push_fp32",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_fp32/torch_fp32",
+    "inputs": "runs/deployment_m5/push_fp32/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.0071997083723545074,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "torch_fp16",
+    "checkpoint": "runs/fetch_push_fp32_seed0/checkpoint.pt",
+    "checkpoint_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9",
+    "input_dim": 28,
+    "source_weight_bits": 32,
+    "source_activation_bits": 32,
+    "compiled": false,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 16,
+    "activation_operands": "FP16 (boundary FP32)",
+    "accumulation": "Backend dependent; not verified at ISA level",
+    "arithmetic": "FP16 operand graph; runtime may promote operations",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 280072,
+    "parity_class": "Approximate FP16 export",
+    "source_checkpoint_bytes": 6221125,
+    "serialized_bytes": 287226,
+    "files": {
+      "weights.npz": "3d4d57ec5425684a69bbc8d73fbf02f18ed4fd883996ad8e029c66bd078c2172",
+      "manifest.json": "6e3870022bc72492f88e2a9a2819694815ea283e4484553a5904a1acae14770f"
+    },
+    "case": "push_fp32",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_fp32/torch_fp16",
+    "inputs": "runs/deployment_m5/push_fp32/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.020545706152915955,
+        "action_mse": 3.734208576133824e-06,
+        "p99_abs_error": 0.007582098711282015,
+        "fraction_actions_above_1e4": 0.999
+      },
+      "random": {
+        "max_abs_error": 0.027785271406173706,
+        "action_mse": 4.539584551821463e-06,
+        "p99_abs_error": 0.006743480917066336,
+        "fraction_actions_above_1e4": 0.6875
+      },
+      "boundaries": {
+        "max_abs_error": 0.00028020143508911133,
+        "action_mse": 6.184379230944614e-08,
+        "p99_abs_error": 0.00028020143508911133,
+        "fraction_actions_above_1e4": 1.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.012481000274419785,
+    "parity_threshold_pass": false
+  },
+  {
+    "backend": "torchscript_fp32",
+    "checkpoint": "runs/fetch_push_fp32_seed0/checkpoint.pt",
+    "checkpoint_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9",
+    "input_dim": 28,
+    "source_weight_bits": 32,
+    "source_activation_bits": 32,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 32,
+    "activation_operands": "FP32",
+    "accumulation": "FP32",
+    "arithmetic": "Floating point",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 560144,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 6221125,
+    "serialized_bytes": 569913,
+    "files": {
+      "actor.ts": "49432a7baafa3809f07469038e399eabece97f9cf9d1021daf3274bac7aeb950",
+      "manifest.json": "ce1a832680485bcd4be0ff8e1a5b7eaa9f0fcdc8ee70e9a446c88dde4ec263b7"
+    },
+    "case": "push_fp32",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_fp32/torchscript_fp32",
+    "inputs": "runs/deployment_m5/push_fp32/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.010704000480473042,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "ort_fp32",
+    "checkpoint": "runs/fetch_push_fp32_seed0/checkpoint.pt",
+    "checkpoint_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9",
+    "input_dim": 28,
+    "source_weight_bits": 32,
+    "source_activation_bits": 32,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 32,
+    "activation_operands": "FP32",
+    "accumulation": "FP32",
+    "arithmetic": "Floating point",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 560144,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 6221125,
+    "serialized_bytes": 565990,
+    "files": {
+      "manifest.json": "ce1a832680485bcd4be0ff8e1a5b7eaa9f0fcdc8ee70e9a446c88dde4ec263b7",
+      "actor.onnx": "9c14a5f2becd388ee10ac8d48258e973510ddced42c56bac28e5cf66c13f00a5"
+    },
+    "case": "push_fp32",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_fp32/ort_fp32",
+    "inputs": "runs/deployment_m5/push_fp32/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 4.649162292480469e-06,
+        "action_mse": 2.9899685700419953e-13,
+        "p99_abs_error": 2.115964889526367e-06,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 5.170702934265137e-06,
+        "action_mse": 3.122538035429945e-13,
+        "p99_abs_error": 2.854466401913669e-06,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 3.5762786865234375e-07,
+        "action_mse": 3.3806291099836017e-14,
+        "p99_abs_error": 3.5762786865234375e-07,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.008883291855454445,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "ort_fp16",
+    "checkpoint": "runs/fetch_push_fp32_seed0/checkpoint.pt",
+    "checkpoint_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9",
+    "input_dim": 28,
+    "source_weight_bits": 32,
+    "source_activation_bits": 32,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 16,
+    "activation_operands": "FP16 (boundary FP32)",
+    "accumulation": "Backend dependent; not verified at ISA level",
+    "arithmetic": "FP16 operand graph; runtime may promote operations",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 560144,
+    "parity_class": "Approximate FP16 export",
+    "source_checkpoint_bytes": 6221125,
+    "serialized_bytes": 286035,
+    "files": {
+      "manifest.json": "ce1a832680485bcd4be0ff8e1a5b7eaa9f0fcdc8ee70e9a446c88dde4ec263b7",
+      "actor.onnx": "2d403eb0161371b1a677cf13b05021e24e34250512253b1d992899293a0b25f4"
+    },
+    "case": "push_fp32",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_fp32/ort_fp16",
+    "inputs": "runs/deployment_m5/push_fp32/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.020195260643959045,
+        "action_mse": 3.5755606404563878e-06,
+        "p99_abs_error": 0.007440004963427782,
+        "fraction_actions_above_1e4": 0.991
+      },
+      "random": {
+        "max_abs_error": 0.025251835584640503,
+        "action_mse": 3.919284608855378e-06,
+        "p99_abs_error": 0.006383172702044249,
+        "fraction_actions_above_1e4": 0.5546875
+      },
+      "boundaries": {
+        "max_abs_error": 0.00027485191822052,
+        "action_mse": 2.533482401645415e-08,
+        "p99_abs_error": 0.00027485191822052,
+        "fraction_actions_above_1e4": 1.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.008725084364414215,
+    "parity_threshold_pass": false
+  },
+  {
+    "backend": "mlx_fp32",
+    "checkpoint": "runs/fetch_push_fp32_seed0/checkpoint.pt",
+    "checkpoint_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9",
+    "input_dim": 28,
+    "source_weight_bits": 32,
+    "source_activation_bits": 32,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 32,
+    "activation_operands": "FP32",
+    "accumulation": "FP32",
+    "arithmetic": "Floating point",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 560144,
+    "mlx_enable_tf32": 0,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 6221125,
+    "serialized_bytes": 567298,
+    "files": {
+      "weights.npz": "0d795e2ee4f2b9595990e6f7fadd3156683ffa8b2129916b800727200a75039d",
+      "manifest.json": "ce1a832680485bcd4be0ff8e1a5b7eaa9f0fcdc8ee70e9a446c88dde4ec263b7"
+    },
+    "case": "push_fp32",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_fp32/mlx_fp32",
+    "inputs": "runs/deployment_m5/push_fp32/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 4.678964614868164e-06,
+        "action_mse": 2.973162894267384e-13,
+        "p99_abs_error": 2.115964889526367e-06,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 4.351139068603516e-06,
+        "action_mse": 3.482012313031635e-13,
+        "p99_abs_error": 2.97367569146445e-06,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 2.5331974029541016e-07,
+        "action_mse": 1.8762769116165146e-14,
+        "p99_abs_error": 2.5331974029541016e-07,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.009163832291960716,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "mlx_fp16",
+    "checkpoint": "runs/fetch_push_fp32_seed0/checkpoint.pt",
+    "checkpoint_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9",
+    "input_dim": 28,
+    "source_weight_bits": 32,
+    "source_activation_bits": 32,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 16,
+    "activation_operands": "FP16 (boundary FP32)",
+    "accumulation": "Backend dependent; not verified at ISA level",
+    "arithmetic": "FP16 operand graph; runtime may promote operations",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 280072,
+    "mlx_enable_tf32": 0,
+    "parity_class": "Approximate FP16 export",
+    "source_checkpoint_bytes": 6221125,
+    "serialized_bytes": 287226,
+    "files": {
+      "weights.npz": "3d4d57ec5425684a69bbc8d73fbf02f18ed4fd883996ad8e029c66bd078c2172",
+      "manifest.json": "6e3870022bc72492f88e2a9a2819694815ea283e4484553a5904a1acae14770f"
+    },
+    "case": "push_fp32",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_fp32/mlx_fp16",
+    "inputs": "runs/deployment_m5/push_fp32/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.019447073340415955,
+        "action_mse": 4.407817414175952e-06,
+        "p99_abs_error": 0.008463111706078053,
+        "fraction_actions_above_1e4": 1.0
+      },
+      "random": {
+        "max_abs_error": 0.046584099531173706,
+        "action_mse": 7.270407422765857e-06,
+        "p99_abs_error": 0.008642926812171936,
+        "fraction_actions_above_1e4": 0.6875
+      },
+      "boundaries": {
+        "max_abs_error": 0.00040227174758911133,
+        "action_mse": 6.547449515892367e-08,
+        "p99_abs_error": 0.00040227174758911133,
+        "fraction_actions_above_1e4": 1.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.009619500488042831,
+    "parity_threshold_pass": false
+  },
+  {
+    "backend": "coreml_fp32",
+    "checkpoint": "runs/fetch_push_fp32_seed0/checkpoint.pt",
+    "checkpoint_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9",
+    "input_dim": 28,
+    "source_weight_bits": 32,
+    "source_activation_bits": 32,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 32,
+    "activation_operands": "FP32",
+    "accumulation": "FP32",
+    "arithmetic": "Floating point",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 560144,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "compute_units": "CPU_ONLY; no claim about Neural Engine placement",
+    "source_checkpoint_bytes": 6221125,
+    "serialized_bytes": 568857,
+    "files": {
+      "manifest.json": "ce1a832680485bcd4be0ff8e1a5b7eaa9f0fcdc8ee70e9a446c88dde4ec263b7",
+      "actor.mlpackage/Manifest.json": "06c78395319ca3bc203257eb57468fa8d0fa6a13e03fdd1a88920ab6589454e8",
+      "actor.mlpackage/Data/com.apple.CoreML/model.mlmodel": "dd6eac06ccc57f8bd6a5eb2019840fd2be8ba9c66d460f13bfbc571730d1bfdf",
+      "actor.mlpackage/Data/com.apple.CoreML/weights/weight.bin": "7c70cf3af7534533c90b9010ea53ce9ad01f43ffe8b82d70e6793c9c25e685ec"
+    },
+    "case": "push_fp32",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_fp32/coreml_fp32",
+    "inputs": "runs/deployment_m5/push_fp32/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 4.678964614868164e-06,
+        "action_mse": 2.9680508810241146e-13,
+        "p99_abs_error": 2.086311496896087e-06,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 5.170702934265137e-06,
+        "action_mse": 3.0793084553580596e-13,
+        "p99_abs_error": 2.7948617571382783e-06,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 3.5762786865234375e-07,
+        "action_mse": 3.3084646133829665e-14,
+        "p99_abs_error": 3.5762786865234375e-07,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.15504204109311104,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "coreml_fp16",
+    "checkpoint": "runs/fetch_push_fp32_seed0/checkpoint.pt",
+    "checkpoint_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9",
+    "input_dim": 28,
+    "source_weight_bits": 32,
+    "source_activation_bits": 32,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 16,
+    "activation_operands": "FP16 (boundary FP32)",
+    "accumulation": "Backend dependent; not verified at ISA level",
+    "arithmetic": "FP16 operand graph; runtime may promote operations",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 560144,
+    "parity_class": "Approximate FP16 export",
+    "compute_units": "CPU_ONLY; no claim about Neural Engine placement",
+    "source_checkpoint_bytes": 6221125,
+    "serialized_bytes": 289249,
+    "files": {
+      "manifest.json": "ce1a832680485bcd4be0ff8e1a5b7eaa9f0fcdc8ee70e9a446c88dde4ec263b7",
+      "actor.mlpackage/Manifest.json": "d16e954503e5f99feff7bc171d594fc0e6c57de0f13eec048dc58c16d314e9d7",
+      "actor.mlpackage/Data/com.apple.CoreML/model.mlmodel": "08155abcbce8b37725977787210d460865602732cecd726a5c7d5f5ea7d851fc",
+      "actor.mlpackage/Data/com.apple.CoreML/weights/weight.bin": "b092ef15b79d8533c27f914ff49f1bcdea7b264aba421ab24e3e932f37aa4edd"
+    },
+    "case": "push_fp32",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_fp32/coreml_fp16",
+    "inputs": "runs/deployment_m5/push_fp32/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.03890063613653183,
+        "action_mse": 2.3504040655097924e-05,
+        "p99_abs_error": 0.019287731498479843,
+        "fraction_actions_above_1e4": 1.0
+      },
+      "random": {
+        "max_abs_error": 0.047038137912750244,
+        "action_mse": 3.556093361112289e-05,
+        "p99_abs_error": 0.02775571122765541,
+        "fraction_actions_above_1e4": 1.0
+      },
+      "boundaries": {
+        "max_abs_error": 0.0016729235649108887,
+        "action_mse": 1.074747956408828e-06,
+        "p99_abs_error": 0.0016729235649108887,
+        "fraction_actions_above_1e4": 1.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.1618400840088725,
+    "parity_threshold_pass": false
+  },
+  {
+    "backend": "coreml_w4",
+    "checkpoint": "runs/fetch_push_fp32_seed0/checkpoint.pt",
+    "checkpoint_sha256": "07f6244471f87c75b374da3aacd67a31ded3330c737074d1ad38d7081aeb8ef9",
+    "input_dim": 28,
+    "source_weight_bits": 32,
+    "source_activation_bits": 32,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 4,
+    "activation_operands": "FP16 (boundary FP32)",
+    "accumulation": "Backend dependent; not verified at ISA level",
+    "arithmetic": "Core ML floating-point computation with compressed weights",
+    "dequantization": "Core ML constexpr weight decompression; not integer arithmetic",
+    "native_low_precision_claim": "None; compression does not establish integer execution",
+    "logical_array_bytes": 560144,
+    "parity_class": "Explicit new Core ML weight-only PTQ; does not preserve QAT grid",
+    "compute_units": "CPU_ONLY; no claim about Neural Engine placement",
+    "source_checkpoint_bytes": 6221125,
+    "serialized_bytes": 82364,
+    "files": {
+      "manifest.json": "ce1a832680485bcd4be0ff8e1a5b7eaa9f0fcdc8ee70e9a446c88dde4ec263b7",
+      "actor.mlpackage/Manifest.json": "f99ffb1cf5bf723de7d5a9f9b005d56a3c214cef0e9fed2bfb4dcf6242dbeed4",
+      "actor.mlpackage/Data/com.apple.CoreML/model.mlmodel": "67c969c21a62f806cb23e2da2cd26f5bf733c4537c23f2428d26e951316d56cb",
+      "actor.mlpackage/Data/com.apple.CoreML/weights/weight.bin": "0071ca3dd7f528bc563f071ef6ee34737063f57d71ff69fa8b2c7535ab10150e"
+    },
+    "case": "push_fp32",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_fp32/coreml_w4",
+    "inputs": "runs/deployment_m5/push_fp32/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 1.9988682270050049,
+        "action_mse": 0.40514928102493286,
+        "p99_abs_error": 1.8598588705062866,
+        "fraction_actions_above_1e4": 1.0
+      },
+      "random": {
+        "max_abs_error": 1.9990234375,
+        "action_mse": 0.5863988399505615,
+        "p99_abs_error": 1.9990233182907104,
+        "fraction_actions_above_1e4": 1.0
+      },
+      "boundaries": {
+        "max_abs_error": 0.3487909436225891,
+        "action_mse": 0.0454796627163887,
+        "p99_abs_error": 0.3487909436225891,
+        "fraction_actions_above_1e4": 1.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.21127058286219835,
+    "parity_threshold_pass": false
+  },
+  {
+    "backend": "torch_reference",
+    "checkpoint": "runs/v2/fetch_push_fp32_qat_scratch_w4a4_seed0/checkpoint.pt",
+    "checkpoint_sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5",
+    "input_dim": 28,
+    "source_weight_bits": 4,
+    "source_activation_bits": 4,
+    "compiled": false,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 32,
+    "activation_operands": "FP32",
+    "accumulation": "FP32",
+    "arithmetic": "Floating point",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 560144,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 6225553,
+    "serialized_bytes": 6225553,
+    "artifact_note": "Research reference loads full training checkpoint; compare against slim torch_fp32 baseline",
+    "files": {
+      "weights.npz": "3d01e7bdba549c87f04c783007bfb4f253c6547ea72f1d1542d2fc0c3b7523e2",
+      "manifest.json": "33a5022cdc49c77162a1fed54fc18f82a8ec4b8564e9558de7df20976be869f7"
+    },
+    "case": "push_qat4",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_qat4/torch_reference",
+    "inputs": "runs/deployment_m5/push_qat4/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.014889915473759174,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "torch_fp32",
+    "checkpoint": "runs/v2/fetch_push_fp32_qat_scratch_w4a4_seed0/checkpoint.pt",
+    "checkpoint_sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5",
+    "input_dim": 28,
+    "source_weight_bits": 4,
+    "source_activation_bits": 4,
+    "compiled": false,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 32,
+    "activation_operands": "FP32",
+    "accumulation": "FP32",
+    "arithmetic": "Floating point",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 560144,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 6225553,
+    "serialized_bytes": 567383,
+    "files": {
+      "weights.npz": "3d01e7bdba549c87f04c783007bfb4f253c6547ea72f1d1542d2fc0c3b7523e2",
+      "manifest.json": "33a5022cdc49c77162a1fed54fc18f82a8ec4b8564e9558de7df20976be869f7"
+    },
+    "case": "push_qat4",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_qat4/torch_fp32",
+    "inputs": "runs/deployment_m5/push_qat4/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.011139708571135998,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "torch_fp16",
+    "checkpoint": "runs/v2/fetch_push_fp32_qat_scratch_w4a4_seed0/checkpoint.pt",
+    "checkpoint_sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5",
+    "input_dim": 28,
+    "source_weight_bits": 4,
+    "source_activation_bits": 4,
+    "compiled": false,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 16,
+    "activation_operands": "FP16 (boundary FP32)",
+    "accumulation": "Backend dependent; not verified at ISA level",
+    "arithmetic": "FP16 operand graph; runtime may promote operations",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 280072,
+    "parity_class": "Approximate FP16 export",
+    "source_checkpoint_bytes": 6225553,
+    "serialized_bytes": 287311,
+    "files": {
+      "weights.npz": "17cf866bff72cd8302618ca8caeb4c879a7d716aeb28e3b9ea9503555eaf9758",
+      "manifest.json": "6801dbfc6e34e55180965f865279b16f0e4632180849e9d3b484741e9dc8df1c"
+    },
+    "case": "push_qat4",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_qat4/torch_fp16",
+    "inputs": "runs/deployment_m5/push_qat4/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.9293472766876221,
+        "action_mse": 0.0028466442599892616,
+        "p99_abs_error": 0.218516007065773,
+        "fraction_actions_above_1e4": 0.944
+      },
+      "random": {
+        "max_abs_error": 0.7274269461631775,
+        "action_mse": 0.005860353820025921,
+        "p99_abs_error": 0.47506293654441833,
+        "fraction_actions_above_1e4": 0.921875
+      },
+      "boundaries": {
+        "max_abs_error": 1.676790714263916,
+        "action_mse": 0.2471461445093155,
+        "p99_abs_error": 1.676790714263916,
+        "fraction_actions_above_1e4": 1.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.0161058334633708,
+    "parity_threshold_pass": false
+  },
+  {
+    "backend": "torchscript_fp32",
+    "checkpoint": "runs/v2/fetch_push_fp32_qat_scratch_w4a4_seed0/checkpoint.pt",
+    "checkpoint_sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5",
+    "input_dim": 28,
+    "source_weight_bits": 4,
+    "source_activation_bits": 4,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 32,
+    "activation_operands": "FP32",
+    "accumulation": "FP32",
+    "arithmetic": "Floating point",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 560144,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 6225553,
+    "serialized_bytes": 571468,
+    "files": {
+      "actor.ts": "8e15c018767a39f5a65f662e561f19692fa8e1cae95237a0e5b82ee1c7e43c65",
+      "manifest.json": "33a5022cdc49c77162a1fed54fc18f82a8ec4b8564e9558de7df20976be869f7"
+    },
+    "case": "push_qat4",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_qat4/torchscript_fp32",
+    "inputs": "runs/deployment_m5/push_qat4/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.016488167457282543,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "torch_int8",
+    "checkpoint": "runs/v2/fetch_push_fp32_qat_scratch_w4a4_seed0/checkpoint.pt",
+    "checkpoint_sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5",
+    "input_dim": 28,
+    "source_weight_bits": 4,
+    "source_activation_bits": 4,
+    "compiled": false,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 8,
+    "activation_operands": "INT8 containers; source low-bit grid preserved",
+    "accumulation": "INT32 dot products; FP32 bias/scale/tanh",
+    "arithmetic": "Integer matrix multiplication, floating point elementwise operations",
+    "dequantization": "INT32 dot product rescaled to FP32 after each linear",
+    "native_low_precision_claim": "CPU integer primitive; ISA instructions unverified",
+    "logical_array_bytes": 145440,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 6225553,
+    "serialized_bytes": 153625,
+    "files": {
+      "weights.npz": "541f203ce428ef4899dbb4ff3b0a4c08e8e9a5dac956983d77a162fa2377f84e",
+      "manifest.json": "b11970a18a1f2ef5d736fb10a1a3dfa3da42e91922f3984862e898b07f764901"
+    },
+    "case": "push_qat4",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_qat4/torch_int8",
+    "inputs": "runs/deployment_m5/push_qat4/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 1.4901161193847656e-07,
+        "action_mse": 3.9515526945423443e-16,
+        "p99_abs_error": 5.960464477539063e-08,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 1.7136335372924805e-07,
+        "action_mse": 7.185075559697218e-16,
+        "p99_abs_error": 1.1920928955078125e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 5.960464477539063e-08,
+        "action_mse": 2.5847379792054426e-16,
+        "p99_abs_error": 5.960464477539063e-08,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.06282258313149214,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "packed4_load_fp32",
+    "checkpoint": "runs/v2/fetch_push_fp32_qat_scratch_w4a4_seed0/checkpoint.pt",
+    "checkpoint_sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5",
+    "input_dim": 28,
+    "source_weight_bits": 4,
+    "source_activation_bits": 4,
+    "compiled": false,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 4,
+    "activation_operands": "FP32 with preserved source activation grid",
+    "accumulation": "FP32",
+    "arithmetic": "FP32 matmul; storage-only control",
+    "dequantization": "All weights unpacked once to FP32 at load",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 75808,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 6225553,
+    "serialized_bytes": 83992,
+    "files": {
+      "weights.npz": "dbafb7a1b0d37bb234d2c6d4e241e50093400c2f8c435c2c974f4217ca4e8b2d",
+      "manifest.json": "e908c3c440950a4e0d6bc951c448c6133b4612dd45d99682f0d66e198b5bce2f"
+    },
+    "case": "push_qat4",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_qat4/packed4_load_fp32",
+    "inputs": "runs/deployment_m5/push_qat4/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.010460999794304371,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "ort_fp32",
+    "checkpoint": "runs/v2/fetch_push_fp32_qat_scratch_w4a4_seed0/checkpoint.pt",
+    "checkpoint_sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5",
+    "input_dim": 28,
+    "source_weight_bits": 4,
+    "source_activation_bits": 4,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 32,
+    "activation_operands": "FP32",
+    "accumulation": "FP32",
+    "arithmetic": "Floating point",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 560144,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 6225553,
+    "serialized_bytes": 566831,
+    "files": {
+      "manifest.json": "33a5022cdc49c77162a1fed54fc18f82a8ec4b8564e9558de7df20976be869f7",
+      "actor.onnx": "c899d8dfd23f5df3afe02182b2e0185385f29742b54758aebf87abe96d19e5f0"
+    },
+    "case": "push_qat4",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_qat4/ort_fp32",
+    "inputs": "runs/deployment_m5/push_qat4/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 1.7881393432617188e-07,
+        "action_mse": 2.3344494841706902e-15,
+        "p99_abs_error": 1.1920928955078125e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 2.682209014892578e-07,
+        "action_mse": 3.4059940198089e-15,
+        "p99_abs_error": 1.4573335249679076e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 1.1920928955078125e-07,
+        "action_mse": 1.9437576548320123e-15,
+        "p99_abs_error": 1.1920928955078125e-07,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.01203287485986948,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "ort_fp16",
+    "checkpoint": "runs/v2/fetch_push_fp32_qat_scratch_w4a4_seed0/checkpoint.pt",
+    "checkpoint_sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5",
+    "input_dim": 28,
+    "source_weight_bits": 4,
+    "source_activation_bits": 4,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 16,
+    "activation_operands": "FP16 (boundary FP32)",
+    "accumulation": "Backend dependent; not verified at ISA level",
+    "arithmetic": "FP16 operand graph; runtime may promote operations",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 560144,
+    "parity_class": "Approximate FP16 export",
+    "source_checkpoint_bytes": 6225553,
+    "serialized_bytes": 286852,
+    "files": {
+      "manifest.json": "33a5022cdc49c77162a1fed54fc18f82a8ec4b8564e9558de7df20976be869f7",
+      "actor.onnx": "141336a4e6d29e1385fc8b2df888ba794917a80b68164c846301304ad2882f8f"
+    },
+    "case": "push_qat4",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_qat4/ort_fp16",
+    "inputs": "runs/deployment_m5/push_qat4/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.929833173751831,
+        "action_mse": 0.0025248269084841013,
+        "p99_abs_error": 0.21488821506500244,
+        "fraction_actions_above_1e4": 0.648
+      },
+      "random": {
+        "max_abs_error": 0.7274141907691956,
+        "action_mse": 0.003998603671789169,
+        "p99_abs_error": 0.31742063164711,
+        "fraction_actions_above_1e4": 0.53125
+      },
+      "boundaries": {
+        "max_abs_error": 1.6768217086791992,
+        "action_mse": 0.24716287851333618,
+        "p99_abs_error": 1.6768217086791992,
+        "fraction_actions_above_1e4": 0.75
+      }
+    },
+    "export_and_parity_wall_seconds": 0.014301000162959099,
+    "parity_threshold_pass": false
+  },
+  {
+    "backend": "ort_int8",
+    "checkpoint": "runs/v2/fetch_push_fp32_qat_scratch_w4a4_seed0/checkpoint.pt",
+    "checkpoint_sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5",
+    "input_dim": 28,
+    "source_weight_bits": 4,
+    "source_activation_bits": 4,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 8,
+    "activation_operands": "INT8 containers; source low-bit grid preserved",
+    "accumulation": "INT32 dot products; FP32 bias/scale/tanh",
+    "arithmetic": "Integer matrix multiplication, floating point elementwise operations",
+    "dequantization": "INT32 dot product rescaled to FP32 after each linear",
+    "native_low_precision_claim": "CPU integer primitive; ISA instructions unverified",
+    "logical_array_bytes": 145440,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 6225553,
+    "serialized_bytes": 152572,
+    "files": {
+      "manifest.json": "b11970a18a1f2ef5d736fb10a1a3dfa3da42e91922f3984862e898b07f764901",
+      "actor.onnx": "2b4cf503b598b32f0a66a4ad9a91847a75c4d433ffcd51fda00df56d829714f5"
+    },
+    "case": "push_qat4",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_qat4/ort_int8",
+    "inputs": "runs/deployment_m5/push_qat4/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 1.7881393432617188e-07,
+        "action_mse": 1.9119818490904777e-15,
+        "p99_abs_error": 1.1920928955078125e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 1.7881393432617188e-07,
+        "action_mse": 3.102851092381953e-15,
+        "p99_abs_error": 1.1920928955078125e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 1.1920928955078125e-07,
+        "action_mse": 1.721713049906981e-15,
+        "p99_abs_error": 1.1920928955078125e-07,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.012151625007390976,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "mlx_fp32",
+    "checkpoint": "runs/v2/fetch_push_fp32_qat_scratch_w4a4_seed0/checkpoint.pt",
+    "checkpoint_sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5",
+    "input_dim": 28,
+    "source_weight_bits": 4,
+    "source_activation_bits": 4,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 32,
+    "activation_operands": "FP32",
+    "accumulation": "FP32",
+    "arithmetic": "Floating point",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 560144,
+    "mlx_enable_tf32": 0,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 6225553,
+    "serialized_bytes": 567383,
+    "files": {
+      "weights.npz": "3d01e7bdba549c87f04c783007bfb4f253c6547ea72f1d1542d2fc0c3b7523e2",
+      "manifest.json": "33a5022cdc49c77162a1fed54fc18f82a8ec4b8564e9558de7df20976be869f7"
+    },
+    "case": "push_qat4",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_qat4/mlx_fp32",
+    "inputs": "runs/deployment_m5/push_qat4/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 1.1920928955078125e-07,
+        "action_mse": 1.196965233533746e-15,
+        "p99_abs_error": 1.1920928955078125e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 1.1920928955078125e-07,
+        "action_mse": 1.3741788197803306e-15,
+        "p99_abs_error": 1.1920928955078125e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 8.940696716308594e-08,
+        "action_mse": 1.2576745200831851e-15,
+        "p99_abs_error": 8.940696716308594e-08,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.012404125183820724,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "mlx_fp16",
+    "checkpoint": "runs/v2/fetch_push_fp32_qat_scratch_w4a4_seed0/checkpoint.pt",
+    "checkpoint_sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5",
+    "input_dim": 28,
+    "source_weight_bits": 4,
+    "source_activation_bits": 4,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 16,
+    "activation_operands": "FP16 (boundary FP32)",
+    "accumulation": "Backend dependent; not verified at ISA level",
+    "arithmetic": "FP16 operand graph; runtime may promote operations",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 280072,
+    "mlx_enable_tf32": 0,
+    "parity_class": "Approximate FP16 export",
+    "source_checkpoint_bytes": 6225553,
+    "serialized_bytes": 287311,
+    "files": {
+      "weights.npz": "17cf866bff72cd8302618ca8caeb4c879a7d716aeb28e3b9ea9503555eaf9758",
+      "manifest.json": "6801dbfc6e34e55180965f865279b16f0e4632180849e9d3b484741e9dc8df1c"
+    },
+    "case": "push_qat4",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_qat4/mlx_fp16",
+    "inputs": "runs/deployment_m5/push_qat4/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.9293472766876221,
+        "action_mse": 0.002999097341671586,
+        "p99_abs_error": 0.23895254731178284,
+        "fraction_actions_above_1e4": 0.951
+      },
+      "random": {
+        "max_abs_error": 0.8483482599258423,
+        "action_mse": 0.007964346557855606,
+        "p99_abs_error": 0.5010244250297546,
+        "fraction_actions_above_1e4": 0.921875
+      },
+      "boundaries": {
+        "max_abs_error": 1.676790714263916,
+        "action_mse": 0.24714723229408264,
+        "p99_abs_error": 1.676790714263916,
+        "fraction_actions_above_1e4": 1.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.011836791411042213,
+    "parity_threshold_pass": false
+  },
+  {
+    "backend": "mlx_packed4",
+    "checkpoint": "runs/v2/fetch_push_fp32_qat_scratch_w4a4_seed0/checkpoint.pt",
+    "checkpoint_sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5",
+    "input_dim": 28,
+    "source_weight_bits": 4,
+    "source_activation_bits": 4,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 4,
+    "activation_operands": "FP32 with preserved source activation grid",
+    "accumulation": "FP32",
+    "arithmetic": "Mixed packed-weight/float-activation kernel; INT4 ALU not established",
+    "dequantization": "Packed uint32 weights consumed by MLX quantized_matmul",
+    "native_low_precision_claim": "Metal packed-weight kernel; INT4 ALU not established",
+    "logical_array_bytes": 95888,
+    "mlx_enable_tf32": 0,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 6225553,
+    "serialized_bytes": 105016,
+    "files": {
+      "mlx_weights.npz": "1bb6275fa603b8b0f5f198dd839335e59808c388c370f4ce34ce547345a9a4e7",
+      "manifest.json": "e908c3c440950a4e0d6bc951c448c6133b4612dd45d99682f0d66e198b5bce2f"
+    },
+    "case": "push_qat4",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_qat4/mlx_packed4",
+    "inputs": "runs/deployment_m5/push_qat4/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 6.556510925292969e-07,
+        "action_mse": 1.0772333783185591e-14,
+        "p99_abs_error": 4.004873233043327e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 1.2740492820739746e-06,
+        "action_mse": 3.6669730023742436e-14,
+        "p99_abs_error": 8.742510999582009e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 3.5762786865234375e-07,
+        "action_mse": 7.044712035941814e-15,
+        "p99_abs_error": 3.5762786865234375e-07,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.012766417115926743,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "coreml_fp32",
+    "checkpoint": "runs/v2/fetch_push_fp32_qat_scratch_w4a4_seed0/checkpoint.pt",
+    "checkpoint_sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5",
+    "input_dim": 28,
+    "source_weight_bits": 4,
+    "source_activation_bits": 4,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 32,
+    "activation_operands": "FP32",
+    "accumulation": "FP32",
+    "arithmetic": "Floating point",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 560144,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "compute_units": "CPU_ONLY; no claim about Neural Engine placement",
+    "source_checkpoint_bytes": 6225553,
+    "serialized_bytes": 572298,
+    "files": {
+      "manifest.json": "33a5022cdc49c77162a1fed54fc18f82a8ec4b8564e9558de7df20976be869f7",
+      "actor.mlpackage/Manifest.json": "6fd644f7be757eb8217be948c6831d62a02b45966eadf9325dbdbf1f96a44000",
+      "actor.mlpackage/Data/com.apple.CoreML/model.mlmodel": "7add1ac1825703af3dd583ed143d33634ae88f14345d1fd0424879a9d415e3be",
+      "actor.mlpackage/Data/com.apple.CoreML/weights/weight.bin": "2aa0ca92ca81428afbd73ead09dac4bba32a8f412a06b6c8513e9126d11f8250"
+    },
+    "case": "push_qat4",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_qat4/coreml_fp32",
+    "inputs": "runs/deployment_m5/push_qat4/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 1.1920928955078125e-07,
+        "action_mse": 5.132474382901265e-16,
+        "p99_abs_error": 5.960464477539063e-08,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 2.682209014892578e-07,
+        "action_mse": 8.641362365252592e-16,
+        "p99_abs_error": 1.1920928955078125e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 5.960464477539063e-08,
+        "action_mse": 1.960237527853792e-16,
+        "p99_abs_error": 5.960464477539063e-08,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.19403429236263037,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "coreml_fp16",
+    "checkpoint": "runs/v2/fetch_push_fp32_qat_scratch_w4a4_seed0/checkpoint.pt",
+    "checkpoint_sha256": "e67ce18c80759ec4c0e3f6ffea38e87ae3b319420d0050085f871519aecfadd5",
+    "input_dim": 28,
+    "source_weight_bits": 4,
+    "source_activation_bits": 4,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 16,
+    "activation_operands": "FP16 (boundary FP32)",
+    "accumulation": "Backend dependent; not verified at ISA level",
+    "arithmetic": "FP16 operand graph; runtime may promote operations",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 560144,
+    "parity_class": "Approximate FP16 export",
+    "compute_units": "CPU_ONLY; no claim about Neural Engine placement",
+    "source_checkpoint_bytes": 6225553,
+    "serialized_bytes": 293526,
+    "files": {
+      "manifest.json": "33a5022cdc49c77162a1fed54fc18f82a8ec4b8564e9558de7df20976be869f7",
+      "actor.mlpackage/Manifest.json": "c88c3020826fe3fed3f63c08850e1b00d18000a25424f9cabaaf255083008934",
+      "actor.mlpackage/Data/com.apple.CoreML/model.mlmodel": "13db9b761814dbff51ad510432bea4810aca78d05e81880462d1e9d07ed2e309",
+      "actor.mlpackage/Data/com.apple.CoreML/weights/weight.bin": "36ef12d249ae70aebaff333d5f0086e041d75323f42318088442a943992edbcf"
+    },
+    "case": "push_qat4",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_qat4/coreml_fp16",
+    "inputs": "runs/deployment_m5/push_qat4/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.9298355579376221,
+        "action_mse": 0.0025542876683175564,
+        "p99_abs_error": 0.2149498164653778,
+        "fraction_actions_above_1e4": 0.956
+      },
+      "random": {
+        "max_abs_error": 0.7513280510902405,
+        "action_mse": 0.005242437589913607,
+        "p99_abs_error": 0.3781004250049591,
+        "fraction_actions_above_1e4": 0.9765625
+      },
+      "boundaries": {
+        "max_abs_error": 1.609276533126831,
+        "action_mse": 0.15229889750480652,
+        "p99_abs_error": 1.609276533126831,
+        "fraction_actions_above_1e4": 1.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.20947983302176,
+    "parity_threshold_pass": false
+  },
+  {
+    "backend": "torch_reference",
+    "checkpoint": "runs/v2/fetch_push_fp32_qat_scratch_w5a5_seed0/checkpoint.pt",
+    "checkpoint_sha256": "480fe1926cae69e5183cad7d1093af01ef760b7399b620ef65aa71f0829f2b15",
+    "input_dim": 28,
+    "source_weight_bits": 5,
+    "source_activation_bits": 5,
+    "compiled": false,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 32,
+    "activation_operands": "FP32",
+    "accumulation": "FP32",
+    "arithmetic": "Floating point",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 560144,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 6225553,
+    "serialized_bytes": 6225553,
+    "artifact_note": "Research reference loads full training checkpoint; compare against slim torch_fp32 baseline",
+    "files": {
+      "weights.npz": "068230bfce4fba3059f5669fd8a177b4f7051f094e8516dcea06fda06d6fc493",
+      "manifest.json": "6bc49045effa78ba6cf0dbc807ebf50985bebdbf7a96707b1ad0a3628aaf5740"
+    },
+    "case": "push_qat5",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_qat5/torch_reference",
+    "inputs": "runs/deployment_m5/push_qat5/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.014413791708648205,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "torch_fp32",
+    "checkpoint": "runs/v2/fetch_push_fp32_qat_scratch_w5a5_seed0/checkpoint.pt",
+    "checkpoint_sha256": "480fe1926cae69e5183cad7d1093af01ef760b7399b620ef65aa71f0829f2b15",
+    "input_dim": 28,
+    "source_weight_bits": 5,
+    "source_activation_bits": 5,
+    "compiled": false,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 32,
+    "activation_operands": "FP32",
+    "accumulation": "FP32",
+    "arithmetic": "Floating point",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 560144,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 6225553,
+    "serialized_bytes": 567385,
+    "files": {
+      "weights.npz": "068230bfce4fba3059f5669fd8a177b4f7051f094e8516dcea06fda06d6fc493",
+      "manifest.json": "6bc49045effa78ba6cf0dbc807ebf50985bebdbf7a96707b1ad0a3628aaf5740"
+    },
+    "case": "push_qat5",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_qat5/torch_fp32",
+    "inputs": "runs/deployment_m5/push_qat5/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.010365542024374008,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "torch_int8",
+    "checkpoint": "runs/v2/fetch_push_fp32_qat_scratch_w5a5_seed0/checkpoint.pt",
+    "checkpoint_sha256": "480fe1926cae69e5183cad7d1093af01ef760b7399b620ef65aa71f0829f2b15",
+    "input_dim": 28,
+    "source_weight_bits": 5,
+    "source_activation_bits": 5,
+    "compiled": false,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 8,
+    "activation_operands": "INT8 containers; source low-bit grid preserved",
+    "accumulation": "INT32 dot products; FP32 bias/scale/tanh",
+    "arithmetic": "Integer matrix multiplication, floating point elementwise operations",
+    "dequantization": "INT32 dot product rescaled to FP32 after each linear",
+    "native_low_precision_claim": "CPU integer primitive; ISA instructions unverified",
+    "logical_array_bytes": 145440,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 6225553,
+    "serialized_bytes": 153627,
+    "files": {
+      "weights.npz": "f87d4def874ab3a73d6d14db3dae40d52dce581d68b3fcf58a2524faaa49432f",
+      "manifest.json": "469966496dee313313b72fb36e8d07aafe07b1e5cff0630d475599f3fdffb904"
+    },
+    "case": "push_qat5",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_qat5/torch_int8",
+    "inputs": "runs/deployment_m5/push_qat5/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 3.2782554626464844e-07,
+        "action_mse": 1.1654343261930863e-15,
+        "p99_abs_error": 1.1920928955078125e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 3.8743019104003906e-07,
+        "action_mse": 1.5231575156422587e-15,
+        "p99_abs_error": 1.4819204352534143e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 8.940696716308594e-08,
+        "action_mse": 4.93203568263656e-16,
+        "p99_abs_error": 8.940696716308594e-08,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.061089541763067245,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "ort_fp32",
+    "checkpoint": "runs/v2/fetch_push_fp32_qat_scratch_w5a5_seed0/checkpoint.pt",
+    "checkpoint_sha256": "480fe1926cae69e5183cad7d1093af01ef760b7399b620ef65aa71f0829f2b15",
+    "input_dim": 28,
+    "source_weight_bits": 5,
+    "source_activation_bits": 5,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 32,
+    "activation_operands": "FP32",
+    "accumulation": "FP32",
+    "arithmetic": "Floating point",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 560144,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 6225553,
+    "serialized_bytes": 566833,
+    "files": {
+      "manifest.json": "6bc49045effa78ba6cf0dbc807ebf50985bebdbf7a96707b1ad0a3628aaf5740",
+      "actor.onnx": "426fee6673b189cf226d657138158bb86031afd36391c08f5db3e5f440b6f43a"
+    },
+    "case": "push_qat5",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_qat5/ort_fp32",
+    "inputs": "runs/deployment_m5/push_qat5/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 4.023313522338867e-07,
+        "action_mse": 2.2716936601415664e-15,
+        "p99_abs_error": 1.1920928955078125e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 3.5762786865234375e-07,
+        "action_mse": 4.034596651724103e-15,
+        "p99_abs_error": 1.7881393432617188e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 7.636845111846924e-08,
+        "action_mse": 1.3883208818676884e-15,
+        "p99_abs_error": 7.636845111846924e-08,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.012075916863977909,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "ort_int8",
+    "checkpoint": "runs/v2/fetch_push_fp32_qat_scratch_w5a5_seed0/checkpoint.pt",
+    "checkpoint_sha256": "480fe1926cae69e5183cad7d1093af01ef760b7399b620ef65aa71f0829f2b15",
+    "input_dim": 28,
+    "source_weight_bits": 5,
+    "source_activation_bits": 5,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 8,
+    "activation_operands": "INT8 containers; source low-bit grid preserved",
+    "accumulation": "INT32 dot products; FP32 bias/scale/tanh",
+    "arithmetic": "Integer matrix multiplication, floating point elementwise operations",
+    "dequantization": "INT32 dot product rescaled to FP32 after each linear",
+    "native_low_precision_claim": "CPU integer primitive; ISA instructions unverified",
+    "logical_array_bytes": 145440,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 6225553,
+    "serialized_bytes": 152574,
+    "files": {
+      "manifest.json": "469966496dee313313b72fb36e8d07aafe07b1e5cff0630d475599f3fdffb904",
+      "actor.onnx": "600feaf9692ebd3b6ac5875f400ce2ca94d3a41e60ec980a93cab3e08e5d70ef"
+    },
+    "case": "push_qat5",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_qat5/ort_int8",
+    "inputs": "runs/deployment_m5/push_qat5/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 3.427267074584961e-07,
+        "action_mse": 2.350089735783504e-15,
+        "p99_abs_error": 1.1920928955078125e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 4.172325134277344e-07,
+        "action_mse": 3.933645994520915e-15,
+        "p99_abs_error": 1.7881393432617188e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 1.1920928955078125e-07,
+        "action_mse": 1.662407191072024e-15,
+        "p99_abs_error": 1.1920928955078125e-07,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.011867375113070011,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "torch_reference",
+    "checkpoint": "runs/v2/fetch_reach_fp32_qat_finetune_w8a8_seed0/checkpoint.pt",
+    "checkpoint_sha256": "ea7635e4a459e275b79403a1248bd847e970966d6e48972dcafd96addd734c58",
+    "input_dim": 13,
+    "source_weight_bits": 8,
+    "source_activation_bits": 8,
+    "compiled": false,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 32,
+    "activation_operands": "FP32",
+    "accumulation": "FP32",
+    "arithmetic": "Floating point",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 281616,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 3152053,
+    "serialized_bytes": 3152053,
+    "artifact_note": "Research reference loads full training checkpoint; compare against slim torch_fp32 baseline",
+    "files": {
+      "weights.npz": "1e36ec5312dedcc98c4af64ea2a34411c0dcc982ebd11ae73a84f7bc4ae75a24",
+      "manifest.json": "a5f15d21ccc507cfa4243cd6c07f78cabcfb5fae525d1bf60183b5aba74f0610"
+    },
+    "case": "reach_qat8",
+    "task": "reach",
+    "artifact": "runs/deployment_m5/reach_qat8/torch_reference",
+    "inputs": "runs/deployment_m5/reach_qat8/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.008846125565469265,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "torch_fp32",
+    "checkpoint": "runs/v2/fetch_reach_fp32_qat_finetune_w8a8_seed0/checkpoint.pt",
+    "checkpoint_sha256": "ea7635e4a459e275b79403a1248bd847e970966d6e48972dcafd96addd734c58",
+    "input_dim": 13,
+    "source_weight_bits": 8,
+    "source_activation_bits": 8,
+    "compiled": false,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 32,
+    "activation_operands": "FP32",
+    "accumulation": "FP32",
+    "arithmetic": "Floating point",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 281616,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 3152053,
+    "serialized_bytes": 286476,
+    "files": {
+      "weights.npz": "1e36ec5312dedcc98c4af64ea2a34411c0dcc982ebd11ae73a84f7bc4ae75a24",
+      "manifest.json": "a5f15d21ccc507cfa4243cd6c07f78cabcfb5fae525d1bf60183b5aba74f0610"
+    },
+    "case": "reach_qat8",
+    "task": "reach",
+    "artifact": "runs/deployment_m5/reach_qat8/torch_fp32",
+    "inputs": "runs/deployment_m5/reach_qat8/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.006524082273244858,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "torch_int8",
+    "checkpoint": "runs/v2/fetch_reach_fp32_qat_finetune_w8a8_seed0/checkpoint.pt",
+    "checkpoint_sha256": "ea7635e4a459e275b79403a1248bd847e970966d6e48972dcafd96addd734c58",
+    "input_dim": 13,
+    "source_weight_bits": 8,
+    "source_activation_bits": 8,
+    "compiled": false,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 8,
+    "activation_operands": "INT8 containers; source low-bit grid preserved",
+    "accumulation": "INT32 dot products; FP32 bias/scale/tanh",
+    "arithmetic": "Integer matrix multiplication, floating point elementwise operations",
+    "dequantization": "INT32 dot product rescaled to FP32 after each linear",
+    "native_low_precision_claim": "CPU integer primitive; ISA instructions unverified",
+    "logical_array_bytes": 74016,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 3152053,
+    "serialized_bytes": 79585,
+    "files": {
+      "weights.npz": "7067bd5855f4770165fec89318fca0d453206e2d8cf2950bda81bf8f25be2352",
+      "manifest.json": "fdf7e0315033db0d296dbf03d333daf6fe3243f0ccf1c281533c57284599f629"
+    },
+    "case": "reach_qat8",
+    "task": "reach",
+    "artifact": "runs/deployment_m5/reach_qat8/torch_int8",
+    "inputs": "runs/deployment_m5/reach_qat8/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 4.76837158203125e-07,
+        "action_mse": 7.940699887657387e-16,
+        "p99_abs_error": 5.960464477539063e-08,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 0.0021489858627319336,
+        "action_mse": 1.013891104406639e-08,
+        "p99_abs_error": 5.364418029785156e-07,
+        "fraction_actions_above_1e4": 0.0078125
+      },
+      "boundaries": {
+        "max_abs_error": 5.960464477539063e-08,
+        "action_mse": 3.2550459723446057e-16,
+        "p99_abs_error": 5.960464477539063e-08,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.03243087511509657,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "ort_int8",
+    "checkpoint": "runs/v2/fetch_reach_fp32_qat_finetune_w8a8_seed0/checkpoint.pt",
+    "checkpoint_sha256": "ea7635e4a459e275b79403a1248bd847e970966d6e48972dcafd96addd734c58",
+    "input_dim": 13,
+    "source_weight_bits": 8,
+    "source_activation_bits": 8,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 8,
+    "activation_operands": "INT8 containers; source low-bit grid preserved",
+    "accumulation": "INT32 dot products; FP32 bias/scale/tanh",
+    "arithmetic": "Integer matrix multiplication, floating point elementwise operations",
+    "dequantization": "INT32 dot product rescaled to FP32 after each linear",
+    "native_low_precision_claim": "CPU integer primitive; ISA instructions unverified",
+    "logical_array_bytes": 74016,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 3152053,
+    "serialized_bytes": 80135,
+    "files": {
+      "manifest.json": "fdf7e0315033db0d296dbf03d333daf6fe3243f0ccf1c281533c57284599f629",
+      "actor.onnx": "934cd52dfccdc1d26a8e6c1a1c9c3bb9634047f5a6d356cf15c03787e1fd3fdf"
+    },
+    "case": "reach_qat8",
+    "task": "reach",
+    "artifact": "runs/deployment_m5/reach_qat8/ort_int8",
+    "inputs": "runs/deployment_m5/reach_qat8/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 4.76837158203125e-07,
+        "action_mse": 1.7532912852135686e-15,
+        "p99_abs_error": 1.1920928955078125e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 0.002148926258087158,
+        "action_mse": 1.0138487382960193e-08,
+        "p99_abs_error": 5.21540641784668e-07,
+        "fraction_actions_above_1e4": 0.0078125
+      },
+      "boundaries": {
+        "max_abs_error": 5.960464477539063e-08,
+        "action_mse": 6.565928356572215e-16,
+        "p99_abs_error": 5.960464477539063e-08,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.008286125026643276,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "torch_reference",
+    "checkpoint": "runs/v2/fetch_push_fp32_qat_scratch_w8a8_seed0/checkpoint.pt",
+    "checkpoint_sha256": "2128025f022275b5516a3d772032a049272a3e792fa69ea667018bbc62233a74",
+    "input_dim": 28,
+    "source_weight_bits": 8,
+    "source_activation_bits": 8,
+    "compiled": false,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 32,
+    "activation_operands": "FP32",
+    "accumulation": "FP32",
+    "arithmetic": "Floating point",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 560144,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 6225553,
+    "serialized_bytes": 6225553,
+    "artifact_note": "Research reference loads full training checkpoint; compare against slim torch_fp32 baseline",
+    "files": {
+      "weights.npz": "2f2863bad9595688dd89ae94a540127141f168584d41da34f587177d923f4ee0",
+      "manifest.json": "325d2ca57302775cb5345e5755de13de520c2118f13b9c941035d01df2ed361d"
+    },
+    "case": "push_qat8",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_qat8/torch_reference",
+    "inputs": "runs/deployment_m5/push_qat8/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.013624000363051891,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "torch_fp32",
+    "checkpoint": "runs/v2/fetch_push_fp32_qat_scratch_w8a8_seed0/checkpoint.pt",
+    "checkpoint_sha256": "2128025f022275b5516a3d772032a049272a3e792fa69ea667018bbc62233a74",
+    "input_dim": 28,
+    "source_weight_bits": 8,
+    "source_activation_bits": 8,
+    "compiled": false,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 32,
+    "activation_operands": "FP32",
+    "accumulation": "FP32",
+    "arithmetic": "Floating point",
+    "dequantization": "None for FP32 source; frozen fake-quant weight values pre-baked for QAT",
+    "native_low_precision_claim": "None",
+    "logical_array_bytes": 560144,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 6225553,
+    "serialized_bytes": 567400,
+    "files": {
+      "weights.npz": "2f2863bad9595688dd89ae94a540127141f168584d41da34f587177d923f4ee0",
+      "manifest.json": "325d2ca57302775cb5345e5755de13de520c2118f13b9c941035d01df2ed361d"
+    },
+    "case": "push_qat8",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_qat8/torch_fp32",
+    "inputs": "runs/deployment_m5/push_qat8/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 0.0,
+        "action_mse": 0.0,
+        "p99_abs_error": 0.0,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.010195458307862282,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "torch_int8",
+    "checkpoint": "runs/v2/fetch_push_fp32_qat_scratch_w8a8_seed0/checkpoint.pt",
+    "checkpoint_sha256": "2128025f022275b5516a3d772032a049272a3e792fa69ea667018bbc62233a74",
+    "input_dim": 28,
+    "source_weight_bits": 8,
+    "source_activation_bits": 8,
+    "compiled": false,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 8,
+    "activation_operands": "INT8 containers; source low-bit grid preserved",
+    "accumulation": "INT32 dot products; FP32 bias/scale/tanh",
+    "arithmetic": "Integer matrix multiplication, floating point elementwise operations",
+    "dequantization": "INT32 dot product rescaled to FP32 after each linear",
+    "native_low_precision_claim": "CPU integer primitive; ISA instructions unverified",
+    "logical_array_bytes": 145440,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 6225553,
+    "serialized_bytes": 153642,
+    "files": {
+      "weights.npz": "93e2a80a6fae7b14808942ed101ddb03418a832e828a8e98c72a8d73843e2b5e",
+      "manifest.json": "d5190fa4d083c5cb8c010746e06bf97731eced86a01326a61c1face557edcfc3"
+    },
+    "case": "push_qat8",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_qat8/torch_int8",
+    "inputs": "runs/deployment_m5/push_qat8/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 3.427267074584961e-07,
+        "action_mse": 1.6913437423743622e-15,
+        "p99_abs_error": 1.4901161193847656e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 4.172325134277344e-07,
+        "action_mse": 2.5048886067842533e-15,
+        "p99_abs_error": 2.384185791015625e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 1.1920928955078125e-07,
+        "action_mse": 2.5968810435372802e-15,
+        "p99_abs_error": 1.1920928955078125e-07,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.06128779146820307,
+    "parity_threshold_pass": true
+  },
+  {
+    "backend": "ort_int8",
+    "checkpoint": "runs/v2/fetch_push_fp32_qat_scratch_w8a8_seed0/checkpoint.pt",
+    "checkpoint_sha256": "2128025f022275b5516a3d772032a049272a3e792fa69ea667018bbc62233a74",
+    "input_dim": 28,
+    "source_weight_bits": 8,
+    "source_activation_bits": 8,
+    "compiled": true,
+    "normalization": "Original NumPy float64 statistics, raw clip and normalized clip; float32 output",
+    "weight_storage_bits": 8,
+    "activation_operands": "INT8 containers; source low-bit grid preserved",
+    "accumulation": "INT32 dot products; FP32 bias/scale/tanh",
+    "arithmetic": "Integer matrix multiplication, floating point elementwise operations",
+    "dequantization": "INT32 dot product rescaled to FP32 after each linear",
+    "native_low_precision_claim": "CPU integer primitive; ISA instructions unverified",
+    "logical_array_bytes": 145440,
+    "parity_class": "Preserves source grid; floating accumulation can change threshold decisions",
+    "source_checkpoint_bytes": 6225553,
+    "serialized_bytes": 155076,
+    "files": {
+      "manifest.json": "d5190fa4d083c5cb8c010746e06bf97731eced86a01326a61c1face557edcfc3",
+      "actor.onnx": "3df3cae7f69a8adfee1926a1abeb35c68a995cdf1c01103b745492a048bb0330"
+    },
+    "case": "push_qat8",
+    "task": "push",
+    "artifact": "runs/deployment_m5/push_qat8/ort_int8",
+    "inputs": "runs/deployment_m5/push_qat8/inputs.npz",
+    "parity": {
+      "representative": {
+        "max_abs_error": 3.427267074584961e-07,
+        "action_mse": 3.1464368667488175e-15,
+        "p99_abs_error": 1.7881393432617188e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "random": {
+        "max_abs_error": 4.172325134277344e-07,
+        "action_mse": 5.006300143320028e-15,
+        "p99_abs_error": 2.6658176466298755e-07,
+        "fraction_actions_above_1e4": 0.0
+      },
+      "boundaries": {
+        "max_abs_error": 8.940696716308594e-08,
+        "action_mse": 2.3906657903305373e-15,
+        "p99_abs_error": 8.940696716308594e-08,
+        "fraction_actions_above_1e4": 0.0
+      }
+    },
+    "export_and_parity_wall_seconds": 0.012242624536156654,
+    "parity_threshold_pass": true
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "task": "reach",
+    "seed": 0,
+    "bits": 3,
+    "normalization": "exact teacher convention",
+    "source_critics": "unchanged",
+    "actor_adam": "fresh",
+    "range_control": "identical PTQ weights/ranges, only frozen flags differ",
+    "seed_isolation": "passed"
+  },
+  {
+    "task": "reach",
+    "seed": 0,
+    "bits": 4,
+    "normalization": "exact teacher convention",
+    "source_critics": "unchanged",
+    "actor_adam": "fresh",
+    "range_control": "identical PTQ weights/ranges, only frozen flags differ",
+    "seed_isolation": "passed"
+  },
+  {
+    "task": "reach",
+    "seed": 1,
+    "bits": 3,
+    "normalization": "exact teacher convention",
+    "source_critics": "unchanged",
+    "actor_adam": "fresh",
+    "range_control": "identical PTQ weights/ranges, only frozen flags differ",
+    "seed_isolation": "passed"
+  },
+  {
+    "task": "reach",
+    "seed": 1,
+    "bits": 4,
+    "normalization": "exact teacher convention",
+    "source_critics": "unchanged",
+    "actor_adam": "fresh",
+    "range_control": "identical PTQ weights/ranges, only frozen flags differ",
+    "seed_isolation": "passed"
+  },
+  {
+    "task": "reach",
+    "seed": 2,
+    "bits": 3,
+    "normalization": "exact teacher convention",
+    "source_critics": "unchanged",
+    "actor_adam": "fresh",
+    "range_control": "identical PTQ weights/ranges, only frozen flags differ",
+    "seed_isolation": "passed"
+  },
+  {
+    "task": "reach",
+    "seed": 2,
+    "bits": 4,
+    "normalization": "exact teacher convention",
+    "source_critics": "unchanged",
+    "actor_adam": "fresh",
+    "range_control": "identical PTQ weights/ranges, only frozen flags differ",
+    "seed_isolation": "passed"
+  },
+  {
+    "task": "push",
+    "seed": 0,
+    "bits": 4,
+    "normalization": "exact teacher convention",
+    "source_critics": "unchanged",
+    "actor_adam": "fresh",
+    "range_control": "identical PTQ weights/ranges, only frozen flags differ",
+    "seed_isolation": "passed"
+  },
+  {
+    "task": "push",
+    "seed": 0,
+    "bits": 5,
+    "normalization": "exact teacher convention",
+    "source_critics": "unchanged",
+    "actor_adam": "fresh",
+    "range_control": "identical PTQ weights/ranges, only frozen flags differ",
+    "seed_isolation": "passed"
+  },
+  {
+    "task": "push",
+    "seed": 1,
+    "bits": 4,
+    "normalization": "exact teacher convention",
+    "source_critics": "unchanged",
+    "actor_adam": "fresh",
+    "range_control": "identical PTQ weights/ranges, only frozen flags differ",
+    "seed_isolation": "passed"
+  },
+  {
+    "task": "push",
+    "seed": 1,
+    "bits": 5,
+    "normalization": "exact teacher convention",
+    "source_critics": "unchanged",
+    "actor_adam": "fresh",
+    "range_control": "identical PTQ weights/ranges, only frozen flags differ",
+    "seed_isolation": "passed"
+  },
+  {
+    "task": "push",
+    "seed": 2,
+    "bits": 4,
+    "normalization": "exact teacher convention",
+    "source_critics": "unchanged",
+    "actor_adam": "fresh",
+    "range_control": "identical PTQ weights/ranges, only frozen flags differ",
+    "seed_isolation": "passed"
+  },
+  {
+    "task": "push",
+    "seed": 2,
+    "bits": 5,
+    "normalization": "exact teacher convention",
+    "source_critics": "unchanged",
+    "actor_adam": "fresh",
+    "range_control": "identical PTQ weights/ranges, only frozen flags differ",
+    "seed_isolation": "passed"
+  }
+]

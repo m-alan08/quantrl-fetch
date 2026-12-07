@@ -1,0 +1,12 @@
+{
+  "output_dir": "runs/distillation_kl_ablation",
+  "results_dir": "results/distillation_kl_ablation",
+  "tasks": {"reach": [3], "push": [4]},
+  "seeds": [0],
+  "collection_episodes": 20,
+  "validation_episodes": 20,
+  "eval_episodes": 20,
+  "bc_steps": 500,
+  "rl_steps": 1000,
+  "kl_weight": 0.001
+}

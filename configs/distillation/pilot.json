@@ -1,0 +1,11 @@
+{
+  "output_dir": "runs/distillation_v1",
+  "results_dir": "results/distillation_v1",
+  "tasks": {"reach": [3, 4], "push": [4, 5]},
+  "seeds": [0, 1, 2],
+  "collection_episodes": 20,
+  "validation_episodes": 20,
+  "eval_episodes": 20,
+  "bc_steps": 500,
+  "rl_steps": 1000
+}

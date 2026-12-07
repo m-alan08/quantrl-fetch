@@ -1,0 +1,28 @@
+{
+  "original_checkpoints_unchanged": 158,
+  "source_and_export_hashes": "all match frozen manifests",
+  "worker_budgets_and_seed_isolation": "passed",
+  "counts": {
+    "deployment": {
+      "exports": 63,
+      "resolved_failures": 0
+    },
+    "deployment_ort4": {
+      "exports": 6,
+      "resolved_failures": 6
+    }
+  },
+  "heldout_episodes": 6900,
+  "timed_inference_calls": 168300,
+  "training_steps": 0,
+  "energy": "not measured",
+  "physical_robot_deployment": false,
+  "pytest": {
+    "passed": 366,
+    "skipped": 18,
+    "failed": 0
+  },
+  "ruff": "passed",
+  "mypy": "passed; 102 files",
+  "html_filters": "passed; no external dependencies"
+}

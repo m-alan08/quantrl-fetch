@@ -1,0 +1,148 @@
+{
+  "artifact": "runs/deployment_ort4/reach_qat4/ort_packed4",
+  "backend": "ort_packed4",
+  "rep": 0,
+  "stage": "profile",
+  "runtime_load_ms": 15.747542,
+  "first_action_ms": 0.145458,
+  "process_start_to_first_action_ms": 48.83925,
+  "rss_before_load_bytes": 35078144,
+  "rss_after_first_action_bytes": 61980672,
+  "rss_delta_bytes": 26902528,
+  "loaded_array_bytes": 48820,
+  "timestamp_unix": 1796634916.261835,
+  "kernel_events": [
+    {
+      "name": "div0_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Div"
+    },
+    {
+      "name": "round0_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Round"
+    },
+    {
+      "name": "clip0_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Clip"
+    },
+    {
+      "name": "dequant0_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Mul"
+    },
+    {
+      "name": "mm0_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "MatMulNBits"
+    },
+    {
+      "name": "relu0_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Relu"
+    },
+    {
+      "name": "div1_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Div"
+    },
+    {
+      "name": "round1_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Round"
+    },
+    {
+      "name": "clip1_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Clip"
+    },
+    {
+      "name": "dequant1_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Mul"
+    },
+    {
+      "name": "mm1_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "MatMulNBits"
+    },
+    {
+      "name": "relu1_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Relu"
+    },
+    {
+      "name": "div2_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Div"
+    },
+    {
+      "name": "round2_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Round"
+    },
+    {
+      "name": "clip2_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Clip"
+    },
+    {
+      "name": "dequant2_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Mul"
+    },
+    {
+      "name": "mm2_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "MatMulNBits"
+    },
+    {
+      "name": "actions_kernel_time",
+      "provider": "CPUExecutionProvider",
+      "op_name": "Tanh"
+    }
+  ],
+  "optimized_ops": [
+    "Div",
+    "Round",
+    "Clip",
+    "Mul",
+    "MatMulNBits",
+    "Relu",
+    "Div",
+    "Round",
+    "Clip",
+    "Mul",
+    "MatMulNBits",
+    "Relu",
+    "Div",
+    "Round",
+    "Clip",
+    "Mul",
+    "MatMulNBits",
+    "Tanh"
+  ],
+  "initializer_bytes": 48812,
+  "initializer_types": [
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "UINT8",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "UINT8",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "FLOAT",
+    "UINT8"
+  ],
+  "peak_rss_bytes": 78004224,
+  "rss_at_end_bytes": 78004224,
+  "parent_process_launch_to_exit_ms": 94.72979139536619
+}

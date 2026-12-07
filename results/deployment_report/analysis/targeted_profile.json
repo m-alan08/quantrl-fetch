@@ -1,0 +1,28 @@
+[
+  {
+    "batch": 1,
+    "artifact": "runs/deployment_ort4/reach_qat4/ort_packed4",
+    "sample_seconds": 1,
+    "sampling_interval_ms": 1,
+    "sample_returncode": 0,
+    "sample_stdout": "",
+    "sample_stderr": "Sampling process 5656 for 1 second with 1 millisecond of run time between samples\nSampling completed, processing symbols...\nSample analysis of process 5656 written to file results/deployment_report/analysis/ort_int4_batch1.sample.txt\n",
+    "target_returncode": 0,
+    "target_stdout": "{\"batch\": 1, \"calls_for_stack_sampling_only\": 70148}\n",
+    "target_stderr": "",
+    "sample_file": "results/deployment_report/analysis/ort_int4_batch1.sample.txt"
+  },
+  {
+    "batch": 64,
+    "artifact": "runs/deployment_ort4/reach_qat4/ort_packed4",
+    "sample_seconds": 1,
+    "sampling_interval_ms": 1,
+    "sample_returncode": 0,
+    "sample_stdout": "",
+    "sample_stderr": "Sampling process 5682 for 1 second with 1 millisecond of run time between samples\nSampling completed, processing symbols...\nSample analysis of process 5682 written to file results/deployment_report/analysis/ort_int4_batch64.sample.txt\n",
+    "target_returncode": 0,
+    "target_stdout": "{\"batch\": 64, \"calls_for_stack_sampling_only\": 10746}\n",
+    "target_stderr": "",
+    "sample_file": "results/deployment_report/analysis/ort_int4_batch64.sample.txt"
+  }
+]

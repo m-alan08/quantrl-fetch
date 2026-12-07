@@ -1,0 +1,26 @@
+{
+  "output_dir": "runs/distillation_smoke",
+  "results_dir": "results/distillation_smoke",
+  "tasks": {
+    "reach": [
+      3
+    ]
+  },
+  "seeds": [
+    0
+  ],
+  "collection_episodes": 2,
+  "validation_episodes": 2,
+  "eval_episodes": 2,
+  "bc_steps": 5,
+  "batch_size": 32,
+  "bc_lr": 0.0001,
+  "kl_weight": 0.0,
+  "rl_steps": 100,
+  "rl_lr": 0.0001,
+  "updates_per_step": 0.2,
+  "collection_offset": 7000000,
+  "validation_offset": 8000000,
+  "development_offset": 9000000,
+  "heldout_offset": 10000000
+}

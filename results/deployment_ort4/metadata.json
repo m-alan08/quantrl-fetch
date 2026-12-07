@@ -1,0 +1,37 @@
+{
+  "seed": 0,
+  "git": {
+    "commit": "bcb039de2436ea30c4d560440bd6b98a2924e577",
+    "dirty": true
+  },
+  "packages": {
+    "torch": "2.14.1",
+    "numpy": "2.5.4",
+    "mujoco": "3.11.0",
+    "gymnasium": "1.4.0",
+    "gymnasium-robotics": "1.4.2",
+    "imageio": "2.38.1",
+    "matplotlib": "3.11.2",
+    "pandas": "3.0.6"
+  },
+  "python": "3.12.14",
+  "platform": "macOS-26.5-arm64-arm-64bit",
+  "machine": "arm64",
+  "processor": "arm",
+  "started_at": "2026-12-07T09:06:32.262982+00:00",
+  "hardware": "Apple M5",
+  "versions": {
+    "torch": "2.14.1",
+    "numpy": "2.5.4",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "coremltools": "9.0",
+    "mlx": "0.32.5",
+    "psutil": "7.2.2"
+  },
+  "memory_bytes": 17179869184,
+  "cpu_threads": 1,
+  "thermal_control": "Randomized repeated order; clocks/thermal state not controlled",
+  "power": "Not measured",
+  "mlx_enable_tf32": 0
+}

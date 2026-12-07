@@ -1,0 +1,35 @@
+AdroitHandRelocateDense-v1, AdroitHandHammerDense-v1, AdroitHandDoorDense-v1 environment's reward functions were updated in v1.2.1 without an environment version update. Therefore, use gymnasium-robotics==1.2.0 for v1 reproducibility or use v2 in gymnasium-robotics>=1.4.3. See https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/220 for more details
+reach seed=0 bits=32 fp32: success=1.000
+reach seed=0 bits=3 ptq: success=0.400
+reach seed=0 bits=3 qat_scratch_historical: success=0.200
+reach seed=0 bits=3 qat_finetune_historical: success=0.700
+reach seed=0 bits=3 kd: success=0.500
+[qat_matched seed 0] step       0 eval success 0.40 return  -25.75 alpha nan time 1s
+[qat_matched seed 0] step     500 eval success 0.55 return  -20.05 alpha 0.0007 time 4s
+[qat_matched seed 0] step    1000 eval success 0.45 return  -28.60 alpha 0.0007 time 6s
+reach seed=0 bits=3 qat_matched: success=0.450
+[qat_adaptive seed 0] step       0 eval success 0.40 return  -25.75 alpha nan time 1s
+[qat_adaptive seed 0] step     500 eval success 0.30 return  -33.05 alpha 0.0007 time 4s
+[qat_adaptive seed 0] step    1000 eval success 0.65 return  -29.80 alpha 0.0007 time 8s
+reach seed=0 bits=3 qat_adaptive: success=0.650
+[kd_rl seed 0] step       0 eval success 0.50 return  -25.50 alpha nan time 1s
+[kd_rl seed 0] step     500 eval success 0.20 return  -35.95 alpha 0.0007 time 4s
+[kd_rl seed 0] step    1000 eval success 0.40 return  -30.90 alpha 0.0007 time 7s
+reach seed=0 bits=3 kd_rl: success=0.400
+push seed=0 bits=32 fp32: success=1.000
+push seed=0 bits=4 ptq: success=0.300
+push seed=0 bits=4 qat_scratch_historical: success=0.300
+push seed=0 bits=4 qat_finetune_historical: success=0.200
+push seed=0 bits=4 kd: success=0.300
+[qat_matched seed 0] step       0 eval success 0.30 return  -40.55 alpha nan time 2s
+[qat_matched seed 0] step     500 eval success 0.15 return  -45.35 alpha 0.0013 time 5s
+[qat_matched seed 0] step    1000 eval success 0.40 return  -41.75 alpha 0.0013 time 8s
+push seed=0 bits=4 qat_matched: success=0.400
+[qat_adaptive seed 0] step       0 eval success 0.30 return  -40.55 alpha nan time 2s
+[qat_adaptive seed 0] step     500 eval success 0.05 return  -46.90 alpha 0.0013 time 5s
+[qat_adaptive seed 0] step    1000 eval success 0.15 return  -46.50 alpha 0.0013 time 8s
+push seed=0 bits=4 qat_adaptive: success=0.150
+[kd_rl seed 0] step       0 eval success 0.30 return  -40.55 alpha nan time 2s
+[kd_rl seed 0] step     500 eval success 0.20 return  -44.35 alpha 0.0013 time 5s
+[kd_rl seed 0] step    1000 eval success 0.20 return  -43.65 alpha 0.0013 time 8s
+push seed=0 bits=4 kd_rl: success=0.200
