@@ -32,7 +32,8 @@ The scanner itself and this verification report necessarily name the prohibited
 patterns to make the audit reviewable. No agent-specific configuration was added to
 public project configuration. A local-only `.git/hooks/commit-msg` rejects automated
 Claude/Codex co-author trailers and accepts human co-authors and scientific references;
-four positive/negative fixtures passed. Hooks do not travel in a clone and do not
+six positive/negative fixtures passed, including a human sharing a first name and
+a legitimate institutional affiliation. Hooks do not travel in a clone and do not
 replace final release review.
 
 Common credential/private-key pattern scanning reports no hits. This is a bounded

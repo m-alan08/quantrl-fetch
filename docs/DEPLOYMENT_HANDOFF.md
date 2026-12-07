@@ -1,6 +1,6 @@
 # Deployment stage handoff — COMPLETE
 
-Closed 2026-12-07 on `codex/low-precision-inference`. Existing evidence is sufficient;
+Closed 2026-12-07 on the completed deployment research branch. Existing evidence is sufficient;
 no further experiments, profiling, benchmarking or retraining were run during closure.
 No push, publication, release tag or branch merge was performed.
 
@@ -104,8 +104,10 @@ Deployment implementation/evidence commits, in dependency order:
 This handoff follows the analysis commit; resolve its own closure commit with
 `git log -1 --format='%H %s' -- docs/DEPLOYMENT_HANDOFF.md`.
 
-Keep the stage on `codex/low-precision-inference` until integration is authorized.
-Do not merge branches carrying ongoing distillation experiments. The branch inherits
+This historical stage handoff is superseded by the authorized local V1 integration
+on `release/v1-integration`; the original stage commits are preserved.
+The completed distillation tip was verified as an ancestor; no ongoing experiment
+branch was merged. The branch inherits
 prior research history (including `6a13740`); inspect the target branch's merge base
 and dependency diff before choosing any integration strategy. The listed commits
 are a review sequence, not proof they cherry-pick independently of inherited code.

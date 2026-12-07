@@ -128,7 +128,7 @@ def main():
         "secret_pattern_hits": secrets,
         "secret_scan_scope": "Common credential/private-key patterns in current tracked/proposed text; not a universal secret-detection guarantee.",
         "history_rewrite": "Not required: no unwanted automated author/committer attribution or commit-message trailers found.",
-        "local_hook": "Untracked .git/hooks/commit-msg; two automated trailer rejections and two legitimate-message acceptance fixtures passed.",
+        "local_hook": "Untracked .git/hooks/commit-msg; two automated rejections and four legitimate-message acceptance fixtures passed.",
     }
     if not args.check_only:
         Path("results/v1_release/attribution_audit.json").write_text(

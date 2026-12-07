@@ -1,7 +1,7 @@
 {
-  "scanned_head": "a6268dc67537b8464cdec57cf3abd09bc925c24c",
-  "reachable_commits_scanned": 63,
-  "reachable_blobs_scanned": 995,
+  "scanned_head": "79364c2896bd14f3a787d3d083f4df4b60c28b5e",
+  "reachable_commits_scanned": 64,
+  "reachable_blobs_scanned": 1052,
   "signed_commits_preserved": [
     "d9fcb67897adca48b1367e837ffcb0f381bc77df",
     "f745561088620a3bb1352b3de1c219d014ba9b48",
@@ -17,7 +17,7 @@
     "committer GitHub <noreply@github.com>",
     "committer m-alan08 <alanmozhoor@gmail.com>"
   ],
-  "current_text_files_scanned": 782,
+  "current_text_files_scanned": 784,
   "current_attribution_hits": [
     {
       "path": "results/distillation_v1/audit.json",
@@ -47,6 +47,16 @@
       "classification": "historical provenance, audit rules or superseded branch-reference text; not author attribution"
     },
     {
+      "object": "4033cd3d1f8faf8afb53bd7eb85ef7d66140c9c9",
+      "path": "results/v1_release/ATTRIBUTION.md",
+      "classification": "historical provenance, audit rules or superseded branch-reference text; not author attribution"
+    },
+    {
+      "object": "544f3277b0e71f2fbf4dda20c56d2c662519b25a",
+      "path": "scripts/audit_release.py",
+      "classification": "historical provenance, audit rules or superseded branch-reference text; not author attribution"
+    },
+    {
       "object": "bb3db859286f806df3edbc98358d45155fc0475d",
       "path": "README.md",
       "classification": "historical provenance, audit rules or superseded branch-reference text; not author attribution"
@@ -70,5 +80,5 @@
   "secret_pattern_hits": [],
   "secret_scan_scope": "Common credential/private-key patterns in current tracked/proposed text; not a universal secret-detection guarantee.",
   "history_rewrite": "Not required: no unwanted automated author/committer attribution or commit-message trailers found.",
-  "local_hook": "Untracked .git/hooks/commit-msg; two automated trailer rejections and two legitimate-message acceptance fixtures passed."
+  "local_hook": "Untracked .git/hooks/commit-msg; two automated rejections and four legitimate-message acceptance fixtures passed."
 }
