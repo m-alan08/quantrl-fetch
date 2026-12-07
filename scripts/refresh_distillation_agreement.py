@@ -22,6 +22,13 @@ def main():
     rows = json.loads(path.read_text())
     torch.set_num_threads(1)
     for row in rows:
+        if row["method"] == "qat_scratch_historical":
+            # The teacher is an agreement reference, not scratch-training initialization.
+            row["teacher_steps"] = 0
+        row["total_training_interactions"] = (
+            row["teacher_steps"] + row["collection_steps"] + row["rl_steps"]
+        )
+        row["validation_collection_steps"] = plan["validation_episodes"] * 50
         if row.get("agreement_inputs") == "policy_normalizer(raw_observations, raw_goals)":
             continue
         if file_sha256(row["checkpoint"]) != row["checkpoint_sha256"]:

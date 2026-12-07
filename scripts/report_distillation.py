@@ -12,6 +12,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 
 from quantrl.distillation_experiment import atomic_json
@@ -41,6 +42,13 @@ def main():
     heldout = rows[0]["evaluation_split"] == "heldout"
     split_label = "held-out" if heldout else "development"
     frame = pd.DataFrame([{k: v for k, v in r.items() if k != "outcomes"} for r in rows])
+    # Conditional binomial score intervals stay informative for all-success policies.
+    n, p, z = frame.episodes, frame.success_rate, 1.959963984540054
+    denominator = 1 + z * z / n
+    center = (p + z * z / (2 * n)) / denominator
+    radius = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / denominator
+    frame["success_wilson_low"] = (center - radius).clip(0, 1)
+    frame["success_wilson_high"] = (center + radius).clip(0, 1)
     frame.to_csv(root / "per_seed.csv", index=False)
     # Episode seed and training seed must be distinct columns.
     episodes = pd.DataFrame(
@@ -300,6 +308,8 @@ These are means over {len(plan["seeds"])} teacher/training seeds, each evaluated
 {plan["eval_episodes"]} identical {split_label} episodes. Full individual results,
 returns, final distances, agreement metrics, conditional episode bootstrap intervals,
 and failures are in `results.json`, `episodes.csv`, and `per_seed.csv`.
+The HTML and per-seed CSV also show 95% Wilson intervals conditional on a policy,
+which remain informative when all sampled episodes succeed or fail.
 `summary.csv` includes standard deviations and seed bootstrap intervals; with only
 three seeds those intervals are descriptive and unstable. All-success bootstrap
 intervals do not prove zero failure probability. No significance claim is made.
@@ -455,10 +465,10 @@ The evidence is mixed. This study does not establish a general advantage over QA
 """
         + plots
         + """<h2>Inspect precision and training-seed variability</h2>
-<p>Every row is one trained policy. Intervals are episode bootstrap intervals
+<p>Every row is one trained policy. Intervals are Wilson score intervals
 conditional on that policy;
 
-all-success intervals are degenerate. Historical QAT budgets differ from the pilot.</p>
+training-seed uncertainty is separate. Historical QAT budgets differ from the pilot.</p>
 <label>Task <select id="task">
 <option value="all">All</option>
 <option>reach</option>
@@ -481,7 +491,7 @@ all-success intervals are degenerate. Historical QAT budgets differ from the pil
 <th>Bits</th>
 <th>Seed</th>
 <th>Method</th>
-<th>Success [95% episode CI]</th>
+<th>Success [95% Wilson CI]</th>
 <th>Return</th>
 <th>Distance (m)</th>
 <th>Action MSE</th>
@@ -518,7 +528,7 @@ const tr=document.createElement('tr');
 const values=[
 r.task,r.bits,r.seed,labels[r.method]||r.method,
 (r.success_rate*100).toFixed(1)+'% ['+
-(r.success_ci_low*100).toFixed(1)+', '+(r.success_ci_high*100).toFixed(1)+']',
+(r.success_wilson_low*100).toFixed(1)+', '+(r.success_wilson_high*100).toFixed(1)+']',
 r.mean_return.toFixed(2),
 r.mean_final_distance.toFixed(4),
 r.validation_action_mse.toExponential(2),r.bc_updates,r.rl_steps];

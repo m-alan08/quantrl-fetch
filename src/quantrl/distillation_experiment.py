@@ -254,6 +254,10 @@ def run_experiment(plan: DistillationPlan) -> list[dict[str, Any]]:
                     "agreement_inputs": "policy_normalizer(raw_observations, raw_goals)",
                     "outcomes": [asdict(o) for o in outcomes],
                 }
+                row["total_training_interactions"] = (
+                    row["teacher_steps"] + row["collection_steps"] + row["rl_steps"]
+                )
+                row["validation_collection_steps"] = len(validation["inputs"])
                 rows.append(row)
                 atomic_json(result_path, rows)
                 completed.add(key)
@@ -322,6 +326,9 @@ def run_experiment(plan: DistillationPlan) -> list[dict[str, Any]]:
                             method + "_historical",
                             historical,
                             rl_steps=load_checkpoint(historical)["total_steps"],
+                            teacher_steps=0
+                            if method == "qat_scratch"
+                            else teacher_source["total_steps"],
                         )
 
                 bc_root = bit_root / "bc"
