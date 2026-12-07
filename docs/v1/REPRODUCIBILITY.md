@@ -1,7 +1,8 @@
 # Reproducing V1
 
-V1 is a completed research scope and a local release candidate. Publication and
-artifact hosting require approval. These workflows are deliberately separate.
+V1 scientific scope is complete. The public release is
+https://github.com/m-alan08/quantrl-fetch/releases/tag/v1.0.0.
+These workflows separate lightweight verification from full experimental reproduction.
 
 ## Environment
 
@@ -51,15 +52,25 @@ must match. This audits saved evidence, not new environment performance.
 
 ## 2. Representative checkpoint / deployment gate
 
-`results/v1_release/representative_bundle.json` identifies the exact local archive,
-archive hash, member paths and hashes. The archive is currently local only; external
-hosting is an explicit publication step. Restore trusted members at repository root
-using a safe extractor that rejects paths outside the root. Verify its archive hash
-before extraction. `artifact_manifest.json` lists the larger preserved research set.
+The [v1.0.0 release](https://github.com/m-alan08/quantrl-fetch/releases/tag/v1.0.0)
+provides `v1-representative-artifacts.tar.gz` and `SHA256SUMS`.
+`results/v1_release/representative_bundle.json` pins the archive URL, size, SHA-256
+and all 48 member hashes. From a clean checkout, no credentials are required:
 
 ```sh
+git clone --branch v1.0.0 https://github.com/m-alan08/quantrl-fetch.git
+cd quantrl-fetch
+uv sync --locked --python 3.12 --group deployment
+.venv/bin/python scripts/download_v1_artifacts.py
 .venv/bin/python scripts/verify_v1.py --manifest results/v1_release/representative_bundle.json --smoke
+MPLCONFIGDIR=/tmp/quantrl-matplotlib .venv/bin/pytest tests/test_v1_release.py tests/test_deployment_analysis.py -q
+node scripts/verify_v1_html.cjs
 ```
+
+The downloader validates the complete archive and each member before installation,
+rejects unsafe members and refuses to overwrite a differing local artifact. It is
+idempotent for matching files. For an offline copy, pass `--archive ARCHIVE_PATH`.
+Only load trusted, checksum-verified Torch checkpoints.
 
 This checks bundle-member hashes, loads FP32/KD/KD+RL actors for both tasks, checks
 finite bounded deterministic actions, exact preprocessing agreement and 32-input
@@ -70,7 +81,7 @@ tiny accumulation changes may flip bins; full saved boundary diagnostics remain 
 
 The representative bundle is sufficient for these smoke checks and the three new
 media comparisons, not the complete 158-checkpoint audit or every original sweep.
-It contains checkpoints, train/validation datasets, inputs, normalization metadata and
+It contains project-generated checkpoints, train/validation datasets, inputs, normalization metadata and
 selected ONNX/Core ML exports. Keep raw scientific results in Git; distribute these
 larger binaries as approved release assets rather than normal Git blobs. The full
 local recovery copy remains separate and must not be published wholesale.

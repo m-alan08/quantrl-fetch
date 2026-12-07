@@ -1,6 +1,6 @@
 # Low-precision robotic control: V1 research report
 
-Status: local release candidate; publication requires approval.
+V1 release: https://github.com/m-alan08/quantrl-fetch/releases/tag/v1.0.0.
 
 ## Abstract
 
@@ -78,7 +78,7 @@ Three new fixed demonstrations use the first held-out seed for Reach KD and Push
 
 Start with the locked Python 3.12 environment; install CPU/dev dependencies and the optional deployment group on supported platforms. The read-only artifact audit rechecks scientific arithmetic and hashes without running policies. The integrated pytest suite validates small training/resume, quantization, normalization, evaluation and export contracts; it is a release gate, not a repeat of the research campaign. See docs/v1/REPRODUCIBILITY.md and results/v1_release/VALIDATION.md for exact commands, actual integrated counts, skips and failed sandbox attempt. Original distillation/deployment reports remain supporting artifacts.
 
-The public source repository does not include all ignored checkpoints/datasets. The local artifact manifest lists exact files, sizes and SHA-256 hashes; a local representative bundle accompanies the handoff and requires publication approval before external hosting. A fresh clone alone cannot reproduce trained-policy results without those assets. Full training, deployment benchmarks and media rendering are separate optional workflows, never part of the read-only gate.
+The public source repository does not include all ignored checkpoints/datasets. The local artifact manifest lists exact files, sizes and SHA-256 hashes; the representative bundle is available at https://github.com/m-alan08/quantrl-fetch/releases/tag/v1.0.0 with pinned archive and member checksums. A fresh clone alone cannot reproduce trained-policy results without those assets. Full training, deployment benchmarks and media rendering are separate optional workflows, never part of the read-only gate.
 
 ## Limitations, conclusions and future work
 

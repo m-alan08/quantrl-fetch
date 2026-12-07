@@ -1,5 +1,8 @@
 # V1 release-readiness checklist
 
+Historical pre-publication record. Publication was subsequently approved; current
+release status and assets: https://github.com/m-alan08/quantrl-fetch/releases/tag/v1.0.0.
+
 **READY for publication approval**, with no known release-critical correctness blocker.
 This verdict applies to the prepared local candidate and accompanying local artifact
 package; nothing has been pushed, tagged, merged into main or published.

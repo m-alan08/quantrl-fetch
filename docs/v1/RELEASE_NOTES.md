@@ -1,6 +1,7 @@
-# V1 research release — draft notes
+# V1.0.0 research release
 
-Local candidate only. No tag or release has been published.
+Publication approved. Release assets and verification status are available at
+https://github.com/m-alan08/quantrl-fetch/releases/tag/v1.0.0.
 
 ## Scope
 
@@ -39,9 +40,10 @@ three-seed uncertainty, unequal historical budgets and short RL continuation rem
 important limits. No energy, physical robot, embedded accelerator or Neural Engine
 result is claimed. Existing reports distinguish package storage from runtime memory.
 
-## Publication prerequisites
+## Reproduction
 
-Obtain approval for the proposed integration/history and artifact distribution.
-Back up and retain the recovery copy, choose approved representative-asset hosting,
-then explicitly authorize remote push, target-branch integration and any tag/release.
-No such public action is part of this preparation.
+Install the locked deployment environment, run `scripts/download_v1_artifacts.py`,
+then the representative smoke check documented in `docs/v1/REPRODUCIBILITY.md`.
+The release includes pinned archive/member checksums and standalone reports.
+Lightweight verification does not reproduce the full training campaign. The recovery
+copy and entire ignored experimental workspace are not distributed.

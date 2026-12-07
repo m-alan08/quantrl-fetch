@@ -3,7 +3,7 @@
   "archive_bytes": 25797810,
   "archive_sha256": "6763dbe3ec04d92b5a36639b4d33c90ac205ad991d0783748cbdc701ce31e5bd",
   "member_hashes_verified": true,
-  "publication": "local only; external hosting requires approval",
+  "publication": "Approved representative release asset; verify pinned archive and member hashes",
   "files": [
     {
       "path": "runs/deployment_m5/push_fp32/coreml_w4/actor.mlpackage/Data/com.apple.CoreML/model.mlmodel",
@@ -245,5 +245,6 @@
       "bytes": 3152053,
       "sha256": "ee4c91013b0565ce2fc920ce84cd170c471b43820f2cfb0f53926291c13e7d71"
     }
-  ]
+  ],
+  "archive_url": "https://github.com/m-alan08/quantrl-fetch/releases/download/v1.0.0/v1-representative-artifacts.tar.gz"
 }

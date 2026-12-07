@@ -6,8 +6,8 @@ experience replay controls simulated FetchReach and FetchPush robots; the study
 compares PTQ, QAT, teacher-initialized distillation, RL post-training and actual
 low-precision deployment of the resulting small actor networks.
 
-**V1 scientific scope is complete. This is a local release candidate awaiting
-publication approval.** No physical robot deployment or energy-saving claim is made.
+**V1 scientific scope is complete.** [Release v1.0.0](https://github.com/m-alan08/quantrl-fetch/releases/tag/v1.0.0)
+provides the reports and representative artifacts. No physical robot deployment or energy-saving claim is made.
 
 [Read the standalone interactive research report](results/v1_release/REPORT.html) ·
 [Markdown report](results/v1_release/REPORT.md) ·
@@ -107,7 +107,9 @@ Full artifact verification and frozen-policy smoke checks require separately sup
 checkpoint/dataset/export assets. The [artifact manifest](results/v1_release/artifact_manifest.json)
 and [representative package manifest](results/v1_release/representative_bundle.json)
 record exact paths, sizes and SHA-256 hashes. These binaries remain outside Git and
-are currently local only; a fresh clone alone cannot reproduce trained policies.
+are distributed through the [v1.0.0 release](https://github.com/m-alan08/quantrl-fetch/releases/tag/v1.0.0).
+Run `.venv/bin/python scripts/download_v1_artifacts.py` after installing the deployment
+group, then follow the representative smoke-check commands in the reproduction guide.
 See [reproduction workflows](docs/v1/REPRODUCIBILITY.md) for platform constraints,
 commands, expected formats/tolerances, full training, deployment timing and release gates.
 

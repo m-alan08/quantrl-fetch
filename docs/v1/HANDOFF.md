@@ -1,5 +1,8 @@
 # V1 final handoff
 
+Historical pre-publication record. Publication was subsequently approved; current
+release status and assets: https://github.com/m-alan08/quantrl-fetch/releases/tag/v1.0.0.
+
 **READY for publication approval.** V1 scientific scope is finished; no known
 release-critical correctness issue remains. The local candidate and prepared local
 artifact package await explicit approval for hosting, remote integration and release.
